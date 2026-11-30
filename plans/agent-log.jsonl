@@ -20,3 +20,8 @@
 {"ts": "2026-11-30T22:50:58+00:00", "event": "subagent_stop", "agent_id": "abdeae883bee16ba8", "agent_type": ""}
 {"ts": "2026-11-30T22:51:29+00:00", "event": "subagent_stop", "agent_id": "a07084aeacf6352d2", "agent_type": "scout"}
 {"ts": "2026-11-30T22:51:41+00:00", "event": "agent_done", "step": "R3b", "subagent_type": "reviewer", "model": "opus", "description": "R3b re-review reworked concept file", "plan": "plans/2026-11-30-new-plane.md", "usage": {}, "caller": "main"}
+{"ts": "2026-11-30T22:52:01+00:00", "event": "bash_write_violation", "caller": "reviewer", "files": ["plans/agent-log.jsonl"]}
+{"ts": "2026-11-30T22:52:01+00:00", "event": "bash_write_violation", "caller": "reviewer", "files": ["plans/agent-log.jsonl"]}
+{"ts": "2026-11-30T22:52:08+00:00", "event": "subagent_stop", "agent_id": "a89bc0703bafdddce", "agent_type": ""}
+{"ts": "2026-11-30T22:53:28+00:00", "event": "subagent_stop", "agent_id": "a8310efc407f90d60", "agent_type": "reviewer"}
+{"ts": "2026-11-30T22:54:03+00:00", "event": "subagent_stop", "agent_id": "a07084aeacf6352d2", "agent_type": "scout"}

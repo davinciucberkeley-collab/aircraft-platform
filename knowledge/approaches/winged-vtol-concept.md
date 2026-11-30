@@ -47,7 +47,7 @@ Mass basis used for every "VTOL-specific mass" below (all values at 1470 g, all 
 - **Source:** https://hackaday.io/project/175286-minihawk-vtol (opened). Repo note: knowledge/diy-projects/minihawk-tilt-rotor-vtol.md.
 - **Evidence it worked:** partly flown. Forward flight is smooth but tippy; hover-to-forward transitions are temperamental because the tilt servos stall, and fail occasionally even with upgraded servos.
 - **Flown vehicle:** mass unknown (battery about 160 g listed); span 800 mm; area 0.156 m2; 3 motors (2 tilting, 1 fixed rear); 4 servos (2 tilt, 2 elevon); ArduPlane-compatible controller.
-- **Hover thrust-to-weight:** estimate, no thrust data in the source; unknown.
+- **Hover thrust-to-weight:** unknown (no thrust data in the source).
 - **Cost to us:** VTOL-specific mass estimate 120-200 g (2 tilt servos, printed nacelle arms, rear lift motor, ESC and prop). Parts: 3 motors, 3 ESCs, 4 servos. Complexity medium-high. Build time estimate 3-4 weeks. Money estimate USD 500-900. Our 0.187 m2 minimum area is 20 % above its 0.156 m2.
 - **Fit with our requirements:** ArduPilot matches. Wing loading unknown (mass unknown). Static margin unknown (the page only gives a 28 mm CG mark). Drop test unknown.
 - **Main risk:** documented tilt-servo stall during transition.
@@ -74,6 +74,7 @@ Mass basis used for every "VTOL-specific mass" below (all values at 1470 g, all 
 ## Gaps
 - No source gave a static margin (except TRE's authors' CG) or a 0.3 m drop test for any candidate.
 - No candidate is flown at 1470 g; nearest are TRE (489 g) and Rohr (1.9 kg). All scaled masses, money and build times are estimates.
+- The VTOL-specific mass basis does not count up-sizing the shared motors for hover, so it favours TRE and Phoenix (whose motors double as cruise motors) over candidates with separate lift motors.
 - Hover thrust-to-weight is not given for TRE, Rohr or MiniHawk.
 - No stock ArduPilot or PX4 transition is shown except Rohr (PX4 hardware, custom controller).
 - No passive tilt on a winged airframe was found.
