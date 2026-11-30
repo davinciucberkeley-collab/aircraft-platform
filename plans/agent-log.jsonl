@@ -29,3 +29,5 @@
 {"ts": "2026-11-30T23:25:47+00:00", "event": "agent_done", "step": "S12", "subagent_type": "scout", "model": "sonnet", "description": "S12 tilt mechanism autopilot propulsion scout", "plan": "plans/2026-11-30-new-plane.md", "usage": {}, "caller": "main"}
 {"ts": "2026-11-30T23:26:06+00:00", "event": "subagent_stop", "agent_id": "aca10213e94a0ddc9", "agent_type": ""}
 {"ts": "2026-11-30T23:29:13+00:00", "event": "subagent_stop", "agent_id": "ab5c6f171191f54b7", "agent_type": "scout"}
+{"ts": "2026-11-30T23:50:12+00:00", "event": "subagent_stop", "agent_id": "a8637b3fe87958536", "agent_type": ""}
+{"ts": "2026-11-30T23:50:44+00:00", "event": "subagent_stop", "agent_id": "ab5c6f171191f54b7", "agent_type": "scout"}

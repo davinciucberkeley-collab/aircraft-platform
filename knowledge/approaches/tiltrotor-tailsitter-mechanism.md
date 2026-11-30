@@ -45,7 +45,7 @@ Our validator needs for (a): joints carry 3 g landing x 1.5 ultimate; printed PE
 
 #### A5. Four-bar tilt linkage vs zero-torque nacelle (MiniHawk-VTOL), repo note
 - **Who did it:** Steve Carlson, Hackaday.io.
-- **Source:** repo note knowledge/diy-projects/minihawk-tilt-rotor-vtol.md (read in this run; the Hackaday project page itself was not opened in S12).
+- **Source:** https://hackaday.io/project/175286-minihawk-vtol (opened in S12 rework: confirms servo static torque in hover and transition trouble); also repo note knowledge/diy-projects/minihawk-tilt-rotor-vtol.md.
 - **Evidence it worked:** partly flown. Original four-bar linkage put static torque on the servos and they stalled in transition; fixed by a redesigned zero-torque nacelle. Other failures from the note: hinge pins worked loose from vibration (glue or knurl them), props struck nacelles until servo endpoints were set, servos stalled at hard stops.
 - **Cost to us:** extra print iteration (one redesign). Mass unknown.
 - **Fit with our requirements:** lessons directly relevant to the no-clipping check and servo stall; no numbers.
@@ -129,7 +129,7 @@ No manufacturer thrust table was opened: motor-maker hosts (T-Motor store, Cobra
 
 #### C4. T-Motor 2208 with 8 inch props, 500 g each (Phoenix, Toronto)
 - **Who did it:** Wu, Du, Duivenvoorden, Kelly.
-- **Source:** repo note knowledge/approaches/winged-vtol-concept.md (records the Phoenix paper, arXiv 1810.03196; the paper itself was not opened in S12).
+- **Source:** https://arxiv.org/pdf/1810.03196 (opened in S12 rework: twin TMotor 2208-18 1100 Kv, max 500 g thrust each).
 - **Evidence it worked:** hover at 650 g, T/W about 1.5 with 500 g each (my arithmetic).
 - **Cost to us:** this combination gives 500 g per motor, less than half our 1100 g. Excluded by thrust.
 - **Fit with our requirements:** does not meet; listed only to show the shortfall.
@@ -143,7 +143,7 @@ No manufacturer thrust table was opened: motor-maker hosts (T-Motor store, Cobra
 | T-Motor 2208 on 8 inch | not stated | 2 motors | low | 500 g each, below need |
 
 ## Gaps
-- (c) The key gap: no published static thrust at or above 1100 g per motor, with motor mass and current, was found. A thrust table from a manufacturer (for example the 2806.5 or 3508 class on 9-10 inch props, 4S-6S) would be needed. Hosts refused: store.tmotor.com, www.cobramotorsusa.com, www.rcbenchmark.com (no retry). Also not reachable: export.arxiv.org and github.com. Hackaday search returned only a login page.
+- (c) The key gap: no published static thrust at or above 1100 g per motor, with motor mass and current, was found. A thrust table from a manufacturer (for example the 2806.5 or 3508 class on 9-10 inch props, 4S-6S) would be needed. Rework retry after 30 s: www.cobramotorsusa.com and www.rcbenchmark.com still refused by the proxy (403); store.tmotor.com root returns 403 from the site; github.com returns 400 (path not canonicalized). Section (c) still lacks the 3 required combinations. Also not reachable: export.arxiv.org and github.com. Hackaday search returned only a login page.
 - (a) No servo torque, mount mass, hinge load or tilt-axis stress was found for any build. TRE does not state servo model or mount mass in the text read (Fig. 3 is an image). The PETG 12.6 MPa and 3 g x 1.5 joint checks must be computed from our own geometry.
 - (b) PX4 status for a tilting twin tailsitter is "not documented"; the source tree was not opened. ArduPilot hover-elevon deflection size: not found.
 - ArduPilot TVBS forum thread (https://discuss.ardupilot.org/t/15302, 2639 posts) was opened only for the first posts; later posts may hold hover and mount details.
