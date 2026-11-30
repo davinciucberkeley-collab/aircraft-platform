@@ -266,7 +266,7 @@ def test_post_agent_writes_log_line(root):
     entry = json.loads(lines[-1])
     assert entry["event"] == "agent_done"
     assert entry["step"] == "B15"
-    assert entry["plan"] == "plans/2026-11-18-test.md"
+    assert entry["plan"] == f"plans/{TODAY}-test.md"
     assert entry["model"] == "haiku"
     assert entry["caller"] == "main"
     assert entry["usage"]["totalTokens"] == 15
