@@ -28,7 +28,7 @@ Every review — human or agent — returns this. No free-form "looks good."
 | Check | Criterion (standards/agents.md) | Result | Details |
 |---|---|---|---|
 | Agents run, by role and model (from plans/agent-log.jsonl) | `#how-this-is-enforced` | PASS | builder haiku B15 x2; reviewer opus R1 x1 |
-| Launches not in the plan table | `#declaring-agents-up-front` | PASS | none |
+| Launches not in the plan table | `#planning` | PASS | none |
 | Conductor edits (plans/conductor-edits.md) | `#how-this-is-enforced` | PASS | each file listed, with whether it was justified |
 | Citation check (`plane check-citations`) | `#how-this-is-enforced` | PASS | 0 FAIL, 0 WARN |
 | Cost check (builder-ready work done by Opus or Sonnet) | `#cost-check` | PASS | none |
