@@ -187,6 +187,32 @@ def test_legacy_hash_record_stays_current_until_file_changes(tmp_path):
     assert not _current(dst, rec)
 
 
+def test_attachment_description_edit_keeps_result_current_but_rated_load_edit_does_not(tmp_path):
+    src = DESIGNS_DIR / "concept-b"
+    dst = tmp_path / "concept-b"
+    shutil.copytree(src, dst, ignore=shutil.ignore_patterns("fea"))
+    f = dst / "plane.yaml"
+    d = load_design(f)
+    rec = {"hash": fea.part_hash(d, "wing_spar")}
+    assert _is_current_b(dst, rec)
+    lines = f.read_text().splitlines(keepends=True)
+    idx = [i for i, ln in enumerate(lines) if "{id: wing-spar," in ln]
+    assert len(idx) == 1
+    line = lines[idx[0]]
+    assert line.count("carbon tube epoxied") == 1 and line.count("rated_load_n: 60,") == 1
+    lines[idx[0]] = line.replace("carbon tube epoxied", "carbon tube bonded")
+    f.write_text("".join(lines))
+    assert _is_current_b(dst, rec)
+    lines = f.read_text().splitlines(keepends=True)
+    lines[idx[0]] = lines[idx[0]].replace("rated_load_n: 60,", "rated_load_n: 61,")
+    f.write_text("".join(lines))
+    assert not _is_current_b(dst, rec)
+
+
+def _is_current_b(dst, rec):
+    return fea.is_current(load_design(dst / "plane.yaml"), "wing_spar", rec)
+
+
 @pytest.mark.skipif(not fea.find_opencae()["found"], reason="OpenCAE not set up on this machine")
 @pytest.mark.parametrize("mesher", ["opencae-cad", "direct", "tetwild"])
 def test_cantilever_matches_beam_theory(tmp_path, mesher):

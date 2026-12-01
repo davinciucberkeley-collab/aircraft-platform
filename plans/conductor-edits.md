@@ -29,3 +29,4 @@ The main session (conductor) may not edit core/, tests/, designs/, schema/ or .g
 | 2026-12-01 | core/aircraft_platform/studio.py | Commit only: B36 (plans/2026-12-01-overnight.md, R8 finding: FEA freshness ignores free text); row added before the commit. |
 | 2026-12-01 | tests/test_fea.py | Commit only: B36 (plans/2026-12-01-overnight.md, R8 finding: FEA freshness ignores free text); row added before the commit. |
 | 2026-12-01 | tests/test_fea.py | Commit only: B38 adds a test (R9); row added before the commit. |
+| 2026-12-01 | designs/concept-b/plane.yaml, README.md, test-list.md, fea/*.json | Record only (AU2): overnight commits of builder-written concept-b files by B31, B32, B33, B34, B35, B37 (plans/2026-12-01-overnight.md); the gate is satisfied by today's earlier per-path rows. |

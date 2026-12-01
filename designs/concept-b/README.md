@@ -37,7 +37,7 @@ Not accepted until the bench tests in [test-list.md](test-list.md) are entered a
 | Tilt servos, 2 x metal-gear 9 g class | 14 each | Class from S12a A1. Mass estimate, placeholder. Model placeholder. Glued (epoxy) into foam pockets in the wing next to the pivot blocks; drives the tilt via ball-link pushrods. |
 | Elevon servos, 2 x EMAX ES08MD II | 12 each | Sourced: ELV retailer listing (per plane.yaml comment) |
 | Flight controller, Holybro Kakute H7 Wing | 28 | Sourced: [ardupilot.org Kakute H7 Wing page](https://ardupilot.org/plane/docs/common-kakuteh7wing.html), mass includes the USB extender board. Mounted turned 90 deg in plan to clear the spar. |
-| ESCs, 2 x Cobra 40 A | 48.4 each | Sourced: [Cobra 40 A ESC page](https://www.cobramotorsusa.com/esc-40amp.html), mass without connectors. Box size placeholder. |
+| ESCs, 2 x Cobra 40 A | 48.4 each | Sourced: [Cobra 40 A ESC page](https://www.cobramotorsusa.com/esc-40amp.html), mass without connectors. Box 64 x 26 x 13 mm, same page. Tape pad 13 N (5 N/cm x 26 mm). |
 | Wing, hot-wired XPS | 233 | Placeholder. Scaled from 180 g (B21-3). |
 | Carbon tube spar | 25 | Placeholder. |
 | Pivot blocks, 2 x printed PETG | 35 each | Placeholder. S12a A1 estimate 25 to 45 g. |
@@ -60,7 +60,7 @@ Every value still marked "placeholder - not from source" (or `rating_basis: plac
 - **Elevons:** chord, span, thickness ratio (0.2), flat airfoil and mass (18 g, includes balance). Replace with a design decision, then weigh the hot-wired parts.
 - **Pivot blocks:** mass (35 g) and box (30 x 24 x 30). Replace by weighing the printed block; the print size is a decision.
 - **Motors and props:** motor body cylinder (radius 17.5, length 40) and prop disc thickness (10 mm), prop mass (15 g). Replace by measuring the Cobra C-3510/20 and weighing the APC prop.
-- **ESCs:** box size (45 x 25 x 8) only. Mass and model are sourced. Replace by measuring the Cobra 40 A.
+- **ESCs:** none. Mass, model and box size (64 x 26 x 13) are sourced from the Cobra 40 A page.
 - **Fins:** size (110 x 240) and mass (20 g). Replace with a design decision, then weigh the laser-cut part.
 - **Joint ratings (16 joints):** `rated_load_n` with `rating_basis: placeholder`. Replace with bench tests in [test-list.md](test-list.md) and enter the results as sourced ratings.
 

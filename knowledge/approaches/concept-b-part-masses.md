@@ -56,6 +56,7 @@ One block per part kind. Candidates are listed inside each block. Fields are ada
   - https://www.cobramotorsusa.com/airplaneescs.html (opened; product index)
 - **Evidence it worked:** claimed only (manufacturer spec sheet).
 - **Cost to us:** 48.4 g (weight without connectors). Spec: 40 A continuous, 50 A burst for 15 s, 2 to 6 S LiPo, 6 A switching BEC. The index page also lists a 33 A ESC (esc-33amp.html) that was not opened, so its mass is unknown.
+- Size 64 x 26 x 13 mm (same page, opened 2026-12-01 by B37)
 - **Fit with our requirements:** the 40 A model is 40 A, not the 30 A class in the placeholder, and its input range is 2 to 6 S. The 33 A page would be the closer match, but it still needs opening to get its mass.
 
 ### Metal-gear servo, 12-25 g class, torque at 6 V (motor tilt)

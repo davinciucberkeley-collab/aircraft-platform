@@ -3,13 +3,17 @@
 Conductor: Opus (main session). Follows `standards/agents.md` v0.2. Continues `plans/2026-12-01-concept-b-followups.md`.
 
 ## Request (user's words), task checklist
-- [ ] "keep working on this stuff, with the conductor leading, until our usage reset at 4:00 am. I'm going to go to bed, so I want you to do everything you can do without prompting me. If you come to a point where you need something from me, reprompt the conductor and find something else to do"
+- [ ] (in progress; handoff at about 11:30 UTC) "keep working on this stuff, with the conductor leading, until our usage reset at 4:00 am. I'm going to go to bed, so I want you to do everything you can do without prompting me. If you come to a point where you need something from me, reprompt the conductor and find something else to do"
   - Read as: work autonomously until 4:00 am, assumed Pacific (UC Berkeley) = 12:00 UTC; never prompt the user (no environment/network prompts, no questions); anything that needs the user goes under "Needs the user" below and the conductor moves on.
   - Pacing: the conductor schedules its own check-ins with send_later (about every 40 min) so work continues while no one is typing; last check-in at about 11:30 UTC writes the handoff.
 
 ## Needs the user (morning)
 - Bench tests for the 16 joints in `designs/concept-b/test-list.md` (physical; each row has a pass target).
 - Network hosts S14 needed for part masses (not requested, to avoid prompting): holybro.com (GPS), www.expresslrs.org (receiver), www.apcprop.com (prop mass); a battery maker's site and a servo maker's site (none tried). One batched approval in the morning would let a scout source the remaining part masses.
+- To confirm: the 4:00 am reset was taken as Pacific time (12:00 UTC); work stops with a handoff at about 11:30 UTC.
+- To confirm: the conductor changed its own 2026-11-30 joint decision for the tilt servos (screwed to the printed block → glued into a wing foam pocket with a pushrod), because the model already had them on the wing and S12's flown builds do the same (R8, B35). Not a user decision originally, but flagged so you can overrule it.
+- Airspeed-sensor mass: no source found on allowed hosts (S14); part of the host list above.
+- Later (not tonight): remove `legacy_part_hash` from core/aircraft_platform/fea.py once every stored FEA record has been rewritten with the new hash (R9).
 - Hook design question: the post-Bash check can't tell the conductor's own commits of the agent log from the running agent's, so concurrent reviewers get false flags (R8, R9). Options: only the conductor ever commits the log and the hook trusts commits by the main session's author string, or commit the log only between agent runs. Needs a decision.
 - Anything below marked "needs user" as the night goes on.
 
@@ -46,7 +50,8 @@ Conductor: Opus (main session). Follows `standards/agents.md` v0.2. Continues `p
 | R9 | Reviewer | hard | Opus | B33-B36, B34 diff | `reviews/2026-12-01-overnight-r9.md` | validators, pytest, baseline check pasted; scorecard |
 | R8 | Reviewer | hard | Opus | overnight batch diff | `reviews/2026-12-01-overnight-r8.md` | validators + pytest + baseline check pasted; scorecard |
 | AU2 | Auditor | easy | Haiku | this plan, agent log | report to conductor | stalls, loops, broken rules, dropped requests |
-| AU3 | Auditor | easy | Haiku | this plan, agent log | report to conductor | same |
+| AU3 | Auditor | easy | Haiku | this plan, agent log | report to conductor | same (id may clash with other plans; prefer AU4) |
+| AU4 | Auditor | easy | Haiku | this plan, agent log | report to conductor | same |
 
 ## Overrides
 - None.
@@ -79,3 +84,9 @@ Conductor: Opus (main session). Follows `standards/agents.md` v0.2. Continues `p
 - R9 (opus): **accept with fixes** (`reviews/2026-12-01-overnight-r9.md`). pytest 281, validate 105/32/0, baseline check 0, citations 0; Kakute (28 g, 45×30×13.5) and Cobra (48.4 g, 40 A) confirmed from opened pages; turning the FC 90° sensible (clears the spar by 5 mm); D4 holds; B35 consistent with S12; B36 hash correct, legacy acceptance safe, changed test legitimate. **Blocking:** fc-mount description still says 36 mm pad (rating 30 mm / 15 N). Non-blocking: plane.yaml line 1 "1470 g" not called MTOW; Cobra page gives ESC size 64×26×13 mm (S14 missed it; gives a 13 N pad); elevon servos could be `glued` like the tilt servos; no test edits an attachment description; stale wording in plans/2026-11-30-new-plane.md:182 and the B35 row (conductor fixed both now); remove the legacy hash once all records are rewritten (later).
 - Hook note (R8 NB7, R9 item 10): reviewers' read-only commands still get flagged for plans/agent-log.jsonl when the conductor **commits** the log while their command runs: the commit lands inside their before/after window, and since R7 a committed log is never exempt. Not fixable inside the hook without knowing who made the commit; added to Needs the user as a hook design question.
 - B37, B38: launched (B38 is tests/ only, no shared files with B37).
+- B37 (haiku): **pass.** fc-mount description now 30 mm / 15 N (R9 blocking); ESC size 64 × 26 × 13 mm confirmed on the Cobra page, boxes updated, esc-r/l re-rated 13 N (26 mm pad) and added to the knowledge file; elevon servos `glued` (plane.yaml and test-list rows); header says MTOW 1470 g, current 1246 g; FEA rerun; 0 FAIL; static margin 8.7 %; baseline check exit 0 (no update).
+- Check-in 1 (07:09 UTC): AU2 launched; check-in 2 scheduled for 07:50.
+- AU2 (haiku): no stalls, no loops, every launch in the table with the right model, no overrides. Process notes and conductor responses: (a) the commit-only conductor-edits rows for concept-b files are per date and path (added for B20/B22/B25 today) and cover the overnight commits; one row added naming the overnight units for the record; (b) the FC rotation and the tilt-servo decision are conductor decisions, executed by builders: within the conductor's role; the tilt-servo change was added to Needs the user for confirmation; (c) untracked items (airspeed-sensor mass, legacy-hash removal, the 4:00 am timezone assumption) are now under Needs the user; (d) step id AU2 was also declared in plans/2026-12-01-concept-b-followups.md, so the log tagged AU2 to that plan: conductor's id reuse; use AU4+ here from now on; (e) agent_done lines are written at launch, not at completion (hook behaviour, noted).
+- B38 (haiku): **pass.** New test: an attachment-description edit keeps a stored FEA record current; a rated_load_n edit makes it stale; it fails when "description" is dropped from the stripped keys (mutation check, core/ restored). tests/test_fea.py 18 passed; full suite 282 passed.
+- Committed B37 + B38 + plan updates together after both reported (no agent running, so no false hook flags).
+- R10: launched.

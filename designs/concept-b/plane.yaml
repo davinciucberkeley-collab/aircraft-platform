@@ -1,4 +1,4 @@
-# Concept B: tilt-rotor tailsitter flying wing, 1470 g. Built to the B20 brief (conductor decisions).
+# Concept B: tilt-rotor tailsitter flying wing, MTOW 1470 g, current mass 1246 g. Built to the B20 brief (conductor decisions).
 # Frame: mm, g, N, deg; +x aft from the nose (wing leading edge at x = 0), +y right, +z up.
 # Cruise attitude is modelled; hover is nose-up (the drop test lands it nose-up).
 # Source keys used in comments:
@@ -180,16 +180,16 @@ components:
 
   # ESCs (added: a motor needs one; not named in the brief). Cobra 40 A ESC: 40 A continuous, 2-6 S, mass 48.4 g each without connectors
   # (source https://www.cobramotorsusa.com/esc-40amp.html via knowledge/approaches/concept-b-part-masses.md). 40 A gives headroom over the 23.2 A per-motor hover draw.
-  # Box size 45 x 25 x 8: box size placeholder - not from source.
+  # Box size 64 x 26 x 13 mm: from the same Cobra page (ESC Size, inc. caps, in mm).
   - id: esc_r
     type: esc
-    geometry: {box: {size: [45, 25, 8]}}
+    geometry: {box: {size: [64, 26, 13]}}
     position: [40, 120, 0]
     mass_g: 48.4
     manufacturing: {method: purchased, part_number: "Cobra 40A ESC"}
   - id: esc_l
     type: esc
-    geometry: {box: {size: [45, 25, 8]}}
+    geometry: {box: {size: [64, 26, 13]}}
     position: [40, -120, 0]
     mass_g: 48.4
     manufacturing: {method: purchased, part_number: "Cobra 40A ESC"}
@@ -309,15 +309,15 @@ attachments:
     rated_load_n: 15
     rating_basis: placeholder
     articulation: {type: revolute, pivot: [220, -200, 0], axis: [0, 1, 0], range_deg: [-30, 30]}
-  - {id: elevon-servo-r, parent: wing, child: elevon_servo_r, method: clamp, location: [200, 200, 0], embed_ok: true, rated_load_n: 20, rating_basis: placeholder, description: "servo epoxied into a foam pocket; rating placeholder"}
-  - {id: elevon-servo-l, parent: wing, child: elevon_servo_l, method: clamp, location: [200, -200, 0], embed_ok: true, rated_load_n: 20, rating_basis: placeholder, description: "servo epoxied into a foam pocket; rating placeholder"}
-  # esc-r: 5 N/cm PS x 25 mm pad (short side of esc_r 45 x 25 x 8 mm box) = 12.5 N, derived (ESC box size unchanged with the Cobra 40 A part)
-  - {id: esc-r, parent: wing, child: esc_r, method: tape, location: [40, 120, 0], embed_ok: true, rated_load_n: 12.5, rating_basis: derived, description: "tesa 4952 foam tape plus cable tie (tie not rated); rated from adhesion to PS 5 N/cm x 25 mm pad"}
-  # esc-l: 5 N/cm PS x 25 mm pad (short side of esc_l 45 x 25 x 8 mm box) = 12.5 N, derived (ESC box size unchanged with the Cobra 40 A part)
-  - {id: esc-l, parent: wing, child: esc_l, method: tape, location: [40, -120, 0], embed_ok: true, rated_load_n: 12.5, rating_basis: derived, description: "tesa 4952 foam tape plus cable tie (tie not rated); rated from adhesion to PS 5 N/cm x 25 mm pad"}
+  - {id: elevon-servo-r, parent: wing, child: elevon_servo_r, method: glued, location: [200, 200, 0], embed_ok: true, rated_load_n: 20, rating_basis: placeholder, description: "servo glued (epoxy) into a foam pocket in the wing; rating placeholder"}
+  - {id: elevon-servo-l, parent: wing, child: elevon_servo_l, method: glued, location: [200, -200, 0], embed_ok: true, rated_load_n: 20, rating_basis: placeholder, description: "servo glued (epoxy) into a foam pocket in the wing; rating placeholder"}
+  # esc-r: 5 N/cm PS x 26 mm pad (short side of esc_r 64 x 26 x 13 mm box) = 13 N, derived
+  - {id: esc-r, parent: wing, child: esc_r, method: tape, location: [40, 120, 0], embed_ok: true, rated_load_n: 13, rating_basis: derived, description: "tesa 4952 foam tape plus cable tie (tie not rated); rated from adhesion to PS 5 N/cm x 26 mm pad"}
+  # esc-l: 5 N/cm PS x 26 mm pad (short side of esc_l 64 x 26 x 13 mm box) = 13 N, derived
+  - {id: esc-l, parent: wing, child: esc_l, method: tape, location: [40, -120, 0], embed_ok: true, rated_load_n: 13, rating_basis: derived, description: "tesa 4952 foam tape plus cable tie (tie not rated); rated from adhesion to PS 5 N/cm x 26 mm pad"}
   - {id: battery-bay, parent: wing, child: battery, method: clamp, location: [50, 0, 0], embed_ok: true, rated_load_n: 80, rating_basis: placeholder, description: "2 x 20 mm hook-and-loop strap around the pack plus hook-and-loop pad; rating placeholder"}
   # fc-mount: 5 N/cm PS x 30 mm pad (shorter in-plane side of flight_controller box 30 x 45 x 13.5 mm; board mounted turned 90 deg to clear wing_spar) = 15 N, derived
-  - {id: fc-mount, parent: wing, child: flight_controller, method: tape, location: [130, 0, 0], embed_ok: true, rated_load_n: 15, rating_basis: derived, description: "tesa 4952 foam tape; rated from adhesion to PS 5 N/cm x 36 mm pad"}
+  - {id: fc-mount, parent: wing, child: flight_controller, method: tape, location: [130, 0, 0], embed_ok: true, rated_load_n: 15, rating_basis: derived, description: "tesa 4952 foam tape; rated from adhesion to PS 5 N/cm x 30 mm pad"}
   # receiver-mount: 5 N/cm PS x 15 mm pad (short side of receiver 25 x 15 x 6 mm box) = 7.5 N, derived
   - {id: receiver-mount, parent: wing, child: receiver, method: tape, location: [13, 60, 0], embed_ok: true, rated_load_n: 7.5, rating_basis: derived, description: "tesa 4952 foam tape; rated from adhesion to PS 5 N/cm x 15 mm pad"}
   # gps-mount: 5 N/cm PS x 25 mm pad (short side of gps 25 x 25 x 8 mm box) = 12.5 N, derived
