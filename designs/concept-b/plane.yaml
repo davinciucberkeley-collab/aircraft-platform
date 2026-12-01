@@ -289,8 +289,8 @@ attachments:
     articulation: {type: revolute, pivot: [-22, -267.5, 0], axis: [0, 1, 0], range_deg: [-60, 60], poses: {cruise: 0}}
   - {id: prop-r, parent: motor_r, child: prop_r, method: press-fit, location: [-62, 250, 0], rated_load_n: 30, rating_basis: placeholder, description: "prop press-fit on the motor's manufacturer-supplied prop adapter; rating placeholder"}
   - {id: prop-l, parent: motor_l, child: prop_l, method: press-fit, location: [-62, -250, 0], rated_load_n: 30, rating_basis: placeholder, description: "prop press-fit on the motor's manufacturer-supplied prop adapter; rating placeholder"}
-  - {id: tilt-servo-r, parent: wing, child: tilt_servo_r, method: clamp, location: [50, 300, 0], embed_ok: true, rated_load_n: 20, rating_basis: placeholder, description: "servo screwed with M2 self-tapping screws into printed PETG; rating placeholder"}
-  - {id: tilt-servo-l, parent: wing, child: tilt_servo_l, method: clamp, location: [50, -300, 0], embed_ok: true, rated_load_n: 20, rating_basis: placeholder, description: "servo screwed with M2 self-tapping screws into printed PETG; rating placeholder"}
+  - {id: tilt-servo-r, parent: wing, child: tilt_servo_r, method: glued, location: [50, 300, 0], embed_ok: true, rated_load_n: 20, rating_basis: placeholder, description: "servo glued (epoxy) into a foam pocket in the wing next to the pivot block; drives the motor tilt via a ball-link pushrod (S12 a); rating placeholder"}
+  - {id: tilt-servo-l, parent: wing, child: tilt_servo_l, method: glued, location: [50, -300, 0], embed_ok: true, rated_load_n: 20, rating_basis: placeholder, description: "servo glued (epoxy) into a foam pocket in the wing next to the pivot block; drives the motor tilt via a ball-link pushrod (S12 a); rating placeholder"}
   - id: elevon-r
     description: "full-span tape hinge on the upper surface; rating placeholder"
     parent: wing
@@ -312,18 +312,18 @@ attachments:
   - {id: elevon-servo-r, parent: wing, child: elevon_servo_r, method: clamp, location: [200, 200, 0], embed_ok: true, rated_load_n: 20, rating_basis: placeholder, description: "servo epoxied into a foam pocket; rating placeholder"}
   - {id: elevon-servo-l, parent: wing, child: elevon_servo_l, method: clamp, location: [200, -200, 0], embed_ok: true, rated_load_n: 20, rating_basis: placeholder, description: "servo epoxied into a foam pocket; rating placeholder"}
   # esc-r: 5 N/cm PS x 25 mm pad (short side of esc_r 45 x 25 x 8 mm box) = 12.5 N, derived (ESC box size unchanged with the Cobra 40 A part)
-  - {id: esc-r, parent: wing, child: esc_r, method: clamp, location: [40, 120, 0], embed_ok: true, rated_load_n: 12.5, rating_basis: derived, description: "tesa 4952 foam tape plus cable tie (tie not rated); rated from adhesion to PS 5 N/cm x 25 mm pad"}
+  - {id: esc-r, parent: wing, child: esc_r, method: tape, location: [40, 120, 0], embed_ok: true, rated_load_n: 12.5, rating_basis: derived, description: "tesa 4952 foam tape plus cable tie (tie not rated); rated from adhesion to PS 5 N/cm x 25 mm pad"}
   # esc-l: 5 N/cm PS x 25 mm pad (short side of esc_l 45 x 25 x 8 mm box) = 12.5 N, derived (ESC box size unchanged with the Cobra 40 A part)
-  - {id: esc-l, parent: wing, child: esc_l, method: clamp, location: [40, -120, 0], embed_ok: true, rated_load_n: 12.5, rating_basis: derived, description: "tesa 4952 foam tape plus cable tie (tie not rated); rated from adhesion to PS 5 N/cm x 25 mm pad"}
+  - {id: esc-l, parent: wing, child: esc_l, method: tape, location: [40, -120, 0], embed_ok: true, rated_load_n: 12.5, rating_basis: derived, description: "tesa 4952 foam tape plus cable tie (tie not rated); rated from adhesion to PS 5 N/cm x 25 mm pad"}
   - {id: battery-bay, parent: wing, child: battery, method: clamp, location: [50, 0, 0], embed_ok: true, rated_load_n: 80, rating_basis: placeholder, description: "2 x 20 mm hook-and-loop strap around the pack plus hook-and-loop pad; rating placeholder"}
   # fc-mount: 5 N/cm PS x 30 mm pad (shorter in-plane side of flight_controller box 30 x 45 x 13.5 mm; board mounted turned 90 deg to clear wing_spar) = 15 N, derived
-  - {id: fc-mount, parent: wing, child: flight_controller, method: clamp, location: [130, 0, 0], embed_ok: true, rated_load_n: 15, rating_basis: derived, description: "tesa 4952 foam tape; rated from adhesion to PS 5 N/cm x 36 mm pad"}
+  - {id: fc-mount, parent: wing, child: flight_controller, method: tape, location: [130, 0, 0], embed_ok: true, rated_load_n: 15, rating_basis: derived, description: "tesa 4952 foam tape; rated from adhesion to PS 5 N/cm x 36 mm pad"}
   # receiver-mount: 5 N/cm PS x 15 mm pad (short side of receiver 25 x 15 x 6 mm box) = 7.5 N, derived
-  - {id: receiver-mount, parent: wing, child: receiver, method: clamp, location: [13, 60, 0], embed_ok: true, rated_load_n: 7.5, rating_basis: derived, description: "tesa 4952 foam tape; rated from adhesion to PS 5 N/cm x 15 mm pad"}
+  - {id: receiver-mount, parent: wing, child: receiver, method: tape, location: [13, 60, 0], embed_ok: true, rated_load_n: 7.5, rating_basis: derived, description: "tesa 4952 foam tape; rated from adhesion to PS 5 N/cm x 15 mm pad"}
   # gps-mount: 5 N/cm PS x 25 mm pad (short side of gps 25 x 25 x 8 mm box) = 12.5 N, derived
-  - {id: gps-mount, parent: wing, child: gps, method: clamp, location: [13, -60, 0], embed_ok: true, rated_load_n: 12.5, rating_basis: derived, description: "tesa 4952 foam tape; rated from adhesion to PS 5 N/cm x 25 mm pad"}
+  - {id: gps-mount, parent: wing, child: gps, method: tape, location: [13, -60, 0], embed_ok: true, rated_load_n: 12.5, rating_basis: derived, description: "tesa 4952 foam tape; rated from adhesion to PS 5 N/cm x 25 mm pad"}
   # airspeed-mount: 5 N/cm PS x 10 mm pad (short side of airspeed 20 x 10 x 8 mm box) = 5 N, derived
-  - {id: airspeed-mount, parent: wing, child: airspeed, method: clamp, location: [20, 100, 0], embed_ok: true, rated_load_n: 5, rating_basis: derived, description: "tesa 4952 foam tape; rated from adhesion to PS 5 N/cm x 10 mm pad"}
+  - {id: airspeed-mount, parent: wing, child: airspeed, method: tape, location: [20, 100, 0], embed_ok: true, rated_load_n: 5, rating_basis: derived, description: "tesa 4952 foam tape; rated from adhesion to PS 5 N/cm x 10 mm pad"}
   # Rating placeholder 80 N: not from source, below the 96.4 N drop peak, not checked. Bench test on test-list.md.
   - {id: fin-r, parent: wing, child: fin_r, method: slot-tab, location: [205, 400, 0], embed_ok: true, rated_load_n: 80, rating_basis: placeholder, description: "fin epoxied into a slot in the trailing edge; rating placeholder 80 N"}
   # Rating placeholder 80 N: not from source, below the 96.4 N drop peak, not checked. Bench test on test-list.md.

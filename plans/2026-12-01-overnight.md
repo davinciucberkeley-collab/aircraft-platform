@@ -67,3 +67,5 @@ Conductor: Opus (main session). Follows `standards/agents.md` v0.2. Continues `p
 - B33 run 1 (haiku): stopped correctly: the sourced Kakute H7 Wing box (45 × 30 × 13.5 mm) clipped the spar (T1.interference 456 mm³). Conductor decision (modify, no move): mount the board turned 90° (box [30, 45, 13.5] at x = 130 → x 115-145, clear of the spar at 100-110); pad short side still 30 mm, so fc-mount 15 N.
 - B33 run 2 (haiku): **pass.** 0 FAIL; mass 1196 → 1246 g; static margin 8.7 %; hover T/W 2.18; FEA 4 PASS (SF 27.3-42.9); baseline check exit 0 (concept-b unchanged 32, no update needed). No placeholder text left on flight_controller, esc_r, esc_l.
 - B35: launched.
+- B35 (haiku): **pass.** Six tape joints `method: tape`; tilt-servo-r/l `method: glued` with the new description; test-list tilt-servo rows updated (pass targets kept). Counts identical, 0 FAIL, FEA 4 PASS, baseline check exit 0 (no update).
+- B36: launched.
