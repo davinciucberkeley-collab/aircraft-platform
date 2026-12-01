@@ -207,3 +207,6 @@
 {"ts": "2026-12-01T18:04:34+00:00", "event": "subagent_stop", "agent_id": "abaa7e24b3d15072f", "agent_type": "builder"}
 {"ts": "2026-12-01T18:04:50+00:00", "event": "subagent_stop", "agent_id": "ab608e9e2ad338c2b", "agent_type": ""}
 {"ts": "2026-12-01T18:05:58+00:00", "event": "subagent_stop", "agent_id": "abaa7e24b3d15072f", "agent_type": "builder"}
+{"ts": "2026-12-01T18:06:14+00:00", "event": "agent_done", "step": "R12", "subagent_type": "reviewer", "model": "opus", "description": "R12 review layout pass", "plan": "plans/2026-12-01-overnight.md", "usage": {}, "caller": "main"}
+{"ts": "2026-12-01T18:06:23+00:00", "event": "subagent_stop", "agent_id": "a010fa6cc9bc5ea07", "agent_type": ""}
+{"ts": "2026-12-01T18:12:25+00:00", "event": "subagent_stop", "agent_id": "a6c7292fae36a76be", "agent_type": "reviewer"}
