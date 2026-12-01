@@ -19,3 +19,5 @@ The main session (conductor) may not edit core/, tests/, designs/, schema/ or .g
 | 2026-12-01 | designs/concept-b/fea/pivot_block_r.json | Commit only: written by `plane fea` (B25, plans/2026-12-01-concept-b-followups.md); row added before the commit. |
 | 2026-12-01 | core/aircraft_platform/checks.py | Commit only: B27 wrote it (tailsitter hover up = -x with or without hover_pose); row added before the commit. |
 | 2026-12-01 | tests/test_hover_up_tailsitter.py | Commit only: B27's new test; row added before the commit. |
+| 2026-12-01 | schema/plane.schema.json | Commit only: B28 wrote it (schema 0.5, optional attachment.description); row added before the commit. |
+| 2026-12-01 | tests/test_attachment_description.py | Commit only: B28's new test; row added before the commit. |

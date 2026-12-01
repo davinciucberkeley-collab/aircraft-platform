@@ -8,7 +8,7 @@ Conductor: Opus (main session). Follows `standards/agents.md` v0.2 and `skills/a
   - [x] FEA on the PETG pivot blocks (B25): OpenCAE set up here (venv + calculix-ccx + gmsh/pytetwild + GL libs); pivot_block_r/l landing 0.41/0.44 MPa, thrust 0.29/0.32 MPa vs 12.6 MPa → 4 PASS (safety factor ≥ 28)
   - [x] Hook: exempt `plans/agent-log.jsonl` from the post-Bash write check (conductor; conductor-edits rows added first). Concurrent conductor writes to plan files can't be told apart from an agent's write, so they stay flagged; not exempted.
   - [x] `checks.py`: a tailsitter with a declared hover_pose still uses -x as up (B27)
-  - [ ] Schema: optional attachment `description` field (construction method)
+  - [x] Schema: optional attachment `description` field (construction method) (B28, schema 0.5)
   - [x] agents.md: note that cloud harnesses may not grant subagents the Agent tool (so briefing mode), as seen on T10 (conductor; `standards/agents.md` Nesting section)
   - [ ] Fresh final review
   - [ ] Bench tests: **not doable here** (team; `designs/concept-b/test-list.md`)
@@ -51,3 +51,5 @@ Conductor-only (no agent; agents.md: only the main session edits `tools/agent_ho
 - B25 (sonnet): **pass.** T2.fea_strength SKIP → 4 PASS. Validate 105 PASS / 32 SKIP / 0 FAIL (remaining SKIPs: joint_load ×16 + sim_drop_loads ×16 for the test-list joints). Results in `designs/concept-b/fea/`. One snag fixed (gmsh needed libGLU). `plane validate` still exits 1 on those SKIPs.
 - B27 (sonnet): **pass.** `_hover_up` returns -x for any tailsitter (3+/4- lines); new `tests/test_hover_up_tailsitter.py` (fails on old code, passes on new); full suite 272 passed; every design's validate counts unchanged (concept-b differs only by B25's FEA). Conductor re-ran the new test: 2 passed.
 - B28: launched.
+- B28 (sonnet): **pass.** Schema 0.5: optional `attachment.description`; T0.version FAIL if used below 0.5; 0.3/0.4 feature checks accept 0.5. New `tests/test_attachment_description.py` (3 tests, fail before / pass after). Full suite 275 passed; all 8 designs' validate counts identical before/after. Conductor checked the viewer: no hard-coded schema versions.
+- R6: launched on the batch.

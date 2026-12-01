@@ -47,27 +47,31 @@ def tier0_schema(design: Design) -> TierReport:
                                "articulation / flight.hover_pose / flight.cruise_pose need schema_version \"0.2\"",
                                "schema/plane.schema.json"))
     uses_v03 = any(c.get("cavities") for c in design.data.get("components", []))
-    if uses_v03 and design.data.get("schema_version") not in ("0.3", "0.4"):
+    if uses_v03 and design.data.get("schema_version") not in ("0.3", "0.4", "0.5"):
         res.append(CheckResult("T0.version", FAIL,
                                "cavities need schema_version \"0.3\" or later",
                                "schema/plane.schema.json"))
     uses_v04 = any("point_mass" in c.get("geometry", {}) for c in design.data.get("components", []))
-    if uses_v04 and design.data.get("schema_version") != "0.4":
+    if uses_v04 and design.data.get("schema_version") not in ("0.4", "0.5"):
         res.append(CheckResult("T0.version", FAIL,
                                "point_mass geometry needs schema_version \"0.4\"",
                                "schema/plane.schema.json"))
-    if any(a.get("kinematic_link") for a in design.data.get("attachments", [])) and design.data.get("schema_version") != "0.4":
+    if any(a.get("kinematic_link") for a in design.data.get("attachments", [])) and design.data.get("schema_version") not in ("0.4", "0.5"):
         res.append(CheckResult("T0.version", FAIL,
                                "attachment kinematic_link needs schema_version \"0.4\"",
                                "schema/plane.schema.json"))
     uses_planform = [c["id"] for c in design.data.get("components", []) if "planform" in c]
-    if uses_planform and design.data.get("schema_version") != "0.4":
+    if uses_planform and design.data.get("schema_version") not in ("0.4", "0.5"):
         res.append(CheckResult("T0.version", FAIL,
                                "component planform needs schema_version \"0.4\"",
                                "schema/plane.schema.json"))
-    if any("rating_basis" in a for a in design.data.get("attachments", [])) and design.data.get("schema_version") != "0.4":
+    if any("rating_basis" in a for a in design.data.get("attachments", [])) and design.data.get("schema_version") not in ("0.4", "0.5"):
         res.append(CheckResult("T0.version", FAIL,
                                "attachment rating_basis needs schema_version \"0.4\"",
+                               "schema/plane.schema.json"))
+    if any("description" in a for a in design.data.get("attachments", [])) and design.data.get("schema_version") != "0.5":
+        res.append(CheckResult("T0.version", FAIL,
+                               "attachment.description needs schema_version \"0.5\"",
                                "schema/plane.schema.json"))
     both = [c["id"] for c in design.data.get("components", [])
             if "planform" in c and "lifting_surface" in c.get("geometry", {})]

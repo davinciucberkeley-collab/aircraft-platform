@@ -104,3 +104,5 @@
 {"ts": "2026-12-01T02:22:04+00:00", "event": "bash_write_violation", "caller": "builder", "files": ["plans/2026-12-01-concept-b-followups.md", "plans/conductor-edits.md"]}
 {"ts": "2026-12-01T02:23:19+00:00", "event": "subagent_stop", "agent_id": "aa57a6a9ce9f4cd1c", "agent_type": "builder"}
 {"ts": "2026-12-01T02:23:42+00:00", "event": "agent_done", "step": "B28", "subagent_type": "builder", "model": "sonnet", "description": "B28 schema 0.5 attachment description", "plan": "plans/2026-12-01-concept-b-followups.md", "usage": {}, "caller": "main"}
+{"ts": "2026-12-01T02:24:00+00:00", "event": "subagent_stop", "agent_id": "acc3a3018f937e311", "agent_type": ""}
+{"ts": "2026-12-01T02:27:48+00:00", "event": "subagent_stop", "agent_id": "a45a013e59be944c9", "agent_type": "builder"}

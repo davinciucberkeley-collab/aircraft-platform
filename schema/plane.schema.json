@@ -21,9 +21,10 @@
         "0.1",
         "0.2",
         "0.3",
-        "0.4"
+        "0.4",
+        "0.5"
       ],
-      "description": "0.2 adds optional attachment.articulation and flight.hover_pose / flight.cruise_pose; 0.3 adds optional component.cavities; 0.4 adds the point_mass geometry (mass at a point, no extent), attachment.kinematic_link, attachment.rating_basis and component.planform; 0.1-0.3 files validate unchanged."
+      "description": "0.2 adds optional attachment.articulation and flight.hover_pose / flight.cruise_pose; 0.3 adds optional component.cavities; 0.4 adds the point_mass geometry (mass at a point, no extent), attachment.kinematic_link, attachment.rating_basis and component.planform; 0.5 adds optional attachment.description (free text: how the joint is built); 0.1-0.4 files validate unchanged."
     },
     "id": {
       "$ref": "#/$defs/slug"
@@ -624,6 +625,10 @@
       "properties": {
         "id": {
           "type": "string"
+        },
+        "description": {
+          "type": "string",
+          "description": "v0.5. Free text: how the joint is built (method, material, size). Not used by any check."
         },
         "parent": {
           "$ref": "#/$defs/slug"
