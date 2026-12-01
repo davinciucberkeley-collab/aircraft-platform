@@ -202,3 +202,8 @@
 {"ts": "2026-12-01T17:56:24+00:00", "event": "agent_done", "step": "B41", "subagent_type": "builder", "model": "sonnet", "description": "B41 layout pass battery GPS pitot", "plan": "plans/2026-12-01-overnight.md", "usage": {}, "caller": "main"}
 {"ts": "2026-12-01T17:56:33+00:00", "event": "subagent_stop", "agent_id": "ab9ac2b4ccae25937", "agent_type": ""}
 {"ts": "2026-12-01T18:02:16+00:00", "event": "subagent_stop", "agent_id": "acb99dfd19b6cc769", "agent_type": "builder"}
+{"ts": "2026-12-01T18:02:48+00:00", "event": "agent_done", "step": "B42", "subagent_type": "builder", "model": "haiku", "description": "B42 move elevon servos forward", "plan": "plans/2026-12-01-overnight.md", "usage": {}, "caller": "main"}
+{"ts": "2026-12-01T18:02:56+00:00", "event": "subagent_stop", "agent_id": "a62db14121d00b64a", "agent_type": ""}
+{"ts": "2026-12-01T18:04:34+00:00", "event": "subagent_stop", "agent_id": "abaa7e24b3d15072f", "agent_type": "builder"}
+{"ts": "2026-12-01T18:04:50+00:00", "event": "subagent_stop", "agent_id": "ab608e9e2ad338c2b", "agent_type": ""}
+{"ts": "2026-12-01T18:05:58+00:00", "event": "subagent_stop", "agent_id": "abaa7e24b3d15072f", "agent_type": "builder"}

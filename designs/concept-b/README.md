@@ -16,7 +16,7 @@ Fresh run: `plane validate designs/concept-b --tier all --format json` (2026-12-
 | Mass (T3.mass) | 1115 g vs MTOW 1470 g: PASS |
 | Hover T/W (T3.hover_tw) | 2.44 (minimum 1.5): PASS |
 | Stall (T3.stall) | 10.5 m/s (requirement at most 13.08 m/s): PASS |
-| Static margin (T3.static_margin) | 7.8% MAC (target 5% to 15%): PASS |
+| Static margin (T3.static_margin) | 8.6% MAC (target 5% to 15%): PASS |
 | Lateral CG (T3.lateral_cg) | 0.0% of span offset (limit 2%): PASS |
 | Hover moment (T2.hover_moment) | 0.01 N m: PASS |
 | Drop test (T2.sim_drop_loads) | 6 PASS (ESCs, flight controller, receiver, GPS and airspeed mounts). 17 SKIP, one per joint, because the joint rating is a placeholder. |
@@ -59,7 +59,7 @@ Every value still marked "placeholder - not from source" (or `rating_basis: plac
 - **GPS:** none; mass and box are sourced.
 - **Airspeed and pitot:** airspeed box (20 x 15 x 8 mm); pitot rating and derived mass (20.9 g). Weigh them.
 - **Tilt servos:** box (23 x 12 x 24). Mass and model are sourced (ES3059MD); torque at 6 V is not published, so test it.
-- **Elevon servos:** box (23 x 12 x 24) and position (y = +-200). Replace by measuring the purchased servo; position follows the wing bay layout.
+- **Elevon servos:** box (23 x 12 x 24) at x = 125 and y = +-200 (glued into a foam pocket; pushrod to the elevon horn). Replace by measuring the purchased servo; position follows the wing bay layout.
 - **Wing and spar:** airfoil name, thickness ratio 0.15, wing mass (233 g), spar geometry, spar position (x = 105), spar mass (25 g) and tube part number. Replace with an airfoil choice (design decision) and weighing the hot-wired wing; weigh the purchased tube, and fix the position from the spar bay.
 - **Elevons:** chord, span, thickness ratio (0.2), flat airfoil and mass (18 g, includes balance). Replace with a design decision, then weigh the hot-wired parts.
 - **Pivot blocks:** mass (35 g) and box (30 x 24 x 30). Replace by weighing the printed block; the print size is a decision.

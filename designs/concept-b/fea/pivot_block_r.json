@@ -79,7 +79,7 @@
           "force_n": [
             30.299,
             13.202,
-            0.0
+            -0.0
           ],
           "moment_nmm": [
             150.19,
@@ -122,7 +122,7 @@
   "status": "PASS",
   "worst_case": "landing",
   "design": "concept-b",
-  "hash": "0a97de63c4160775",
-  "generated": "2026-12-01T17:58:10+00:00",
+  "hash": "5fa9bdafb677f4c6",
+  "generated": "2026-12-01T18:04:59+00:00",
   "opencae_version": "0.2.0"
 }
