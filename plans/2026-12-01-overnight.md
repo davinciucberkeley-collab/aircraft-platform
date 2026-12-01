@@ -39,6 +39,7 @@ Conductor: Opus (main session). Follows `standards/agents.md` v0.2. Continues `p
 - To confirm: the conductor changed its own 2026-11-30 joint decision for the tilt servos (screwed to the printed block → glued into a wing foam pocket with a pushrod), because the model already had them on the wing and S12's flown builds do the same (R8, B35). Not a user decision originally, but flagged so you can overrule it.
 - Airspeed-sensor mass: no source found on allowed hosts (S14); part of the host list above.
 - Later (not tonight): remove `legacy_part_hash` from core/aircraft_platform/fea.py once every stored FEA record has been rewritten with the new hash (R9).
+- Hosts S19 was refused (only if you want forum sources on foam pocket walls): rcuniverse.com, charlesriverrc.org, nd.edu, sites.google.com.
 - Hook design question: the post-Bash check can't tell the conductor's own commits of the agent log from the running agent's, so concurrent reviewers get false flags (R8, R9). Options: only the conductor ever commits the log and the hook trusts commits by the main session's author string, or commit the log only between agent runs. Needs a decision.
 - Anything below marked "needs user" as the night goes on.
 
@@ -152,3 +153,6 @@ Conductor: Opus (main session). Follows `standards/agents.md` v0.2. Continues `p
 **Needs the user (see the section at the top):** bench tests per `designs/concept-b/test-list.md`; one batched network approval for the part-mass hosts (holybro.com, www.expresslrs.org, www.apcprop.com, plus a battery and a servo maker) so a scout can source the remaining masses; the hook design question (conductor commits of the agent log flag running agents); confirm the Pacific-time assumption and the tilt-servo mounting change.
 **Optional polish R10 left (not done, low value):** inline B38's test helper; trim the README parts table that repeats plane.yaml masses; remove `legacy_part_hash` once concept-a's FEA records are rewritten.
 - User: "yes keep going with the polish items" → B45 (pitot channel + airspeed real size), S19 (pocket-wall guidance, proposal only), B46 (README trim, after B45), R13.
+- S19 (haiku): **none found**: no opened source gives a minimum foam wall around servo pockets, so no standards proposal. A Flite Test DLG build routes pockets so the servo protrudes ~1/16" and is taped over (flush servos are normal practice). Blocked hosts listed under Needs the user.
+- B45 (haiku): **pass.** Pitot moved to [-20,85,0] with its rear 25.75 mm in a leading-edge foam channel (≈ 28 % of its length, embed limit 35 %); airspeed module at real size 25×17×13, pad 8.5 N, PASS (static 0.2 N, drop 0.8 N); 107/34/0; SM 8.3 %; T/W 2.44; baseline unchanged; test-list and README updated.
+- B46: launched (README trim).
