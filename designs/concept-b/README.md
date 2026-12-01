@@ -17,11 +17,11 @@ Fresh run: `plane validate designs/concept-b --tier all --format json` (2026-12-
 | Hover T/W (T3.hover_tw) | 2.44 (minimum 1.5): PASS |
 | Stall (T3.stall) | 10.5 m/s (requirement at most 13.08 m/s): PASS |
 | Static margin (T3.static_margin) | 8.6% MAC (target 5% to 15%): PASS |
-| Lateral CG (T3.lateral_cg) | 0.0% of span offset (limit 2%): PASS |
+| Lateral CG (T3.lateral_cg) | 0.2% of span offset (limit 2%): PASS (was 0.0% before the GPS moved to y -120, B44) |
 | Hover moment (T2.hover_moment) | 0.01 N m: PASS |
 | Drop test (T2.sim_drop_loads) | 6 PASS (ESCs, flight controller, receiver, GPS and airspeed mounts). 17 SKIP, one per joint, because the joint rating is a placeholder. |
 | Joint loads (T2.joint_load) | 6 PASS (the same six mounts). 17 SKIP, one per joint, because the joint rating is a placeholder. |
-| FEA, pivot blocks (T2.fea_strength) | 4 PASS, safety factors 28.42 to 42.77 |
+| FEA, pivot blocks (T2.fea_strength) | 4 PASS, safety factors 28.44 to 42.77 |
 | Part 107 mass (T5.part107_mass) | 1115 g vs 24947 g: PASS |
 
 The 34 SKIPs are the 17 joint-load and 17 drop-load checks above (the new one is the pitot mount). `designs/concept-b/baseline.json` records these 34 known SKIPs for CI.
@@ -44,7 +44,7 @@ Not accepted until the bench tests in [test-list.md](test-list.md) are entered a
 | Pivot blocks, 2 x printed PETG | 35 each | Placeholder. S12a A1 estimate 25 to 45 g. |
 | Elevons, 2 x XPS | 18 each | Placeholder (includes balance). |
 | Receiver | 5 | Placeholder. Moved to y = -85. |
-| GPS, Holybro M10 GPS V2 | 36.8 | Sourced: [Holybro M9N & M10 GPS V2 page](https://holybro.com/products/m9n-m10-gps-v2). Box 51 x 51 x 18.5 mm (real size), just behind the spar at x 111.5..162.5, y -60, away from the battery and ESC leads (ArduPilot: check compass offsets < 600 at setup). Tape pad 25.5 N. May protrude through the top skin at the rear edge. |
+| GPS, Holybro M10 GPS V2 | 36.8 | Sourced: [Holybro M9N & M10 GPS V2 page](https://holybro.com/products/m9n-m10-gps-v2). Box 51 x 51 x 18.5 mm (real size), just behind the spar at x 111.5..162.5, y -120 (moved from y -60 in B44, away from the Kakute H7 Wing power board, S18; ArduPilot: check compass offsets < 600 at setup). Tape pad 25.5 N. May protrude through the top skin at the rear edge. |
 | Airspeed sensor, Holybro I2C (MS5525DSO) | 4.1 | Sourced: [Holybro digital airspeed page](https://holybro.com/products/digital-air-speed-sensor-standard); chart lists 4.1 / 4.1 / 2.6 g with no reliable column match, the larger is used. Box 20 x 15 x 8 mm is a placeholder. On a Kakute H7 Wing I2C port. |
 | Pitot tube with tubing | 20.9 | Derived: 38.3 g DLVR kit minus 17.4 g module (assumes the same Holybro pitot). Box 91.5 x 28 x 30 mm, from the DLVR page. Sticks out ahead of the leading edge at y = 85, inboard of the prop disc. Glued, rating placeholder. |
 | Fins, 2 x | 20 each | Placeholder. |

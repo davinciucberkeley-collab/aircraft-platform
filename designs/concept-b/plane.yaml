@@ -224,13 +224,14 @@ components:
     mass_g: 5
     manufacturing: {method: purchased, part_number: "RC receiver (placeholder - not from source)"}
   # GPS: Holybro M9N & M10 GPS V2, 36.8 g, phi51 x 18.5 mm modelled as a 51 x 51 x 18.5 box (https://holybro.com/products/m9n-m10-gps-v2, S15).
-  # Placed aft of the spar at x 111.5..162.5, y -85.5..-34.5: just behind the spar, about 50 mm aft of the battery (x 28..62) and 40 mm aft of esc_l, as far from the power leads as the layout allows.
-  # ArduPilot compass rules (S17, https://ardupilot.org/plane/docs/common-magnetic-interference.html): mount away from magnetic sources, keep power wires short and twisted; at setup check compass offsets < 600.
+  # Moved from y -60 to y -120 (B44): the Kakute H7 Wing FC sits at y -22.5..22.5 and the GPS at y -60 was only about 12 mm from its edge. S18 (https://ardupilot.org/plane/docs/common-kakuteh7wing.html) says "Integrated 6S, 120A battery monitor" and "Separate stacked power supply and power monitor board for isolation", so battery current is sensed right under the FC. At y -120 the GPS inner edge is about 72 mm from the FC edge.
+  # ArduPilot compass rules (S17, https://ardupilot.org/plane/docs/common-magnetic-interference.html): mount on a mast up and away from magnetic sources, away from the power distribution board; keep power wires short and twisted; field "decreases as a function of the cube of the distance"; at setup check compass offsets < 600.
+  # Position x 111.5..162.5, y -145.5..-94.5: behind the spar (x 100..110), clear of esc_l (x 8..72) and elevon_servo_l (y -206..-194). The airfoil check below was made at y -60 and is not repeated at y -120.
   # Airfoil check: a 15 % section is 28.9 mm thick at x 111.5, 24.0 mm at x 137 and 18.0 mm at x 162.5, so the 18.5 mm unit fits except the last few mm aft; it should sit on the top skin for sky view and may protrude through the skin there (noted).
   - id: gps
     type: other
     geometry: {box: {size: [51, 51, 18.5]}}
-    position: [137, -60, 0]
+    position: [137, -120, 0]
     mass_g: 36.8
     manufacturing: {method: purchased, part_number: "Holybro M10 GPS V2"}
   # Airspeed: Holybro I2C digital airspeed sensor, MS5525DSO variant, on an I2C port of the Kakute H7 Wing (S17; https://holybro.com/products/digital-air-speed-sensor-standard, via S15).
@@ -335,7 +336,7 @@ attachments:
   # receiver-mount: 5 N/cm PS x 15 mm pad (short side of receiver 25 x 15 x 6 mm box) = 7.5 N, derived
   - {id: receiver-mount, parent: wing, child: receiver, method: tape, location: [30, -85, 0], embed_ok: true, rated_load_n: 7.5, rating_basis: derived, description: "tesa 4952 foam tape; rated from adhesion to PS 5 N/cm x 15 mm pad"}
   # gps-mount: 5 N/cm PS x 51 mm pad (shorter in-plane side of gps 51 x 51 x 18.5 box) = 25.5 N, derived
-  - {id: gps-mount, parent: wing, child: gps, method: tape, location: [137, -60, 0], embed_ok: true, rated_load_n: 25.5, rating_basis: derived, description: "tesa 4952 foam tape; rated from adhesion to PS 5 N/cm x 51 mm pad"}
+  - {id: gps-mount, parent: wing, child: gps, method: tape, location: [137, -120, 0], embed_ok: true, rated_load_n: 25.5, rating_basis: derived, description: "tesa 4952 foam tape; rated from adhesion to PS 5 N/cm x 51 mm pad"}
   # airspeed-mount: 5 N/cm PS x 15 mm pad (shorter in-plane side of airspeed 20 x 15 x 8 placeholder box) = 7.5 N, derived
   - {id: airspeed-mount, parent: wing, child: airspeed, method: tape, location: [40, 85, 0], embed_ok: true, rated_load_n: 7.5, rating_basis: derived, description: "tesa 4952 foam tape; rated from adhesion to PS 5 N/cm x 15 mm pad"}
   # Pitot: glued at the leading edge (not embed_ok: it must stay outside the slab); rating placeholder, bench test on test-list.md.

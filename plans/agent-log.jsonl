@@ -215,3 +215,8 @@
 {"ts": "2026-12-01T18:13:05+00:00", "event": "subagent_stop", "agent_id": "a5861e66a0ebafd8c", "agent_type": ""}
 {"ts": "2026-12-01T18:13:16+00:00", "event": "subagent_stop", "agent_id": "aac33c279715cc0f9", "agent_type": "scout"}
 {"ts": "2026-12-01T18:13:32+00:00", "event": "subagent_stop", "agent_id": "a5545d3a4d6c5c03f", "agent_type": "builder"}
+{"ts": "2026-12-01T18:13:55+00:00", "event": "agent_done", "step": "B44", "subagent_type": "builder", "model": "haiku", "description": "B44 move GPS away from FC", "plan": "plans/2026-12-01-overnight.md", "usage": {}, "caller": "main"}
+{"ts": "2026-12-01T18:14:03+00:00", "event": "subagent_stop", "agent_id": "ae5b7bc8eb211b742", "agent_type": ""}
+{"ts": "2026-12-01T18:16:23+00:00", "event": "subagent_stop", "agent_id": "aa6b164f45d800ee7", "agent_type": "builder"}
+{"ts": "2026-12-01T18:16:34+00:00", "event": "subagent_stop", "agent_id": "aa06423bbbe10f4ce", "agent_type": ""}
+{"ts": "2026-12-01T18:16:37+00:00", "event": "subagent_stop", "agent_id": "aa6b164f45d800ee7", "agent_type": "builder"}
