@@ -87,3 +87,4 @@
 {"ts": "2026-12-01T01:47:27+00:00", "event": "bash_write_violation", "caller": "reviewer", "files": ["plans/agent-log.jsonl"]}
 {"ts": "2026-12-01T01:47:33+00:00", "event": "subagent_stop", "agent_id": "a3bf724fed1427934", "agent_type": ""}
 {"ts": "2026-12-01T01:49:07+00:00", "event": "subagent_stop", "agent_id": "a8c7481ec663b8df8", "agent_type": "reviewer"}
+{"ts": "2026-12-01T01:49:39+00:00", "event": "agent_done", "step": "B24", "subagent_type": "builder", "model": "haiku", "description": "B24 apply R5 text fixes", "plan": "plans/2026-11-30-new-plane.md", "usage": {}, "caller": "main"}
