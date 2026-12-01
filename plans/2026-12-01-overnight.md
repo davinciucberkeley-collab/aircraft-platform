@@ -7,6 +7,12 @@ Conductor: Opus (main session). Follows `standards/agents.md` v0.2. Continues `p
   - Read as: work autonomously until 4:00 am, assumed Pacific (UC Berkeley) = 12:00 UTC; never prompt the user (no environment/network prompts, no questions); anything that needs the user goes under "Needs the user" below and the conductor moves on.
   - Pacing: the conductor schedules its own check-ins with send_later (about every 40 min) so work continues while no one is typing; last check-in at about 11:30 UTC writes the handoff.
 
+## User decisions (2026-12-01, morning)
+- "for number 5 yes I did mean pacific" → 4:00 am Pacific confirmed.
+- "For number 2, go ahead and send it and I'll aprove" → hosts approved: holybro.com, www.holybro.com, www.expresslrs.org, expresslrs.org, www.apcprop.com, www.gensace.de, www.genstattu.com, emaxmodel.com, www.emaxmodel.com. S15 launched to source the remaining part masses.
+- Tilt servos: "I worry about the strength of that joint, but maybe its something thats meant to break in a crash and be easy to fix" → open; conductor answered in chat (designed weak link), waiting on the user.
+- Hook question (#4): "I don't really understand the problem" → conductor explained in chat and adopted option (b) as a conductor process rule (commit the agent log only when no agent is running); no code change.
+
 ## Needs the user (morning)
 - Bench tests for the 16 joints in `designs/concept-b/test-list.md` (physical; each row has a pass target).
 - Network hosts S14 needed for part masses (not requested, to avoid prompting): holybro.com (GPS), www.expresslrs.org (receiver), www.apcprop.com (prop mass); a battery maker's site and a servo maker's site (none tried). One batched approval in the morning would let a scout source the remaining part masses.
@@ -48,6 +54,7 @@ Conductor: Opus (main session). Follows `standards/agents.md` v0.2. Continues `p
 | B38 | Builder | easy | Haiku | brief `.../briefs/B38.md` (R9: test gap) | new case in `tests/test_fea.py` | an attachment-description edit keeps a stored FEA record current; fails if description is removed from the stripped keys; pytest green |
 | R10 | Reviewer | hard | Opus | B37, B38 diff + R9 blocking | `reviews/2026-12-01-overnight-r10.md` | R9 blocking checked first; validators pasted |
 | B39 | Builder | easy | Haiku | R10 NB1: plane.yaml wing comment | one comment line in `designs/concept-b/plane.yaml` | comment says 33 mm at 220 mm chord; validate counts unchanged with no FEA rerun (B36 makes text edits safe) |
+| S15 | Scout | easy | Haiku | brief `plans/2026-12-01-overnight/briefs/S15.md` (hosts approved by the user) | append to `knowledge/approaches/concept-b-part-masses.md` | each remaining part kind sourced or none found; every URL opened |
 | R9 | Reviewer | hard | Opus | B33-B36, B34 diff | `reviews/2026-12-01-overnight-r9.md` | validators, pytest, baseline check pasted; scorecard |
 | R8 | Reviewer | hard | Opus | overnight batch diff | `reviews/2026-12-01-overnight-r8.md` | validators + pytest + baseline check pasted; scorecard |
 | AU2 | Auditor | easy | Haiku | this plan, agent log | report to conductor | stalls, loops, broken rules, dropped requests |
