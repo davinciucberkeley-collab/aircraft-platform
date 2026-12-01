@@ -1,0 +1,70 @@
+# Plan: concept B detailed design (2026-12-01)
+
+Conductor: Opus (main session). Follows `standards/agents.md` v0.2 and `skills/agent-roles/SKILL.md`. Builds on `plans/2026-11-30-new-plane.md` and `plans/2026-12-01-overnight.md`.
+Status: **draft, waiting for the user's approval. Nothing launched.**
+
+## Request (user's words), task checklist
+- [ ] "okay, I see the 3D model, but this looks like a concept model, not an actual design with actual parts. There is no airfoil, the propellors are disks. Is this not a fully fledged concept?"
+- [ ] "yes lets do that, make a detailed design"
+
+## Goal
+Turn `designs/concept-b` from boxes and cylinders into real part geometry (one mesh per part, like concept A's 104 STLs), keeping every number sourced or marked and `plane validate` at 0 FAIL throughout:
+- a real reflexed flying-wing airfoil, and a wing lofted from its coordinates with the spar slot, battery bay, servo pockets, pitot channel and GPS recess cut in;
+- printed parts at their real shape: pivot yokes with 693ZZ bearing seats and pin, fins/feet, mounts and brackets;
+- bought parts as simplified real-shape meshes: motor cans and shafts, servos with tabs, battery brick, GPS puck, FC, ESCs, airspeed module, pitot;
+- the stress check (FEA) rerun on the real printed geometry instead of solid boxes.
+Props stay swept discs in the design file: the validator uses them to catch prop strikes. (Cosmetic blades only for an exported 3D view, optional and last.)
+
+## Approach (conductor decision, after checking what exists)
+- **Geometry builder:** reuse the platform's own `core/aircraft_platform/importers/dbf_geometry.py` (prism, revolve, loft, boolean cuts via trimesh + manifold3d, already dependencies; it built concept A's meshes). No CadQuery: only its kernel (OCP) is installed, and a second geometry stack would duplicate what the repo has (subtract/consolidate before add).
+- **How a design gets meshes:** CLAUDE.md says changing a design never needs platform code; if it does, the CLI is missing a command. So the first platform unit adds `plane mesh designs/<id>`: it reads a per-design shape spec (`designs/<id>/cad/shapes.yaml`: per component, primitives + cuts in the dbf_geometry format), writes `designs/<id>/meshes/<component>.stl`, and prints what it wrote. plane.yaml then points each component at its mesh (`geometry: {mesh: {file: meshes/<id>.stl}}`), as concept A does. Tests and docs come with it.
+- **Wing aero:** with a mesh wing, the validator measures the planform from the geometry (41 strips) and the design declares a `planform` block (schema 0.4+), as for concept A.
+
+## Failure modes
+1. **The real airfoil may be thinner than the 15 % section assumed so far.** Reflexed sections are often 9-12 % and thin aft. Battery (22 mm at x 28-62) and elevon servos (24 mm at x 113-137) may no longer fit → S20 reports each candidate's thickness at those stations; the layout may need another pass (servos laid flat, battery moved); the conductor checks fit before choosing.
+2. **Real geometry changes the numbers.** A mesh wing's measured area, mass distribution and planform shift stall speed, static margin and the drop test → validate after every unit; fix the design, never the threshold.
+3. **Real printed parts may fail the stress check** (thin walls, bearing seats) where solid boxes passed with 28× margin → subtract-first redesign (modify shape before adding material); a failing yoke is the most likely hard problem, so it goes first.
+4. **Mesh parts clip each other** where boxes didn't (attachment overlap limits, embed rules) → each unit validates T1 at every tilt angle.
+5. **Scope and usage.** This is days of agent work. Usage limits stopped the overnight run once → small units, each committed when it passes; handoff in this file at each pause.
+6. **Platform change risk** (`plane mesh`): new command must not change any existing design's results → full pytest + every design's validate counts unchanged, as for B27/B28.
+7. **Sources:** airfoil coordinates and polar data must come from opened pages (CLAUDE.md); hosts need approval (below).
+8. **Hook false positives:** commit only when no agent is running (overnight rule).
+
+## Open decisions and permissions
+- **D1 (user): approve this plan.**
+- **D2 (user, after S20): pick the airfoil** from 2-4 sourced candidates; the conductor recommends.
+- **Network (user, one prompt now):** `airfoiltools.com` / `www.airfoiltools.com` (airfoil coordinates and polars) and `m-selig.ae.illinois.edu` (UIUC airfoil database). Nothing else expected; any further host goes to Needs the user, not a prompt.
+- Push to `claude/admiring-hamilton-2g2xv0` only; no PRs (user, 2026-11-30).
+
+## Order (hardest first)
+1. **Wave 1, foundations:** S20 airfoil options (parallel with B48 `plane mesh` command) → R14 → D2 airfoil choice.
+2. **Wave 2, mechanism first:** T11 writes the shape-spec briefs → B49 tilt yokes + pivot blocks + bearing seats + pin → FEA on the real yokes → fix units if they fail → R15.
+3. **Wave 3, wing:** B50 wing loft from the chosen airfoil with all cut-outs; layout fixes if parts don't fit → R16.
+4. **Wave 4, remaining parts:** B51 fins/feet and mounts; B52 bought-part shapes → full validate, FEA, baseline, test-list regen (B53) → R17.
+5. Optional: cosmetic prop blades in the exported GLB only.
+AU5 auditor every 30-60 min of active running.
+
+## Agent table
+
+| Step | Role | Tier | Model | Input | Output | Pass criterion |
+|---|---|---|---|---|---|---|
+| S20 | Scout | hard | Sonnet | brief `plans/2026-12-01-concept-b-detailed/briefs/S20.md`: reflexed flying-wing airfoils at Re ≈ 2.5e5 (17 m/s, 220 mm chord), from airfoiltools.com / UIUC | `knowledge/approaches/concept-b-airfoil.md` + coordinate files in `knowledge/data/airfoils/` | 2-4 candidates, each with sourced coordinates, Cm0 (reflex, ≥ 0 wanted), Clmax near Re 2.5e5, t/c, and thickness at x = 28-62 mm and 113-137 mm on a 220 mm chord; every URL opened |
+| B48 | Builder | hard | Sonnet | brief `.../briefs/B48.md`: `plane mesh` CLI command over dbf_geometry | `core/aircraft_platform/cli.py` (+ small module), tests, README section | pytest green; every existing design's validate counts unchanged; a sample spec builds STLs that load in validate |
+| R14 | Reviewer | hard | Opus | S20 + B48 | `reviews/2026-12-01-detailed-r14.md` | sources spot-checked; command reviewed; scorecard |
+| T11 | Tactician | hard | Opus | chosen airfoil (D2), concept-b plane.yaml, S12 mechanism file, B48 command | shape-spec briefs under `plans/2026-12-01-concept-b-detailed/briefs/` (B49-B52) | each brief builder-ready (exact spec format, dimensions with sources or marked, pass check, stop rule) |
+| B49 | Builder | hard | Sonnet | T11 brief: tilt yokes, pivot blocks, 693ZZ seats, pin | `designs/concept-b/cad/shapes.yaml` (yoke part), meshes, plane.yaml mesh refs; `plane fea` rerun | 0 FAIL incl. every tilt-angle sweep; FEA on the real yokes PASS or a named failure reported |
+| B50 | Builder | hard | Sonnet | T11 brief: wing loft from the chosen airfoil + cut-outs | shapes.yaml (wing), meshes, plane.yaml (mesh wing + planform) | 0 FAIL; measured area within 1 % of declared; stall ≤ 13.08 m/s at MTOW; SM 5-15 % |
+| B51 | Builder | easy | Haiku | T11 brief: fins/feet, mounts | shapes.yaml, meshes, plane.yaml | 0 FAIL; drop test at rest ≤ 30° tip |
+| B52 | Builder | easy | Haiku | T11 brief: bought-part shapes (motors, servos, battery, GPS, FC, ESCs, airspeed, pitot) | shapes.yaml, meshes, plane.yaml | 0 FAIL; masses unchanged (shape only) |
+| B53 | Builder | easy | Haiku | after B49-B52 | fea rerun, validate, baseline, test-list regen, README | 0 FAIL; baseline check exit 0; README status matches validate |
+| B54 | Builder | easy | Haiku | one named failure from B49-B53 + subtract-first rule (conductor or T11 writes each brief) | edit to the named files | that check passes, no new FAIL; fix report names remove/modify/consolidate/add |
+| R15 | Reviewer | hard | Opus | wave 2 diff | `reviews/<date>-detailed-r15.md` | validators pasted; mechanism and FEA judged |
+| R16 | Reviewer | hard | Opus | wave 3 diff | `reviews/<date>-detailed-r16.md` | validators pasted; wing and fit judged |
+| R17 | Reviewer | hard | Opus | wave 4 diff | `reviews/<date>-detailed-r17.md` | validators pasted; scorecard |
+| AU5 | Auditor | easy | Haiku | this plan, agent log | report to conductor | stalls, loops, broken rules, dropped requests |
+
+## Overrides
+- None.
+
+## Results
+- (empty until approval)
