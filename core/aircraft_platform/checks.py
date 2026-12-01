@@ -35,7 +35,10 @@ STD = "design-standards.yaml#"
 def _version_at_least(design, minimum):
     """True when the design's schema_version (default "0.1") is minimum or later."""
     def key(v):
-        return tuple(int(x) for x in str(v).split("."))
+        try:
+            return tuple(int(x) for x in str(v).split("."))
+        except (ValueError, TypeError, AttributeError):
+            return (0,)  # malformed version: below every minimum; T0.schema reports it
     return key(design.data.get("schema_version", "0.1")) >= key(minimum)
 
 

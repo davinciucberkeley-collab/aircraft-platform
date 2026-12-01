@@ -28,6 +28,15 @@ def test_description_needs_v05():
     assert 'attachment.description needs schema_version "0.5"' in msgs
 
 
+def test_malformed_version_fails_without_exception():
+    data = pm_design(version="0.4")
+    data["schema_version"] = "v0.5"
+    rep = tier0_schema(Design(data=data, path=None))
+    fails = {r.check_id for r in rep.results if r.status == FAIL}
+    assert "T0.schema" in fails
+    assert "T0.version" in fails
+
+
 def test_v05_accepts_earlier_features():
     data = copy.deepcopy(load_design(DESIGNS_DIR / "concept-b" / "plane.yaml").data)
     data["schema_version"] = "0.5"

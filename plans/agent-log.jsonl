@@ -118,3 +118,6 @@
 {"ts": "2026-12-01T06:15:58+00:00", "event": "agent_done", "step": "R7", "subagent_type": "reviewer", "model": "opus", "description": "R7 review cleanups batch", "plan": "plans/2026-12-01-concept-b-followups.md", "usage": {}, "caller": "main"}
 {"ts": "2026-12-01T06:16:11+00:00", "event": "subagent_stop", "agent_id": "aa5834bb74ccf0306", "agent_type": ""}
 {"ts": "2026-12-01T06:23:01+00:00", "event": "subagent_stop", "agent_id": "abb3b4325008490e3", "agent_type": "reviewer"}
+{"ts": "2026-12-01T06:24:08+00:00", "event": "subagent_stop", "agent_id": "afb7861a9df2a61d2", "agent_type": ""}
+{"ts": "2026-12-01T06:26:33+00:00", "event": "bash_write_violation", "caller": "builder", "files": ["plans/2026-12-01-concept-b-followups.md", "plans/agent-log.jsonl", "plans/conductor-edits.md", "tools/agent_hooks.py"]}
+{"ts": "2026-12-01T06:26:35+00:00", "event": "subagent_stop", "agent_id": "a96be37424bf9405b", "agent_type": "builder"}
