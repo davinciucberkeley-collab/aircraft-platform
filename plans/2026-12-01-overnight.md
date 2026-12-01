@@ -41,4 +41,6 @@ Conductor: Opus (main session). Follows `standards/agents.md` v0.2. Continues `p
 - None.
 
 ## Results
-- (empty)
+- B31: launched (06:28 UTC). Check-in 1 scheduled for 07:09 UTC.
+- Conductor check: `plane build-index` includes concept-b (concept-b.glb, mass, scorecard; tiers listed; accepted false). Viewer data OK, no change needed.
+- B32 brief written (runs after B31 and B30, so it reports the final state).
