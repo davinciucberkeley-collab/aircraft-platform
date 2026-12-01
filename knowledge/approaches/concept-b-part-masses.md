@@ -80,6 +80,52 @@ One block per part kind. Candidates are listed inside each block. Fields are ada
 - **Cost to us:** none found.
 - **Fit with our requirements:** blocked on host www.apcprop.com.
 
+### S15, 2026-12-01: GPS module with compass (Holybro)
+- **Who did it:** Holybro (M9N GPS; M9N & M10 GPS V2 IP67).
+- **Source:**
+  - https://holybro.com/products/m9n-gps (opened; spec table, V1 and V2 columns)
+  - https://holybro.com/products/m9n-m10-gps-v2 (opened; spec table)
+- **Evidence it worked:** claimed only (manufacturer spec table).
+- **Cost to us:** M9N GPS V1: 32 g, dimension phi50 x 14.4 mm. M9N & M10 GPS V2 (IP67): 36.8 g, phi51 x 18.5 mm. Both: IST8310 compass, input 4.7-5.2 V, under 200 mA at 5 V, UBX/NMEA output. The M9N page's V1/V2 column order is read from flat text, so check the V1 and V2 pairing on the live page before using.
+- **Fit with our requirements:** a GPS with compass and a stated mass. Pick V2 for the IP67 rating. The M10 page (https://holybro.com/products/m10-gps-module) returned 404, so no M10-only mass is sourced.
+
+### S15, 2026-12-01: Airspeed sensor (Holybro DroneCAN DLVR and standard)
+- **Who did it:** Holybro.
+- **Source:**
+  - https://holybro.com/products/high-precision-dronecan-airspeed-sensor-dlvr (opened; spec list and comparison chart)
+  - https://holybro.com/products/digital-air-speed-sensor-standard (opened; comparison chart)
+- **Evidence it worked:** claimed only (manufacturer spec).
+- **Cost to us:** DroneCAN DLVR: sensor module 17.4 g (chart, first column), 29 x 35.5 x 16.5 mm, working 4.75-5.25 V, about 100 mA; kit with pitot tube and tubing 38.3 g. Standard page chart lists sensor module weights of 4.1 g and 2.6 g for the I2C variants (MS4525/AS1318C/MS5525 class). The chart column labels are not confirmed in the flat text, so do not assign 4.1 g or 2.6 g to a named sensor until the live page is checked.
+- **Fit with our requirements:** a DLVR-class sensor with a stated module mass and a kit mass. The 38.3 g kit includes the pitot tube, which is the closer comparison for the placeholder.
+
+### S15, 2026-12-01: ELRS receiver
+- **Who did it:** not found on the allowed hosts.
+- **Source (opened, no receiver mass):** https://www.expresslrs.org/ ; https://www.expresslrs.org/hardware/pwm-receivers/ ; https://www.expresslrs.org/hardware/spi-receivers/ ; https://www.expresslrs.org/hardware/hardware-selection/ ; https://www.expresslrs.org/quick-start/receivers/iflight900/ ; https://www.expresslrs.org/quick-start/receivers/diy900/ ; https://www.expresslrs.org/quick-start/receivers/matek2400/ ; https://www.expresslrs.org/quick-start/receivers/betafpv900/ ; https://www.expresslrs.org/quick-start/receivers/jumper900/
+- **Evidence it worked:** not found.
+- **Cost to us:** none found. The homepage says "from 0.46g nano receivers" (generic, not a named part). Receiver pages link to makers (for example emax-usa.com, flywoo.net, betafpv.com), and none of those hosts are on the allowed list, so they were not opened.
+- **Fit with our requirements:** no sourced mass for a specific ELRS receiver.
+
+### S15, 2026-12-01: APC 10x4.7-SF propeller
+- **Who did it:** APC Propellers.
+- **Source:** https://www.apcprop.com/product/10x4-7sf/ (opened). The S14 slug 10x47sf returned 404 on this host, not 403.
+- **Evidence it worked:** claimed only (manufacturer spec table).
+- **Cost to us:** Product Weight 0.42 oz, which is about 11.9 g (converted by us). Diameter 10 in, pitch 4.7 in, hub 0.50 in, Slow Flyer, product code LP10047SF.
+- **Fit with our requirements:** this resolves the propeller placeholder with a sourced mass.
+
+### S15, 2026-12-01: 3S LiPo, 2200-4000 mAh, at least 20 C
+- **Who did it:** Tattu (GensTattu store).
+- **Source:** https://www.genstattu.com/tattu-1800mah-75c-3s1p-lipo-battery-pack-with-xt60-plug.html (opened)
+- **Evidence it worked:** claimed only (retailer spec).
+- **Cost to us:** Tattu 1800 mAh 3S 75C, 11.1 V, XT60: net weight 159 g (+/-20 g), 105 x 35 x 19.3 mm, 75 C continuous, 150 C burst. Capacity is below the 2200-4000 mAh range, so it fails the capacity requirement but is the only in-range-C candidate with a sourced mass.
+- **Fit with our requirements:** no candidate in the 2200-4000 mAh range has a sourced mass yet. The category page (https://www.genstattu.com/3s-11-1v-lipo-battery.html, opened) lists Gens Ace 2200 mAh 3S 25 C, but its mass was not opened, so it is not a sourced candidate.
+
+### S15, 2026-12-01: Metal-gear servo, 9-25 g class, torque at 6 V
+- **Who did it:** not found.
+- **Source:** https://emaxmodel.com/ and https://www.emaxmodel.com/ (opened; homepage only, no servo product page with mass or torque).
+- **Evidence it worked:** not found.
+- **Cost to us:** none found. No EMAX servo page was reached.
+- **Fit with our requirements:** no sourced servo mass or torque yet.
+
 ## Comparison
 | Part kind | Candidate | Mass g | Key spec | Source |
 |---|---|---|---|---|
@@ -93,6 +139,12 @@ One block per part kind. Candidates are listed inside each block. Fields are ada
 | Metal-gear servo | none found | not found | not found | no source opened |
 | 3S LiPo 20 C | none found | not found | not found | no source opened |
 | APC 10x4.7-SF prop | none found | not found | not found | https://www.apcprop.com/product/10x47sf/ refused (403) |
+| S15, 2026-12-01: GPS with compass | Holybro M9N GPS V1 / M9N & M10 GPS V2 | 32 (V1); 36.8 (V2) | phi50x14.4 / phi51x18.5 mm, IST8310, 4.7-5.2 V, <200 mA | https://holybro.com/products/m9n-gps ; https://holybro.com/products/m9n-m10-gps-v2 |
+| S15, 2026-12-01: Airspeed sensor | Holybro DroneCAN DLVR | 17.4 (module); 38.3 (kit with pitot) | 29x35.5x16.5 mm, DroneCAN, 4.75-5.25 V | https://holybro.com/products/high-precision-dronecan-airspeed-sensor-dlvr |
+| S15, 2026-12-01: ELRS receiver | none found | not found | not found | 9 expresslrs.org pages opened, no mass |
+| S15, 2026-12-01: APC 10x4.7-SF prop | APC 10x4.7SF (LP10047SF) | about 11.9 (0.42 oz, converted) | 10 in, pitch 4.7 in, Slow Flyer | https://www.apcprop.com/product/10x4-7sf/ |
+| S15, 2026-12-01: 3S LiPo 2200-4000 mAh, 20 C+ | none in range with mass; Tattu 1800 mAh 3S 75C (out of capacity range) | 159 (+/-20) | 1800 mAh, 75 C, 150 C burst, 105x35x19.3 mm | https://www.genstattu.com/tattu-1800mah-75c-3s1p-lipo-battery-pack-with-xt60-plug.html |
+| S15, 2026-12-01: Metal-gear servo | none found | not found | not found | emaxmodel.com homepage only |
 
 ## Gaps
 - **Blocked hosts (403 from the proxy, not retried):** holybro.com (M8N and M9N GPS product pages), www.expresslrs.org, www.innov8tivedesigns.com, www.apcprop.com. Needed hosts: holybro.com, www.expresslrs.org, www.apcprop.com. Innov8tive Designs was not fetched successfully, so its pages are unknown.

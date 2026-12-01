@@ -177,3 +177,7 @@
 {"ts": "2026-12-01T09:11:40+00:00", "event": "subagent_stop", "agent_id": "a6f7fa4a473cedbaf", "agent_type": "builder"}
 {"ts": "2026-12-01T09:12:17+00:00", "event": "subagent_stop", "agent_id": "acf7f76a53ef4ab18", "agent_type": ""}
 {"ts": "2026-12-01T16:09:52+00:00", "event": "subagent_stop", "agent_id": "a19ff3bace530e611", "agent_type": ""}
+{"ts": "2026-12-01T17:35:02+00:00", "event": "agent_done", "step": "S15", "subagent_type": "scout", "model": "haiku", "description": "S15 remaining part masses scout", "plan": "plans/2026-12-01-overnight.md", "usage": {}, "caller": "main"}
+{"ts": "2026-12-01T17:35:23+00:00", "event": "subagent_stop", "agent_id": "a92b5796ef271a91b", "agent_type": ""}
+{"ts": "2026-12-01T17:37:36+00:00", "event": "subagent_stop", "agent_id": "a878199a1880e155d", "agent_type": ""}
+{"ts": "2026-12-01T17:37:51+00:00", "event": "subagent_stop", "agent_id": "a0b6c89b2cd8a6d3e", "agent_type": "scout"}

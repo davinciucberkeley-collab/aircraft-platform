@@ -10,6 +10,7 @@ Conductor: Opus (main session). Follows `standards/agents.md` v0.2. Continues `p
 ## User decisions (2026-12-01, morning)
 - "for number 5 yes I did mean pacific" → 4:00 am Pacific confirmed.
 - "For number 2, go ahead and send it and I'll aprove" → hosts approved: holybro.com, www.holybro.com, www.expresslrs.org, expresslrs.org, www.apcprop.com, www.gensace.de, www.genstattu.com, emaxmodel.com, www.emaxmodel.com. S15 launched to source the remaining part masses.
+- S15 (haiku): hit its 40-turn limit, then wrote up on request. Sourced: GPS Holybro M9N & M10 V2 36.8 g; airspeed Holybro DroneCAN DLVR kit 38.3 g; APC 10x4.7-SF 0.42 oz ≈ 11.9 g. None found: ELRS receiver (expresslrs.org gives no mass), 3S LiPo 2200-4000 mAh with mass, metal-gear servo (ran out of turns). gensace.de refused (403). → B40 applies the three; S16 retries servo and battery with a tight fetch budget.
 - Tilt servos: "I worry about the strength of that joint, but maybe its something thats meant to break in a crash and be easy to fix" → open; conductor answered in chat (designed weak link), waiting on the user.
 - Hook question (#4): "I don't really understand the problem" → conductor explained in chat and adopted option (b) as a conductor process rule (commit the agent log only when no agent is running); no code change.
 
@@ -55,6 +56,9 @@ Conductor: Opus (main session). Follows `standards/agents.md` v0.2. Continues `p
 | R10 | Reviewer | hard | Opus | B37, B38 diff + R9 blocking | `reviews/2026-12-01-overnight-r10.md` | R9 blocking checked first; validators pasted |
 | B39 | Builder | easy | Haiku | R10 NB1: plane.yaml wing comment | one comment line in `designs/concept-b/plane.yaml` | comment says 33 mm at 220 mm chord; validate counts unchanged with no FEA rerun (B36 makes text edits safe) |
 | S15 | Scout | easy | Haiku | brief `plans/2026-12-01-overnight/briefs/S15.md` (hosts approved by the user) | append to `knowledge/approaches/concept-b-part-masses.md` | each remaining part kind sourced or none found; every URL opened |
+| B40 | Builder | easy | Haiku | brief `.../briefs/B40.md` (S15 masses) | edit `designs/concept-b/plane.yaml`, README; fea rerun | 0 FAIL; SM 5-15 %; FEA 4 PASS; baseline check exit 0 |
+| S16 | Scout | easy | Haiku | brief `.../briefs/S16.md` (servo, battery) | append to `knowledge/approaches/concept-b-part-masses.md` | sourced or none found; ≤ 12 fetches |
+| R11 | Reviewer | hard | Opus | S15, S16, B40 diff | `reviews/2026-12-01-morning-r11.md` | validators pasted; masses checked against opened pages |
 | R9 | Reviewer | hard | Opus | B33-B36, B34 diff | `reviews/2026-12-01-overnight-r9.md` | validators, pytest, baseline check pasted; scorecard |
 | R8 | Reviewer | hard | Opus | overnight batch diff | `reviews/2026-12-01-overnight-r8.md` | validators + pytest + baseline check pasted; scorecard |
 | AU2 | Auditor | easy | Haiku | this plan, agent log | report to conductor | stalls, loops, broken rules, dropped requests |
