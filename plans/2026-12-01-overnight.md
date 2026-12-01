@@ -69,3 +69,4 @@ Conductor: Opus (main session). Follows `standards/agents.md` v0.2. Continues `p
 - B35: launched.
 - B35 (haiku): **pass.** Six tape joints `method: tape`; tilt-servo-r/l `method: glued` with the new description; test-list tilt-servo rows updated (pass targets kept). Counts identical, 0 FAIL, FEA 4 PASS, baseline check exit 0 (no update).
 - B36: launched.
+- B34 (haiku, run in parallel with B36: README vs core, no shared files): **pass.** README: MTOW wording fixed; status from a fresh validate (1246 g, T/W 2.18, stall 11.1 m/s, SM 8.7 %, 105/32/0); key parts updated (Kakute H7 Wing, Cobra 40 A, tilt servos glued); placeholder section is now a grouped summary plus the grep command, battery included. The FEA minimum SF 27.34 comes from B33's rerun, not from B36.
