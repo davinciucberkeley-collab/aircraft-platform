@@ -47,3 +47,5 @@ Conductor: Opus (main session). Follows `standards/agents.md` v0.2. Continues `p
 - B31 run 1 (haiku): stopped correctly: descriptions added (22/22), schema 0.5, table removed, but T2.fea_strength went 4 PASS → SKIP "stress results out of date" (FEA results are keyed to the design file contents). Conductor verified the parsed YAML is identical to HEAD apart from descriptions and version. Brief error (conductor): pass check 3 didn't allow for flow-style lines being rewritten. Sent back: fix two stale "see header" comments, rerun `plane fea --all`, recheck counts. Lesson: any concept-b YAML edit needs an FEA rerun; added to the B30/B32 order (B30 records the baseline only after FEA is current).
 - B31 run 2 (haiku): **pass.** Comments fixed; `plane fea --all` rerun (SF 31.05/42.88, 28.41/39.22, same as before); validate 105 PASS / 32 SKIP / 0 FAIL; 22/22 descriptions, schema 0.5.
 - B30: launched.
+- B30 (haiku): **pass.** `designs/concept-b/baseline.json` (32 known SKIPs); `plane baseline check --all` exit 0, concept-b Regressions 0; no other design touched. CI's baseline step will now pass on a PR.
+- B32: launched.

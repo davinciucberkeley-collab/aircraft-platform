@@ -23,3 +23,4 @@ The main session (conductor) may not edit core/, tests/, designs/, schema/ or .g
 | 2026-12-01 | tests/test_attachment_description.py | Commit only: B28's new test; row added before the commit. |
 | 2026-12-01 | core/aircraft_platform/checks.py | Commit only: B29 wrote it (_version_at_least helper, no behaviour change on valid files); row added before the commit. |
 | 2026-12-01 | tools/agent_hooks.py | R6/R7 follow-up: the agent-log exemption now covers only a pure append that the command did not commit (supersedes the reason in this file's earlier row today); + 2 tests in tests/test_agent_hooks.py. |
+| 2026-12-01 | designs/concept-b/baseline.json | Commit only: written by `plane baseline update` (B30, plans/2026-12-01-overnight.md); row added before the commit. |
