@@ -1,7 +1,7 @@
 # Plan: concept B detailed design (2026-12-01)
 
 Conductor: Opus (main session). Follows `standards/agents.md` v0.2 and `skills/agent-roles/SKILL.md`. Builds on `plans/2026-11-30-new-plane.md` and `plans/2026-12-01-overnight.md`.
-Status: **draft, waiting for the user's approval. Nothing launched.**
+Status: **approved by the user 2026-12-01 ("I approve"); wave 1 running.**
 
 ## Request (user's words), task checklist
 - [ ] "okay, I see the 3D model, but this looks like a concept model, not an actual design with actual parts. There is no airfoil, the propellors are disks. Is this not a fully fledged concept?"
@@ -67,4 +67,6 @@ AU5 auditor every 30-60 min of active running.
 - None.
 
 ## Results
-- (empty until approval)
+- User approved the plan ("I approve"); hosts airfoiltools.com, www.airfoiltools.com, m-selig.ae.illinois.edu approved in one prompt.
+- Conductor check: cadquery itself is not installed (only its OCP kernel); the plan already reuses dbf_geometry, so no change. Earlier chat said CadQuery was installed: corrected.
+- S20 and B48 launched in parallel (knowledge/ vs core/; no shared files).
