@@ -503,6 +503,17 @@ def test_bash_post_ignores_agent_log_appended_by_hooks(git_repo):
     assert post.returncode == 0 and post.stdout == b""
 
 
+def test_bash_post_flags_agent_log_rewrite(git_repo):
+    # appends are the hooks' own; truncating or rewriting the log is not
+    log = git_repo / "plans" / "agent-log.jsonl"
+    log.write_text(json.dumps({"event": "agent_done", "model": "haiku"}) + "\n", encoding="utf-8")
+    tid = uuid.uuid4().hex
+    _bash("pre-bash", git_repo, tid, "a12", "builder")
+    log.write_text(json.dumps({"event": "agent_done", "model": "opus"}) + "\n", encoding="utf-8")
+    out = json.loads(_bash("post-bash", git_repo, tid, "a12", "builder").stdout.decode("utf-8"))
+    assert out["decision"] == "block" and "agent-log" in out["reason"]
+
+
 def test_bash_post_still_flags_real_write_alongside_agent_log(git_repo):
     tid = uuid.uuid4().hex
     _bash("pre-bash", git_repo, tid, "a11", "scout")

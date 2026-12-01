@@ -10,7 +10,7 @@ Conductor: Opus (main session). Follows `standards/agents.md` v0.2 and `skills/a
   - [x] `checks.py`: a tailsitter with a declared hover_pose still uses -x as up (B27)
   - [x] Schema: optional attachment `description` field (construction method) (B28, schema 0.5)
   - [x] agents.md: note that cloud harnesses may not grant subagents the Agent tool (so briefing mode), as seen on T10 (conductor; `standards/agents.md` Nesting section)
-  - [ ] Fresh final review
+  - [x] Fresh final review (R6: accept)
   - [ ] Bench tests: **not doable here** (team; `designs/concept-b/test-list.md`)
 
 ## Failure modes
@@ -53,3 +53,13 @@ Conductor-only (no agent; agents.md: only the main session edits `tools/agent_ho
 - B28: launched.
 - B28 (sonnet): **pass.** Schema 0.5: optional `attachment.description`; T0.version FAIL if used below 0.5; 0.3/0.4 feature checks accept 0.5. New `tests/test_attachment_description.py` (3 tests, fail before / pass after). Full suite 275 passed; all 8 designs' validate counts identical before/after. Conductor checked the viewer: no hard-coded schema versions.
 - R6: launched on the batch.
+- R6 (opus): **accept**, no blocking issues (`reviews/2026-12-01-concept-b-followups-r6.md`). pytest 275 passed; check-citations exit 0; concept-b 105 PASS / 32 SKIP / 0 FAIL. B27 is correct for every tailsitter in designs/; B28 follows the version pattern; B25 loads match (thrust 17.71 N, landing 33.05 N from the drop peak, conservative); conductor-edits rows were in the same commits as their files. Non-blocking: (a) the agent-log exemption let a builder rewrite or truncate the log unflagged → **fixed by the conductor**: exempt only a pure append (pre-snapshot size + hash of the log; post checks the prefix), new test `test_bash_post_flags_agent_log_rewrite`, hook tests 59 passed; (b) one `_version_at_least` helper instead of six version lists (not done; candidate unit); (c) README.md:8 still says schema v0.3 (stale before this run; not done); (d) merge the agents.md note into the Nesting paragraph (not done).
+- What still blocks concept-b `plane validate` exit 0: only the 32 SKIPs (joint_load + sim_drop_loads) for the 16 joints in `designs/concept-b/test-list.md`, which need bench-tested ratings from the team.
+
+## Cost check
+| Role | Model | Runs | Steps |
+|---|---|---|---|
+| Builder | Sonnet | 3 | B25, B27, B28 (hard rows: toolchain setup, validator logic, schema) |
+| Reviewer | Opus | 1 | R6 |
+- No launch outside the table; no escalations; AU2 not needed (run under 1 h). No Opus/Sonnet builder-ready work: B25/B27/B28 were declared hard (platform code, schema, unknown toolchain).
+- Conductor did the hook change and its tests itself (agents.md: only the main session edits tools/agent_hooks.py), with conductor-edits rows dated today before the edits.

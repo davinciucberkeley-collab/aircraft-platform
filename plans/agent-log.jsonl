@@ -107,3 +107,5 @@
 {"ts": "2026-12-01T02:24:00+00:00", "event": "subagent_stop", "agent_id": "acc3a3018f937e311", "agent_type": ""}
 {"ts": "2026-12-01T02:27:48+00:00", "event": "subagent_stop", "agent_id": "a45a013e59be944c9", "agent_type": "builder"}
 {"ts": "2026-12-01T02:28:12+00:00", "event": "agent_done", "step": "R6", "subagent_type": "reviewer", "model": "opus", "description": "R6 review follow-up batch", "plan": "plans/2026-12-01-concept-b-followups.md", "usage": {}, "caller": "main"}
+{"ts": "2026-12-01T02:28:34+00:00", "event": "subagent_stop", "agent_id": "a1a5dd66b4f813689", "agent_type": ""}
+{"ts": "2026-12-01T02:34:25+00:00", "event": "subagent_stop", "agent_id": "a228ee3af6413bc82", "agent_type": "reviewer"}

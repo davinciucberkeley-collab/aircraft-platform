@@ -468,6 +468,21 @@ def _file_state(path):
     return "missing"
 
 
+def _log_prefix_state(path):
+    """Size and hash of the agent log, so post_bash can tell a pure append from a rewrite."""
+    data = path.read_bytes() if path.is_file() else b""
+    return {"size": len(data), "sha": hashlib.sha256(data).hexdigest()}
+
+
+def _log_only_appended(path, before):
+    """True when the agent log now starts with exactly the bytes it had before (hooks only append)."""
+    if not before:
+        return False
+    data = path.read_bytes() if path.is_file() else b""
+    size = int(before.get("size", -1))
+    return 0 <= size <= len(data) and hashlib.sha256(data[:size]).hexdigest() == before.get("sha")
+
+
 def _git_status_paths(cwd):
     """(toplevel, repo-relative paths listed by git status) for the checkout at cwd, or None."""
     info = git_info(cwd)
@@ -535,7 +550,8 @@ def pre_bash(data):
         return
     top, paths = got
     snap = {"cwd": str(cwd), "toplevel": str(top), "head": _git_head(cwd),
-            "files": {p: _file_state(top / p) for p in paths}}
+            "files": {p: _file_state(top / p) for p in paths},
+            "log": _log_prefix_state(top / AGENT_LOG)}
     BASH_STATE_DIR.mkdir(parents=True, exist_ok=True)
     bash_state_path(tool_use_id).write_text(json.dumps(snap), encoding="utf-8")
 
@@ -575,8 +591,10 @@ def post_bash(data):
         # a command may commit files that are clean afterwards; count every file its commits touched
         changed = sorted(set(changed) | set(_git_committed_between(cwd, old_head, new_head)))
     # The hooks append the agent log themselves (launches, stops, these violation lines), often while another
-    # agent's command runs, so a change to it is never evidence of that command writing it (2026-12-01).
-    changed = [p for p in changed if p != AGENT_LOG]
+    # agent's command runs, so a pure append is not evidence of that command writing it (2026-12-01).
+    # A rewrite or truncation of the log is still flagged (R6, reviews/2026-12-01-concept-b-followups-r6.md).
+    if AGENT_LOG in changed and _log_only_appended(top / AGENT_LOG, snap.get("log")):
+        changed = [p for p in changed if p != AGENT_LOG]
     if not changed:
         return 0
     if data.get("agent_id"):
