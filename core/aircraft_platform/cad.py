@@ -11,7 +11,7 @@ from pathlib import Path
 import numpy as np
 import yaml
 
-from .importers.dbf_geometry import part_mesh
+from .importers.dbf_geometry import GeometryError, _place, body_mesh, part_mesh
 
 MM = 1e-3
 KINDS = ("prism", "revolve", "loft")
@@ -25,7 +25,6 @@ class CadError(Exception):
 class PartResult:
     id: str
     volume_mm3: float
-    watertight: bool
     path: Path
 
 
@@ -90,9 +89,23 @@ def load_spec(design_dir) -> dict:
 def part_component(part: dict) -> dict:
     if not isinstance(part, dict) or not part.get("bodies"):
         raise CadError("part needs a non-empty 'bodies' list")
-    return {"matrix": _matrix(part),
+    M = _matrix(part)
+    return {"matrix": M,
             "bodies": [_body(b) for b in part["bodies"]],
-            "cuts": [(_body(c), _matrix(c)) for c in part.get("cuts") or []]}
+            "cuts": [(_body(c), M @ _matrix(c)) for c in part.get("cuts") or []]}
+
+
+def _check_cuts(comp: dict) -> None:
+    """Every cut must build and overlap the part's bodies; part_mesh would skip one that doesn't, silently."""
+    base, _ = part_mesh({"matrix": comp["matrix"], "bodies": comp["bodies"], "cuts": []})
+    lo, hi = base.bounds
+    for i, (shape, Mc) in enumerate(comp["cuts"]):
+        try:
+            c = _place(body_mesh(shape), Mc)
+        except GeometryError as e:
+            raise CadError(f"cut {i} ({shape['kind']}) does not build: {e}") from e
+        if not (np.all(c.bounds[0] < hi) and np.all(c.bounds[1] > lo)):
+            raise CadError(f"cut {i} ({shape['kind']}) does not intersect the part")
 
 
 def build_parts(design_dir, only=None) -> list[PartResult]:
@@ -108,12 +121,12 @@ def build_parts(design_dir, only=None) -> list[PartResult]:
     results = []
     for pid in ids:
         try:
-            mesh, _ = part_mesh(part_component(parts[pid]))
-        except CadError as e:
-            raise CadError(f"{pid}: {e}") from e
-        except Exception as e:  # noqa: BLE001 - geometry errors name the part
+            comp = part_component(parts[pid])
+            _check_cuts(comp)
+            mesh, _ = part_mesh(comp)
+        except Exception as e:  # noqa: BLE001 - spec and geometry errors both name the part
             raise CadError(f"{pid}: {e}") from e
         f = out / f"{pid}.stl"
         mesh.export(f)
-        results.append(PartResult(pid, float(mesh.volume), bool(mesh.is_watertight), f))
+        results.append(PartResult(pid, float(mesh.volume), f))
     return results

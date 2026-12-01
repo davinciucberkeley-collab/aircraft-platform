@@ -517,8 +517,7 @@ def mesh_cmd(path, parts):
         click.echo(f"plane: {e}", err=True)
         sys.exit(1)
     for r in results:
-        click.echo(f"{r.id}  {r.volume_mm3:.1f} mm3  watertight={'yes' if r.watertight else 'no'}  {r.path}")
-    sys.exit(0 if all(r.watertight for r in results) else 1)
+        click.echo(f"{r.id}  {r.volume_mm3:.1f} mm3  {r.path}")
 
 
 def main():

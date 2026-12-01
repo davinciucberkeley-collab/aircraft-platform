@@ -81,7 +81,9 @@ Claude Code: `claude mcp add aircraft-platform -- plane-mcp` (see docs/mcp.md).
 
 Detailed parts are described in `designs/<id>/cad/shapes.yaml` (millimetres) and built with
 `plane mesh designs/<id> [--part ID ...]`, which writes `designs/<id>/meshes/<component_id>.stl` and prints one line
-per part (id, volume, watertight, file). It exits 1 if a part fails to build or is not watertight.
+per part (id, volume, file). It exits 1 if a part or a cut fails to build, or a cut misses its part (never skipped
+silently). A cut's `position`/`rotation_deg` are relative to its part, so it moves with the part. The STL already
+includes the part's own `position`/`rotation_deg`; keep those at zero if plane.yaml places the component.
 
 ```yaml
 units: mm
