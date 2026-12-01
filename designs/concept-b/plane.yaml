@@ -36,7 +36,7 @@ requirements:
 flight:
   cl_max: 0.75            # conductor decision
   air_density_kgm3: 1.2   # conductor decision
-  hover_pose: hover
+# hover_pose omitted: tailsitter hovers nose-up (-x) at tilt 0; checks.py _hover_up (conductor decision, B21-1)
   cruise_pose: cruise
 root: wing
 materials:
