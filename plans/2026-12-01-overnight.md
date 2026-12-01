@@ -47,6 +47,7 @@ Conductor: Opus (main session). Follows `standards/agents.md` v0.2. Continues `p
 | B37 | Builder | easy | Haiku | brief `.../briefs/B37.md` (R9 fixes) | edit `designs/concept-b/plane.yaml`, append to `knowledge/approaches/concept-b-part-masses.md`, README status line; fea rerun | fc-mount description 30 mm/15 N; ESC box from the Cobra page and pad rating recomputed; elevon servos glued; line-1 MTOW wording; 0 FAIL; baseline check exit 0 |
 | B38 | Builder | easy | Haiku | brief `.../briefs/B38.md` (R9: test gap) | new case in `tests/test_fea.py` | an attachment-description edit keeps a stored FEA record current; fails if description is removed from the stripped keys; pytest green |
 | R10 | Reviewer | hard | Opus | B37, B38 diff + R9 blocking | `reviews/2026-12-01-overnight-r10.md` | R9 blocking checked first; validators pasted |
+| B39 | Builder | easy | Haiku | R10 NB1: plane.yaml wing comment | one comment line in `designs/concept-b/plane.yaml` | comment says 33 mm at 220 mm chord; validate counts unchanged with no FEA rerun (B36 makes text edits safe) |
 | R9 | Reviewer | hard | Opus | B33-B36, B34 diff | `reviews/2026-12-01-overnight-r9.md` | validators, pytest, baseline check pasted; scorecard |
 | R8 | Reviewer | hard | Opus | overnight batch diff | `reviews/2026-12-01-overnight-r8.md` | validators + pytest + baseline check pasted; scorecard |
 | AU2 | Auditor | easy | Haiku | this plan, agent log | report to conductor | stalls, loops, broken rules, dropped requests |
@@ -90,3 +91,6 @@ Conductor: Opus (main session). Follows `standards/agents.md` v0.2. Continues `p
 - B38 (haiku): **pass.** New test: an attachment-description edit keeps a stored FEA record current; a rated_load_n edit makes it stale; it fails when "description" is dropped from the stripped keys (mutation check, core/ restored). tests/test_fea.py 18 passed; full suite 282 passed.
 - Committed B37 + B38 + plan updates together after both reported (no agent running, so no false hook flags).
 - R10: launched.
+- **Usage limit (07:30-08:30 UTC):** R10 and B38's background job stopped with HTTP 429 (5-hour limit, reset 08:30 UTC). The 07:50 check-in was delivered only at 09:10, when the user wrote "Try again". R10 had already written its full scorecard before stopping.
+- R10 (opus): **accept**, no blocking issues (`reviews/2026-12-01-overnight-r10.md`). R9 blocking fixed; validate 105/32/0; ESC 64×26×13 and 13 N pads per rule; FEA SF 27.34-42.88. Non-blocking: (1) stale wing comment "thickness_ratio 0.15 (-> 25.5 mm)" should say 33 mm at 220 mm chord → B39; (2) B38 helper could be inlined (minor, not done); (3) legacy_part_hash now unused by concept-b, but concept-a records still use it, so keep it (already under Needs the user); (4) README Key parts duplicates masses (optional, not done); (5) known hook false flag.
+- B39: launched (one comment line; no FEA rerun needed since B36).
