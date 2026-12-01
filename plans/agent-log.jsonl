@@ -34,3 +34,4 @@
 {"ts": "2026-11-30T23:56:57+00:00", "event": "bash_write_violation", "caller": "scout", "files": ["plans/agent-log.jsonl"]}
 {"ts": "2026-11-30T23:57:02+00:00", "event": "subagent_stop", "agent_id": "adb51cda18aa983a8", "agent_type": ""}
 {"ts": "2026-11-30T23:57:20+00:00", "event": "subagent_stop", "agent_id": "ab5c6f171191f54b7", "agent_type": "scout"}
+{"ts": "2026-11-30T23:58:08+00:00", "event": "subagent_stop", "agent_id": "a1cbb56799b6720b4", "agent_type": ""}
