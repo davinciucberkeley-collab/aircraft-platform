@@ -122,3 +122,5 @@
 {"ts": "2026-12-01T06:26:33+00:00", "event": "bash_write_violation", "caller": "builder", "files": ["plans/2026-12-01-concept-b-followups.md", "plans/agent-log.jsonl", "plans/conductor-edits.md", "tools/agent_hooks.py"]}
 {"ts": "2026-12-01T06:26:35+00:00", "event": "subagent_stop", "agent_id": "a96be37424bf9405b", "agent_type": "builder"}
 {"ts": "2026-12-01T06:28:45+00:00", "event": "agent_done", "step": "B31", "subagent_type": "builder", "model": "haiku", "description": "B31 joint descriptions schema 0.5", "plan": "plans/2026-12-01-overnight.md", "usage": {}, "caller": "main"}
+{"ts": "2026-12-01T06:30:01+00:00", "event": "subagent_stop", "agent_id": "aecda494c9f49083e", "agent_type": ""}
+{"ts": "2026-12-01T06:30:03+00:00", "event": "subagent_stop", "agent_id": "abc52ec14dd7aea36", "agent_type": "builder"}
