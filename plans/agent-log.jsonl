@@ -36,3 +36,6 @@
 {"ts": "2026-11-30T23:57:20+00:00", "event": "subagent_stop", "agent_id": "ab5c6f171191f54b7", "agent_type": "scout"}
 {"ts": "2026-11-30T23:58:08+00:00", "event": "subagent_stop", "agent_id": "a1cbb56799b6720b4", "agent_type": ""}
 {"ts": "2026-12-01T01:07:12+00:00", "event": "subagent_stop", "agent_id": "a5314eebb5b01109d", "agent_type": ""}
+{"ts": "2026-12-01T01:07:36+00:00", "event": "subagent_stop", "agent_id": "ab908f62b11fc8c32", "agent_type": ""}
+{"ts": "2026-12-01T01:07:44+00:00", "event": "bash_write_violation", "caller": "scout", "files": ["plans/2026-11-30-new-plane.md", "plans/agent-log.jsonl"]}
+{"ts": "2026-12-01T01:08:18+00:00", "event": "subagent_stop", "agent_id": "ab5c6f171191f54b7", "agent_type": "scout"}

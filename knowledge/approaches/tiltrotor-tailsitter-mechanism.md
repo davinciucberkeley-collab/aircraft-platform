@@ -104,7 +104,9 @@ Our validator needs for (a): joints carry 3 g landing x 1.5 ultimate; printed PE
 
 Arithmetic checked: 1470 g x 1.5 = 2205 g total thrust; divided by 2 motors = 1102.5 g per motor (so "about 1100 g" is correct; per motor 10.8 N). In newtons: 14.42 N x 1.5 = 21.6 N total, 10.8 N each. At 1.5 T/W hover throttle in a thrust-matched setup is about 67 percent of maximum; the usable max also drops with voltage sag, so a design margin is advisable (not computed here).
 
-No manufacturer thrust table was opened: motor-maker hosts (T-Motor store, Cobra, RCbenchmark) refused or could not connect, and no allowed-host source gave static thrust at or above 1100 g per motor. So no compliant combination is listed as verified. What the opened sources do give:
+Rework 3: the Cobra manufacturer chart for the C-3510/20 was opened and gives four combinations that meet 1102.5 g per motor (C5-C7 below). C1-C4 are earlier forum and paper data and do not meet it.
+
+What the opened sources do give:
 
 #### C1. Mini-quad motors on 6-inch props, 4S (hwurzburg Z-84 and C1 TVBS)
 - **Who did it:** hwurzburg.
@@ -134,6 +136,27 @@ No manufacturer thrust table was opened: motor-maker hosts (T-Motor store, Cobra
 - **Cost to us:** this combination gives 500 g per motor, less than half our 1100 g. Excluded by thrust.
 - **Fit with our requirements:** does not meet; listed only to show the shortfall.
 
+#### C5. Cobra C-3510/20 Kv 1000 with APC 10x5-E, 3S (manufacturer table)
+- **Who did it:** Cobra Motors (Innov8tive Designs), published static test chart.
+- **Source:** https://www.innov8tivedesigns.com/images/specs/Cobra_3510-20_Specs.htm (opened; motor spec on https://www.cobramotorsusa.com/motors-3510-20.html).
+- **Evidence it worked:** manufacturer static data, 11.1 V: 1105 g at 17.48 A (194 W). Motor mass 141 g (per motor), max continuous 32 A, resistance 0.040 ohm, no-load 1.06 A at 14 V, 470 W max on 4S per the chart.
+- **Per-motor arithmetic:** need 1102.5 g; 1105 g meets it with 2.5 g (0.2 percent) margin only. Current 17.48 A of 32 A max (55 percent), so electrical headroom is large but thrust headroom is almost none. Two motors: 2210 g, 34.96 A total at full throttle on 3S (estimate: battery must supply about 35 A plus avionics, voltage sag lowers thrust).
+- **Cost to us:** 2 motors = 282 g. A 3S pack with at least 35 A continuous. Props 10 in: check wing clearance and tilt sweep.
+- **Fit with our requirements:** meets only just; the lightest passing option in this chart, hover at 1.5 T/W means full throttle.
+
+#### C6. Cobra C-3510/20 Kv 1000 with APC 10x6-E, 3S (manufacturer table)
+- **Source:** https://www.innov8tivedesigns.com/images/specs/Cobra_3510-20_Specs.htm (opened).
+- **Evidence it worked:** 1166 g at 18.77 A (208.3 W) at 11.1 V. Motor 141 g, 32 A max continuous.
+- **Per-motor arithmetic:** 1166 vs need 1102.5 g = 63.5 g margin (5.8 percent); two motors 2332 g, 37.5 A total (estimate for pack sizing). Current at 59 percent of max.
+- **Cost to us:** 282 g for two motors; same pack class as C5.
+- **Fit with our requirements:** meets with small thrust margin. Same motor and prop diameter as C5, only pitch differs.
+
+#### C7. Cobra C-3510/20 Kv 1000 with MAS 10x5x3 (three-blade), 3S, and APC 10x4.7-SF as the high-margin case
+- **Source:** https://www.innov8tivedesigns.com/images/specs/Cobra_3510-20_Specs.htm (opened).
+- **Evidence it worked:** MAS 10x5x3: 1186 g at 18.08 A (200.7 W) at 11.1 V, margin 83.5 g (7.6 percent). APC 10x4.7-SF: 1360 g at 23.21 A (257.6 W), margin 257.5 g (23 percent), current 73 percent of the 32 A max. Motor 141 g.
+- **Cost to us:** same 282 g pair. The 10x4.7-SF case draws 46.4 A for two (estimate), but gives hover margin well above the target.
+- **Fit with our requirements:** both meet; the SF prop trades current for margin. Static data only, forward-flight cruise efficiency not given.
+
 #### Comparison (c)
 | Approach | Mass | Parts | Complexity | Evidence |
 |---|---|---|---|---|
@@ -141,10 +164,13 @@ No manufacturer thrust table was opened: motor-maker hosts (T-Motor store, Cobra
 | 2205 2600 kv on 5045, 4S | not stated | 2 motors, 2 ESC 40 A | low | flown under 1 kg; thrust not given |
 | 2806.5 1300 kv on 9x5, 4S | not stated | 2 tilt motors and 35 A ESCs | medium | flown, thrust not given |
 | T-Motor 2208 on 8 inch | not stated | 2 motors | low | 500 g each, below need |
+| Cobra C-3510/20 + APC 10x5-E, 3S | 141 g per motor | 2 motors, 2 ESC 20-35 A | low | maker table: 1105 g at 17.48 A (barely meets) |
+| Cobra C-3510/20 + APC 10x6-E, 3S | 141 g per motor | same | low | maker table: 1166 g at 18.77 A |
+| Cobra C-3510/20 + MAS 10x5x3, 3S | 141 g per motor | same | low | maker table: 1186 g at 18.08 A |
+| Cobra C-3510/20 + APC 10x4.7-SF, 3S | 141 g per motor | same | low | maker table: 1360 g at 23.21 A |
 
 ## Gaps
-- (c) rework 2: www.cobramotorsusa.com opened (200). Its product pages give motor specs only, for example Cobra C-3510/20 Kv 1000, 141 g, 32 A max continuous (https://www.cobramotorsusa.com/motors-3510-20.html) and C-2221/16 Kv 940, 88 g (https://www.cobramotorsusa.com/motors-2221-16.html). The per-prop thrust charts are linked to www.innov8tivedesigns.com, which does not resolve through the proxy, and www.rcbenchmark.com still returns 403. So no thrust at 1100 g per motor was obtained; the motor specs above are not thrust evidence.
-- (c) The key gap: no published static thrust at or above 1100 g per motor, with motor mass and current, was found. A thrust table from a manufacturer (for example the 2806.5 or 3508 class on 9-10 inch props, 4S-6S) would be needed. Rework retry after 30 s: www.cobramotorsusa.com and www.rcbenchmark.com still refused by the proxy (403); store.tmotor.com root returns 403 from the site; github.com returns 400 (path not canonicalized). Section (c) still lacks the 3 required combinations. Also not reachable: export.arxiv.org and github.com. Hackaday search returned only a login page.
+- (c) Only one motor family (Cobra C-3510/20, 3S, chart at 11.1 V only; 4S rows not in the table I read) is covered. Other manufacturers (T-Motor other models, Scorpion, KDE) were not looked up; www.rcbenchmark.com was refused earlier (403). Thrust values are static bench data, not in-wing; no motor temperature or duration data. Pack sizing figures (about 35-46 A total) are my estimate from the table currents. Earlier-blocked hosts store.tmotor.com and github.com were skipped by instruction.
 - (a) No servo torque, mount mass, hinge load or tilt-axis stress was found for any build. TRE does not state servo model or mount mass in the text read (Fig. 3 is an image). The PETG 12.6 MPa and 3 g x 1.5 joint checks must be computed from our own geometry.
 - (b) PX4 status for a tilting twin tailsitter is "not documented"; the source tree was not opened. ArduPilot hover-elevon deflection size: not found.
 - ArduPilot TVBS forum thread (https://discuss.ardupilot.org/t/15302, 2639 posts) was opened only for the first posts; later posts may hold hover and mount details.
