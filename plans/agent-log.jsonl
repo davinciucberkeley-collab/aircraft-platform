@@ -220,3 +220,4 @@
 {"ts": "2026-12-01T18:16:23+00:00", "event": "subagent_stop", "agent_id": "aa6b164f45d800ee7", "agent_type": "builder"}
 {"ts": "2026-12-01T18:16:34+00:00", "event": "subagent_stop", "agent_id": "aa06423bbbe10f4ce", "agent_type": ""}
 {"ts": "2026-12-01T18:16:37+00:00", "event": "subagent_stop", "agent_id": "aa6b164f45d800ee7", "agent_type": "builder"}
+{"ts": "2026-12-01T18:16:57+00:00", "event": "subagent_stop", "agent_id": "abc4c2020dd1fac5a", "agent_type": ""}

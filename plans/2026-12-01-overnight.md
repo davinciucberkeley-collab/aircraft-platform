@@ -84,6 +84,10 @@ Conductor: Opus (main session). Follows `standards/agents.md` v0.2. Continues `p
 | B43 | Builder | easy | Haiku | brief `.../briefs/B43.md` (R12 blocking) | `designs/concept-b/test-list.md` | every row's numbers from a fresh validate at the current mass; no 1196 left |
 | S18 | Scout | easy | Haiku | brief `.../briefs/S18.md` (FC current near the compass) | append to `knowledge/approaches/concept-b-part-masses.md` | battery-current question answered from the opened page; ≤ 6 fetches |
 | B44 | Builder | easy | Haiku | brief `.../briefs/B44.md` (GPS away from FC power board) | edit plane.yaml, README, test-list; fea rerun | 0 FAIL; lateral CG ≤ 2 %; SM 5-15 %; baseline check exit 0 |
+| B45 | Builder | easy | Haiku | brief `.../briefs/B45.md` (pitot channel, airspeed real size) | edit plane.yaml, README, test-list; fea rerun | 0 FAIL; airspeed-mount PASS at 8.5 N; SM 5-15 %; baseline check exit 0 |
+| S19 | Scout | easy | Haiku | brief `.../briefs/S19.md` (pocket wall guidance) | `knowledge/approaches/foam-pocket-wall.md` (+ `standards/proposals/foam-pocket-wall.md` if sourced) | sources opened; proposal only if a number is sourced; ≤ 15 fetches |
+| B46 | Builder | easy | Haiku | README trim (after B45) | `designs/concept-b/README.md` | Key parts table no longer repeats plane.yaml comments; numbers match validate; links resolve |
+| R13 | Reviewer | hard | Opus | B43-B46, S18, S19 diff | `reviews/2026-12-01-morning-r13.md` | validators pasted; scorecard |
 | R9 | Reviewer | hard | Opus | B33-B36, B34 diff | `reviews/2026-12-01-overnight-r9.md` | validators, pytest, baseline check pasted; scorecard |
 | R8 | Reviewer | hard | Opus | overnight batch diff | `reviews/2026-12-01-overnight-r8.md` | validators + pytest + baseline check pasted; scorecard |
 | AU2 | Auditor | easy | Haiku | this plan, agent log | report to conductor | stalls, loops, broken rules, dropped requests |
@@ -147,4 +151,4 @@ Conductor: Opus (main session). Follows `standards/agents.md` v0.2. Continues `p
 **Done overnight:** joint methods as data (schema 0.5 descriptions), CI baseline, viewer index checked, README rewritten, sourced FC (Kakute H7 Wing 28 g, turned 90° to clear the spar) and ESC masses/sizes (Cobra 40 A, 48.4 g, 64×26×13 mm, 13 N pads), tape/glued joint methods, FEA freshness now ignores comments and free text (+ tests), three fresh reviews (R8-R10), one audit.
 **Needs the user (see the section at the top):** bench tests per `designs/concept-b/test-list.md`; one batched network approval for the part-mass hosts (holybro.com, www.expresslrs.org, www.apcprop.com, plus a battery and a servo maker) so a scout can source the remaining masses; the hook design question (conductor commits of the agent log flag running agents); confirm the Pacific-time assumption and the tilt-servo mounting change.
 **Optional polish R10 left (not done, low value):** inline B38's test helper; trim the README parts table that repeats plane.yaml masses; remove `legacy_part_hash` once concept-a's FEA records are rewritten.
-
+- User: "yes keep going with the polish items" → B45 (pitot channel + airspeed real size), S19 (pocket-wall guidance, proposal only), B46 (README trim, after B45), R13.
