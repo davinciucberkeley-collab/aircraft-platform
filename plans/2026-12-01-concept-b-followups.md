@@ -41,6 +41,16 @@ Hook fix first (stops the false positives that blocked builders), then B25 (FEA,
 
 Conductor-only (no agent; agents.md: only the main session edits `tools/agent_hooks.py`): hook exemption in `post_bash` for `plans/agent-log.jsonl` + a test in `tests/test_agent_hooks.py`, with dated conductor-edits rows first; the agents.md note (standards text).
 
+## Cleanups (user, 2026-12-01: "do the cleanups R6 suggested")
+- [ ] One `_version_at_least` helper instead of the version lists in checks.py (B29)
+- [ ] README.md:8 schema version line (conductor, docs)
+- [ ] Merge the agents.md tactician note into the Nesting paragraph (conductor, standards text)
+
+| Step | Role | Tier | Model | Input | Output | Pass criterion |
+|---|---|---|---|---|---|---|
+| B29 | Builder | easy | Haiku | brief `plans/2026-12-01-concept-b-followups/briefs/B29.md` | edit to `core/aircraft_platform/checks.py` | pytest green; no version tuples left; every design's validate counts unchanged |
+| R7 | Reviewer | hard | Opus | cleanup diff | `reviews/2026-12-01-concept-b-cleanups-r7.md` | pytest + validate pasted; no behaviour change; scorecard |
+
 ## Overrides
 - None.
 
