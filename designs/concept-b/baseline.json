@@ -4,19 +4,19 @@
   "known": [
     {
       "check_id": "T2.joint_load",
-      "example": "battery-bay: carries 14.1 N; rating is a placeholder, not checked",
+      "example": "battery-bay: carries 7.3 N; rating is a placeholder, not checked",
       "key": "T2.joint_load|battery-bay: carries # N; rating is a placeholder, not checked|{\"joint\":\"battery-bay\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.joint_load",
-      "example": "block-l: carries 8.4 N; rating is a placeholder, not checked",
+      "example": "block-l: carries 8.3 N; rating is a placeholder, not checked",
       "key": "T2.joint_load|block-l: carries # N; rating is a placeholder, not checked|{\"joint\":\"block-l\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.joint_load",
-      "example": "block-r: carries 8.4 N; rating is a placeholder, not checked",
+      "example": "block-r: carries 8.3 N; rating is a placeholder, not checked",
       "key": "T2.joint_load|block-r: carries # N; rating is a placeholder, not checked|{\"joint\":\"block-r\"}",
       "status": "SKIP"
     },
@@ -58,37 +58,43 @@
     },
     {
       "check_id": "T2.joint_load",
-      "example": "prop-l: carries 0.7 N; rating is a placeholder, not checked",
+      "example": "pitot-mount: carries 0.9 N; rating is a placeholder, not checked",
+      "key": "T2.joint_load|pitot-mount: carries # N; rating is a placeholder, not checked|{\"joint\":\"pitot-mount\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.joint_load",
+      "example": "prop-l: carries 0.5 N; rating is a placeholder, not checked",
       "key": "T2.joint_load|prop-l: carries # N; rating is a placeholder, not checked|{\"joint\":\"prop-l\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.joint_load",
-      "example": "prop-r: carries 0.7 N; rating is a placeholder, not checked",
+      "example": "prop-r: carries 0.5 N; rating is a placeholder, not checked",
       "key": "T2.joint_load|prop-r: carries # N; rating is a placeholder, not checked|{\"joint\":\"prop-r\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.joint_load",
-      "example": "tilt-l: carries 6.9 N; rating is a placeholder, not checked",
+      "example": "tilt-l: carries 6.7 N; rating is a placeholder, not checked",
       "key": "T2.joint_load|tilt-l: carries # N; rating is a placeholder, not checked|{\"joint\":\"tilt-l\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.joint_load",
-      "example": "tilt-r: carries 6.9 N; rating is a placeholder, not checked",
+      "example": "tilt-r: carries 6.7 N; rating is a placeholder, not checked",
       "key": "T2.joint_load|tilt-r: carries # N; rating is a placeholder, not checked|{\"joint\":\"tilt-r\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.joint_load",
-      "example": "tilt-servo-l: carries 0.6 N; rating is a placeholder, not checked",
+      "example": "tilt-servo-l: carries 0.5 N; rating is a placeholder, not checked",
       "key": "T2.joint_load|tilt-servo-l: carries # N; rating is a placeholder, not checked|{\"joint\":\"tilt-servo-l\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.joint_load",
-      "example": "tilt-servo-r: carries 0.6 N; rating is a placeholder, not checked",
+      "example": "tilt-servo-r: carries 0.5 N; rating is a placeholder, not checked",
       "key": "T2.joint_load|tilt-servo-r: carries # N; rating is a placeholder, not checked|{\"joint\":\"tilt-servo-r\"}",
       "status": "SKIP"
     },
@@ -100,67 +106,73 @@
     },
     {
       "check_id": "T2.sim_drop_loads",
-      "example": "battery-bay: carries 58.8 N; rating is a placeholder, not checked",
+      "example": "battery-bay: carries 31.1 N; rating is a placeholder, not checked",
       "key": "T2.sim_drop_loads|battery-bay: carries # N; rating is a placeholder, not checked|{\"joint\":\"battery-bay\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.sim_drop_loads",
-      "example": "block-l: carries 27.9 N; rating is a placeholder, not checked",
+      "example": "block-l: carries 28.0 N; rating is a placeholder, not checked",
       "key": "T2.sim_drop_loads|block-l: carries # N; rating is a placeholder, not checked|{\"joint\":\"block-l\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.sim_drop_loads",
-      "example": "block-r: carries 27.9 N; rating is a placeholder, not checked",
+      "example": "block-r: carries 28.0 N; rating is a placeholder, not checked",
       "key": "T2.sim_drop_loads|block-r: carries # N; rating is a placeholder, not checked|{\"joint\":\"block-r\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.sim_drop_loads",
-      "example": "elevon-l: carries 3.3 N; rating is a placeholder, not checked",
+      "example": "elevon-l: carries 3.4 N; rating is a placeholder, not checked",
       "key": "T2.sim_drop_loads|elevon-l: carries # N; rating is a placeholder, not checked|{\"joint\":\"elevon-l\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.sim_drop_loads",
-      "example": "elevon-r: carries 3.3 N; rating is a placeholder, not checked",
+      "example": "elevon-r: carries 3.4 N; rating is a placeholder, not checked",
       "key": "T2.sim_drop_loads|elevon-r: carries # N; rating is a placeholder, not checked|{\"joint\":\"elevon-r\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.sim_drop_loads",
-      "example": "elevon-servo-l: carries 2.2 N; rating is a placeholder, not checked",
+      "example": "elevon-servo-l: carries 2.3 N; rating is a placeholder, not checked",
       "key": "T2.sim_drop_loads|elevon-servo-l: carries # N; rating is a placeholder, not checked|{\"joint\":\"elevon-servo-l\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.sim_drop_loads",
-      "example": "elevon-servo-r: carries 2.2 N; rating is a placeholder, not checked",
+      "example": "elevon-servo-r: carries 2.3 N; rating is a placeholder, not checked",
       "key": "T2.sim_drop_loads|elevon-servo-r: carries # N; rating is a placeholder, not checked|{\"joint\":\"elevon-servo-r\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.sim_drop_loads",
-      "example": "fin-l: carries 96.4 N; rating is a placeholder, not checked",
+      "example": "fin-l: carries 91.4 N; rating is a placeholder, not checked",
       "key": "T2.sim_drop_loads|fin-l: carries # N; rating is a placeholder, not checked|{\"joint\":\"fin-l\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.sim_drop_loads",
-      "example": "fin-r: carries 96.4 N; rating is a placeholder, not checked",
+      "example": "fin-r: carries 91.2 N; rating is a placeholder, not checked",
       "key": "T2.sim_drop_loads|fin-r: carries # N; rating is a placeholder, not checked|{\"joint\":\"fin-r\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.sim_drop_loads",
-      "example": "prop-l: carries 2.3 N; rating is a placeholder, not checked",
+      "example": "pitot-mount: carries 3.9 N; rating is a placeholder, not checked",
+      "key": "T2.sim_drop_loads|pitot-mount: carries # N; rating is a placeholder, not checked|{\"joint\":\"pitot-mount\"}",
+      "status": "SKIP"
+    },
+    {
+      "check_id": "T2.sim_drop_loads",
+      "example": "prop-l: carries 1.9 N; rating is a placeholder, not checked",
       "key": "T2.sim_drop_loads|prop-l: carries # N; rating is a placeholder, not checked|{\"joint\":\"prop-l\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.sim_drop_loads",
-      "example": "prop-r: carries 2.3 N; rating is a placeholder, not checked",
+      "example": "prop-r: carries 1.9 N; rating is a placeholder, not checked",
       "key": "T2.sim_drop_loads|prop-r: carries # N; rating is a placeholder, not checked|{\"joint\":\"prop-r\"}",
       "status": "SKIP"
     },
@@ -178,19 +190,19 @@
     },
     {
       "check_id": "T2.sim_drop_loads",
-      "example": "tilt-servo-l: carries 2.6 N; rating is a placeholder, not checked",
+      "example": "tilt-servo-l: carries 2.3 N; rating is a placeholder, not checked",
       "key": "T2.sim_drop_loads|tilt-servo-l: carries # N; rating is a placeholder, not checked|{\"joint\":\"tilt-servo-l\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.sim_drop_loads",
-      "example": "tilt-servo-r: carries 2.6 N; rating is a placeholder, not checked",
+      "example": "tilt-servo-r: carries 2.3 N; rating is a placeholder, not checked",
       "key": "T2.sim_drop_loads|tilt-servo-r: carries # N; rating is a placeholder, not checked|{\"joint\":\"tilt-servo-r\"}",
       "status": "SKIP"
     },
     {
       "check_id": "T2.sim_drop_loads",
-      "example": "wing-spar: carries 4.6 N; rating is a placeholder, not checked",
+      "example": "wing-spar: carries 4.7 N; rating is a placeholder, not checked",
       "key": "T2.sim_drop_loads|wing-spar: carries # N; rating is a placeholder, not checked|{\"joint\":\"wing-spar\"}",
       "status": "SKIP"
     }

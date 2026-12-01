@@ -1,4 +1,4 @@
-# Concept B: tilt-rotor tailsitter flying wing, MTOW 1470 g, current mass 1246 g. Built to the B20 brief (conductor decisions).
+# Concept B: tilt-rotor tailsitter flying wing, MTOW 1470 g. Built to the B20 brief (conductor decisions).
 # Frame: mm, g, N, deg; +x aft from the nose (wing leading edge at x = 0), +y right, +z up.
 # Cruise attitude is modelled; hover is nose-up (the drop test lands it nose-up).
 # Source keys used in comments:
@@ -163,20 +163,20 @@ components:
     mass_g: 11.9
     manufacturing: {method: purchased, part_number: "APC 10x4.7-SF"}
 
-  # Tilt servos: metal-gear servo, one per motor (S12a A1: 9 g class ES-09MD; A3 warns plastic gears strip).
-  # mass 14 g each: S12a A1 estimate 9-14 g for the 9 g class; "placeholder - not from source" (S12 gives no mass at our load). Box size placeholder.
+  # Tilt servos: EMAX ES3059MD, 12 g, metal-gear digital (https://emaxmodel.com/servo-detail-dark.html?servo=emax-es3059md-12g-metal-digital-actuator-for-rc-model-and-robot-pwm-actuator, S16 in knowledge/approaches/concept-b-part-masses.md).
+  # Torque at 6 V is not published on the page, so the tilt torque is unverified (bench test in test-list.md). Box 23 x 12 x 24: placeholder - not from source (page gives no dimensions).
   - id: tilt_servo_r
     type: servo
     geometry: {box: {size: [23, 12, 24]}}
     position: [50, 300, 0]
-    mass_g: 14
-    manufacturing: {method: purchased, part_number: "metal-gear digital servo, 9 g class (model placeholder - not from source)"}
+    mass_g: 12
+    manufacturing: {method: purchased, part_number: "EMAX ES3059MD 12 g metal-gear digital servo"}
   - id: tilt_servo_l
     type: servo
     geometry: {box: {size: [23, 12, 24]}}
     position: [50, -300, 0]
-    mass_g: 14
-    manufacturing: {method: purchased, part_number: "metal-gear digital servo, 9 g class (model placeholder - not from source)"}
+    mass_g: 12
+    manufacturing: {method: purchased, part_number: "EMAX ES3059MD 12 g metal-gear digital servo"}
 
   # ESCs (added: a motor needs one; not named in the brief). Cobra 40 A ESC: 40 A continuous, 2-6 S, mass 48.4 g each without connectors
   # (source https://www.cobramotorsusa.com/esc-40amp.html via knowledge/approaches/concept-b-part-masses.md). 40 A gives headroom over the 23.2 A per-motor hover draw.
@@ -194,14 +194,15 @@ components:
     mass_g: 48.4
     manufacturing: {method: purchased, part_number: "Cobra 40A ESC"}
 
-  # Battery: 3S LiPo (B20 brief). Capacity and mass: placeholder - not from source. Mass 320 g and box 100 x 40 x 22 are sized for
-  # about 46 A combined hover draw (2 x 23.21 A, S12c C7 Cobra chart); no pack was picked from a source.
+  # Battery: Gens Ace 2200 mAh 3S 25C (Deans), 166 g (+-20 g), 106 x 34 x 22 mm (https://www.genstattu.com/gens-ace-2200mah-3s-25c-11-1v-g-tech-lipo-battery-pack-with-deans-plug/, S16).
+  # 25C x 2.2 Ah = 55 A continuous >= about 46 A combined hover draw (2 x 23.21 A, S12c C7). Turned 90 deg in plan (34 along x, 106 along y), x 28..62, ahead of wing_spar (x 100..110).
+  # Airfoil check: a 15 % section is 28.0 mm thick at x = 28, so the 22 mm height fits. The ESC side needs a Deans-to-ESC lead or adapter.
   - id: battery
     type: battery
-    geometry: {box: {size: [100, 40, 22]}}
-    position: [50, 0, 0]
-    mass_g: 320
-    manufacturing: {method: purchased, part_number: "3S LiPo, capacity placeholder - not from source"}
+    geometry: {box: {size: [34, 106, 22]}}
+    position: [45, 0, 0]
+    mass_g: 166
+    manufacturing: {method: purchased, part_number: "Gens Ace 2200 mAh 3S 25C Deans"}
 
   # Flight controller: Holybro Kakute H7 Wing, mass 28 g (includes USB extender board), board 45 x 30 x 13.5 mm,
   # mounted turned 90 deg in plan (box 30 x 45 x 13.5) to clear wing_spar (x 100..110); x 115..145.
@@ -215,31 +216,40 @@ components:
     mass_g: 28
     manufacturing: {method: purchased, part_number: "Holybro Kakute H7 Wing"}
 
-  # Receiver as a separate component: mass and size placeholder - not from source.
-  # Receiver and GPS moved forward to x = 13 (B21-3, static margin): sit at |y| 60, clear of the battery (|y| <= 20).
-  # Flight controller left at x = 130 (B21-3): moving it forward overlaps wing_spar (x 100..110) (T1.interference).
+  # Receiver as a separate component: mass and size placeholder - not from source. Left side, y = -85, clear of the battery (|y| <= 53) and esc_l (y -133..-107).
   - id: receiver
     type: receiver
     geometry: {box: {size: [25, 15, 6]}}
-    position: [13, 60, 0]
+    position: [30, -85, 0]
     mass_g: 5
     manufacturing: {method: purchased, part_number: "RC receiver (placeholder - not from source)"}
-  # GPS: Holybro M9N & M10 GPS V2, mass 36.8 g (https://holybro.com/products/m9n-m10-gps-v2, via S15 in knowledge/approaches/concept-b-part-masses.md).
-  # Box 25 x 25 x 8 mm kept at placeholder size: real size 51 x 51 x 18.5 mm (source in knowledge/approaches/concept-b-part-masses.md); box kept at placeholder size until the layout pass after the battery choice.
+  # GPS: Holybro M9N & M10 GPS V2, 36.8 g, phi51 x 18.5 mm modelled as a 51 x 51 x 18.5 box (https://holybro.com/products/m9n-m10-gps-v2, S15).
+  # Placed aft of the spar at x 111.5..162.5, y -85.5..-34.5: just behind the spar, about 50 mm aft of the battery (x 28..62) and 40 mm aft of esc_l, as far from the power leads as the layout allows.
+  # ArduPilot compass rules (S17, https://ardupilot.org/plane/docs/common-magnetic-interference.html): mount away from magnetic sources, keep power wires short and twisted; at setup check compass offsets < 600.
+  # Airfoil check: a 15 % section is 28.9 mm thick at x 111.5, 24.0 mm at x 137 and 18.0 mm at x 162.5, so the 18.5 mm unit fits except the last few mm aft; it should sit on the top skin for sky view and may protrude through the skin there (noted).
   - id: gps
     type: other
-    geometry: {box: {size: [25, 25, 8]}}
-    position: [13, -60, 0]
+    geometry: {box: {size: [51, 51, 18.5]}}
+    position: [137, -60, 0]
     mass_g: 36.8
     manufacturing: {method: purchased, part_number: "Holybro M10 GPS V2"}
-  # Airspeed: Holybro DroneCAN DLVR airspeed sensor kit including pitot, mass 38.3 g (https://holybro.com/products/high-precision-dronecan-airspeed-sensor-dlvr, via S15).
-  # Box 29 x 35.5 x 16.5 mm: real size from Holybro page (source in knowledge/approaches/concept-b-part-masses.md); moved inboard from y=100 to y=86 to clear esc_r and the receiver.
+  # Airspeed: Holybro I2C digital airspeed sensor, MS5525DSO variant, on an I2C port of the Kakute H7 Wing (S17; https://holybro.com/products/digital-air-speed-sensor-standard, via S15).
+  # Module mass 4.1 g: the page chart gives 4.1 / 4.1 / 2.6 g with no reliable column match, so the larger value is used. Box 20 x 15 x 8 mm: placeholder - not from source.
+  # Sits right behind the pitot (short tubing); I2C lead runs to the flight controller.
   - id: airspeed
     type: other
-    geometry: {box: {size: [29, 35.5, 16.5]}}
-    position: [20, 86, 0]
-    mass_g: 38.3
-    manufacturing: {method: purchased, part_number: "Holybro DroneCAN DLVR airspeed kit"}
+    geometry: {box: {size: [20, 15, 8]}}
+    position: [40, 85, 0]
+    mass_g: 4.1
+    manufacturing: {method: purchased, part_number: "Holybro I2C digital airspeed sensor, MS5525DSO"}
+  # Pitot tube plus tubing: 91.5 x 28 x 30 mm (Holybro pitot dimensions, https://holybro.com/products/high-precision-dronecan-airspeed-sensor-dlvr, via R11). Mass 20.9 g: derived, 38.3 g DLVR kit - 17.4 g module; assumes the same Holybro pitot tube.
+  # Sticks forward out of the leading edge (x -90.75..0.75, overlap about 1 %): the one allowed exception to "nothing ahead of x = 0". Right side, y 71..99, inboard of the prop disc (y 123..377). Pitot kits were sold out on the page at R11 time.
+  - id: pitot
+    type: other
+    geometry: {box: {size: [91.5, 28, 30]}}
+    position: [-45, 85, 0]
+    mass_g: 20.9
+    manufacturing: {method: purchased, part_number: "Holybro pitot tube with tubing (PT40/PT60 class; derived mass)"}
 
   # Landing fins at the trailing edge, spread wide (y = +-400), vertical, extending +-120 mm in z, doubling as landing feet (sits nose-up).
   # Rectangular 110 x 240 so the whole trailing edge (x = 250) touches the ground. Size and mass 20 g: placeholder - not from source.
@@ -293,8 +303,8 @@ attachments:
     articulation: {type: revolute, pivot: [-22, -267.5, 0], axis: [0, 1, 0], range_deg: [-60, 60], poses: {cruise: 0}}
   - {id: prop-r, parent: motor_r, child: prop_r, method: press-fit, location: [-62, 250, 0], rated_load_n: 30, rating_basis: placeholder, description: "prop press-fit on the motor's manufacturer-supplied prop adapter; rating placeholder"}
   - {id: prop-l, parent: motor_l, child: prop_l, method: press-fit, location: [-62, -250, 0], rated_load_n: 30, rating_basis: placeholder, description: "prop press-fit on the motor's manufacturer-supplied prop adapter; rating placeholder"}
-  - {id: tilt-servo-r, parent: wing, child: tilt_servo_r, method: glued, location: [50, 300, 0], embed_ok: true, rated_load_n: 20, rating_basis: placeholder, description: "servo glued (epoxy) into a foam pocket in the wing next to the pivot block; drives the motor tilt via a ball-link pushrod (S12 a); rating placeholder"}
-  - {id: tilt-servo-l, parent: wing, child: tilt_servo_l, method: glued, location: [50, -300, 0], embed_ok: true, rated_load_n: 20, rating_basis: placeholder, description: "servo glued (epoxy) into a foam pocket in the wing next to the pivot block; drives the motor tilt via a ball-link pushrod (S12 a); rating placeholder"}
+  - {id: tilt-servo-r, parent: wing, child: tilt_servo_r, method: glued, location: [50, 300, 0], embed_ok: true, rated_load_n: 20, rating_basis: placeholder, description: "servo glued (epoxy) into a foam pocket in the wing next to the pivot block; drives the motor tilt via a ball-link pushrod (S12 a); crash path: the pushrod plastic ball link is the intended first weak point (pops off, snaps back on), the foam pocket is second; rating placeholder"}
+  - {id: tilt-servo-l, parent: wing, child: tilt_servo_l, method: glued, location: [50, -300, 0], embed_ok: true, rated_load_n: 20, rating_basis: placeholder, description: "servo glued (epoxy) into a foam pocket in the wing next to the pivot block; drives the motor tilt via a ball-link pushrod (S12 a); crash path: the pushrod plastic ball link is the intended first weak point (pops off, snaps back on), the foam pocket is second; rating placeholder"}
   - id: elevon-r
     description: "full-span tape hinge on the upper surface; rating placeholder"
     parent: wing
@@ -319,15 +329,17 @@ attachments:
   - {id: esc-r, parent: wing, child: esc_r, method: tape, location: [40, 120, 0], embed_ok: true, rated_load_n: 13, rating_basis: derived, description: "tesa 4952 foam tape plus cable tie (tie not rated); rated from adhesion to PS 5 N/cm x 26 mm pad"}
   # esc-l: 5 N/cm PS x 26 mm pad (short side of esc_l 64 x 26 x 13 mm box) = 13 N, derived
   - {id: esc-l, parent: wing, child: esc_l, method: tape, location: [40, -120, 0], embed_ok: true, rated_load_n: 13, rating_basis: derived, description: "tesa 4952 foam tape plus cable tie (tie not rated); rated from adhesion to PS 5 N/cm x 26 mm pad"}
-  - {id: battery-bay, parent: wing, child: battery, method: clamp, location: [50, 0, 0], embed_ok: true, rated_load_n: 80, rating_basis: placeholder, description: "2 x 20 mm hook-and-loop strap around the pack plus hook-and-loop pad; rating placeholder"}
+  - {id: battery-bay, parent: wing, child: battery, method: clamp, location: [45, 0, 0], embed_ok: true, rated_load_n: 80, rating_basis: placeholder, description: "2 x 20 mm hook-and-loop strap around the pack plus hook-and-loop pad; rating placeholder"}
   # fc-mount: 5 N/cm PS x 30 mm pad (shorter in-plane side of flight_controller box 30 x 45 x 13.5 mm; board mounted turned 90 deg to clear wing_spar) = 15 N, derived
   - {id: fc-mount, parent: wing, child: flight_controller, method: tape, location: [130, 0, 0], embed_ok: true, rated_load_n: 15, rating_basis: derived, description: "tesa 4952 foam tape; rated from adhesion to PS 5 N/cm x 30 mm pad"}
   # receiver-mount: 5 N/cm PS x 15 mm pad (short side of receiver 25 x 15 x 6 mm box) = 7.5 N, derived
-  - {id: receiver-mount, parent: wing, child: receiver, method: tape, location: [13, 60, 0], embed_ok: true, rated_load_n: 7.5, rating_basis: derived, description: "tesa 4952 foam tape; rated from adhesion to PS 5 N/cm x 15 mm pad"}
-  # gps-mount: 5 N/cm PS x 25 mm pad (short side of gps 25 x 25 x 8 mm placeholder box) = 12.5 N, derived
-  - {id: gps-mount, parent: wing, child: gps, method: tape, location: [13, -60, 0], embed_ok: true, rated_load_n: 12.5, rating_basis: derived, description: "tesa 4952 foam tape; rated from adhesion to PS 5 N/cm x 25 mm pad"}
-  # airspeed-mount: 5 N/cm PS x 29 mm pad (shorter in-plane side of airspeed 29 x 35.5 x 16.5 mm box, real size from Holybro page) = 14.5 N, derived; real size from Holybro page, moved inboard from y=100 to y=86 to clear esc_r and the receiver.
-  - {id: airspeed-mount, parent: wing, child: airspeed, method: tape, location: [20, 86, 0], embed_ok: true, rated_load_n: 14.5, rating_basis: derived, description: "tesa 4952 foam tape; rated from adhesion to PS 5 N/cm x 29 mm pad"}
+  - {id: receiver-mount, parent: wing, child: receiver, method: tape, location: [30, -85, 0], embed_ok: true, rated_load_n: 7.5, rating_basis: derived, description: "tesa 4952 foam tape; rated from adhesion to PS 5 N/cm x 15 mm pad"}
+  # gps-mount: 5 N/cm PS x 51 mm pad (shorter in-plane side of gps 51 x 51 x 18.5 box) = 25.5 N, derived
+  - {id: gps-mount, parent: wing, child: gps, method: tape, location: [137, -60, 0], embed_ok: true, rated_load_n: 25.5, rating_basis: derived, description: "tesa 4952 foam tape; rated from adhesion to PS 5 N/cm x 51 mm pad"}
+  # airspeed-mount: 5 N/cm PS x 15 mm pad (shorter in-plane side of airspeed 20 x 15 x 8 placeholder box) = 7.5 N, derived
+  - {id: airspeed-mount, parent: wing, child: airspeed, method: tape, location: [40, 85, 0], embed_ok: true, rated_load_n: 7.5, rating_basis: derived, description: "tesa 4952 foam tape; rated from adhesion to PS 5 N/cm x 15 mm pad"}
+  # Pitot: glued at the leading edge (not embed_ok: it must stay outside the slab); rating placeholder, bench test on test-list.md.
+  - {id: pitot-mount, parent: wing, child: pitot, method: glued, location: [0, 85, 0], rated_load_n: 10, rating_basis: placeholder, description: "pitot tube base glued (epoxy) to the wing leading edge, tube pointing forward; rating placeholder"}
   # Rating placeholder 80 N: not from source, below the 96.4 N drop peak, not checked. Bench test on test-list.md.
   - {id: fin-r, parent: wing, child: fin_r, method: slot-tab, location: [205, 400, 0], embed_ok: true, rated_load_n: 80, rating_basis: placeholder, description: "fin epoxied into a slot in the trailing edge; rating placeholder 80 N"}
   # Rating placeholder 80 N: not from source, below the 96.4 N drop peak, not checked. Bench test on test-list.md.
