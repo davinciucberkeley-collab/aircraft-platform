@@ -154,16 +154,46 @@ def _wall_thickness(mesh: trimesh.Trimesh, n: int = 3000) -> dict:
     return {"p5": round(float(np.percentile(t, 5)), 2), "median": round(float(np.median(t)), 2)}
 
 
-def part_hash(design: Design, part_id: str) -> str:
-    """Everything the result depends on: the design file, the part's files, the standards and the runner."""
-    h = hashlib.sha256()
-    h.update((design.base_dir / "plane.yaml").read_bytes())
+_FREE_TEXT_KEYS = {"description", "name", "authors", "lineage", "notes"}
+
+
+def _strip_free_text(x):
+    if isinstance(x, dict):
+        return {k: _strip_free_text(v) for k, v in x.items() if k not in _FREE_TEXT_KEYS}
+    if isinstance(x, list):
+        return [_strip_free_text(v) for v in x]
+    return x
+
+
+def _hash_rest(h, design: Design, part_id: str) -> str:
     for f in sorted((design.base_dir / "meshes").glob("*")) if (design.base_dir / "meshes").is_dir() else []:
         if f.stem == part_id:
             h.update(f.read_bytes())
     h.update(STANDARDS_PATH.read_bytes())
     h.update(RUNNER.read_bytes())
     return h.hexdigest()[:16]
+
+
+def part_hash(design: Design, part_id: str) -> str:
+    """Everything the result depends on: the design data (not comments or free text), the part's files,
+    the standards and the runner."""
+    h = hashlib.sha256()
+    h.update(json.dumps(_strip_free_text(design.data), sort_keys=True, separators=(",", ":"), default=str).encode())
+    return _hash_rest(h, design, part_id)
+
+
+def legacy_part_hash(design: Design, part_id: str) -> str:
+    """The earlier hash, over the raw bytes of plane.yaml; kept so results stored before the change stay current."""
+    h = hashlib.sha256()
+    h.update((design.base_dir / "plane.yaml").read_bytes())
+    return _hash_rest(h, design, part_id)
+
+
+def is_current(design: Design, part_id: str, rec: dict | None) -> bool:
+    """True if the stored record was made from the design as it is now."""
+    if not rec:
+        return False
+    return rec.get("hash") in (part_hash(design, part_id), legacy_part_hash(design, part_id))
 
 
 def eligible_parts(design: Design) -> list[str]:
@@ -402,7 +432,7 @@ def tier2_fea(design: Design) -> list[CheckResult]:
         except json.JSONDecodeError:
             missing.append(pid)
             continue
-        if rec.get("hash") != part_hash(design, pid):
+        if not is_current(design, pid, rec):
             stale.append(pid)
             continue
         crit = STD + rec.get("allowable_key", "fea_allowable_printed_petg_mpa")

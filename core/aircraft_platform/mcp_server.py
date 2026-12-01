@@ -206,7 +206,7 @@ def list_structural_parts(design_id: str) -> list[dict]:
         rec = json.loads(f.read_text()) if f.exists() else None
         rows.append({"part": pid, "description": design.component(pid).get("description", ""),
                      "result": None if rec is None else rec.get("status"),
-                     "up_to_date": bool(rec) and rec.get("hash") == fea.part_hash(design, pid)})
+                     "up_to_date": fea.is_current(design, pid, rec)})
     return rows
 
 

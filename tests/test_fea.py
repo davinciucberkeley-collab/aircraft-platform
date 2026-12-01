@@ -133,10 +133,58 @@ def test_scorecard_rows_and_staleness(tmp_path, monkeypatch):
     rows = fea.tier2_fea(d)
     ok = [r for r in rows if r.status == "PASS"]
     assert len(ok) == 1 and "ger-001-ll landing" in ok[0].message and ok[0].criterion.endswith("fea_allowable_printed_petg_mpa")
-    # any edit to the design makes the stored result out of date
-    (dst / "plane.yaml").write_text((dst / "plane.yaml").read_text() + "\n# edited\n")
+    # an edit to a mass makes the stored result out of date
+    txt = (dst / "plane.yaml").read_text()
+    (dst / "plane.yaml").write_text(txt.replace("mass_g: 8\n", "mass_g: 9\n", 1))
     d2 = load_design(dst / "plane.yaml")
     assert any(r.status == "SKIP" and "out of date" in r.message for r in fea.tier2_fea(d2))
+
+
+def _stored_record(tmp_path, legacy=False):
+    dst = tmp_path / "concept-a"
+    shutil.copytree(DESIGNS_DIR / "concept-a", dst, ignore=shutil.ignore_patterns("fea"))
+    d = load_design(dst / "plane.yaml")
+    rec = fea.judge({"allowable_mpa": 12.6, "ultimate_factor": 1.5, "notes": [], "allowable_key": "fea_allowable_printed_petg_mpa"},
+                    {"cases": [_case(2.0, 3.0)]})
+    rec["hash"] = (fea.legacy_part_hash if legacy else fea.part_hash)(d, "ger-001-ll")
+    fea.result_path(d, "ger-001-ll").parent.mkdir(parents=True)
+    fea.result_path(d, "ger-001-ll").write_text(json.dumps(rec))
+    return dst, rec
+
+
+def _current(dst, rec):
+    return fea.is_current(load_design(dst / "plane.yaml"), "ger-001-ll", rec)
+
+
+def test_text_only_edits_keep_result_current(tmp_path):
+    dst, rec = _stored_record(tmp_path)
+    assert _current(dst, rec)
+    f = dst / "plane.yaml"
+    f.write_text(f.read_text() + "\n# edited comment\n")
+    assert _current(dst, rec)
+    d = load_design(f)
+    d.data["components"][0]["description"] = "reworded"
+    assert fea.part_hash(d, "ger-001-ll") == rec["hash"]
+    f.write_text(f.read_text().replace("description:", "description: changed ", 1))
+    assert _current(dst, rec)
+
+
+def test_mass_or_position_edit_makes_result_stale(tmp_path):
+    dst, rec = _stored_record(tmp_path)
+    f = dst / "plane.yaml"
+    orig = f.read_text()
+    f.write_text(orig.replace("mass_g: 8\n", "mass_g: 9\n", 1))
+    assert not _current(dst, rec)
+    f.write_text(orig.replace("position: [0, 0, 0]", "position: [1, 0, 0]", 1))
+    assert not _current(dst, rec)
+
+
+def test_legacy_hash_record_stays_current_until_file_changes(tmp_path):
+    dst, rec = _stored_record(tmp_path, legacy=True)
+    assert _current(dst, rec)
+    f = dst / "plane.yaml"
+    f.write_text(f.read_text() + "\n# edited\n")
+    assert not _current(dst, rec)
 
 
 @pytest.mark.skipif(not fea.find_opencae()["found"], reason="OpenCAE not set up on this machine")

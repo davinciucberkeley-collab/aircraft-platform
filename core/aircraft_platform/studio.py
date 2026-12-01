@@ -219,7 +219,7 @@ class Studio:
             row = {"part": pid, "description": design.component(pid).get("description", ""), "status": None}
             if rec:
                 row.update(status=rec.get("status"), error=rec.get("error"), notes=rec.get("notes"),
-                           up_to_date=rec.get("hash") == fea.part_hash(design, pid), generated=rec.get("generated"),
+                           up_to_date=fea.is_current(design, pid, rec), generated=rec.get("generated"),
                            cases=[{k: c.get(k) for k in ("name", "status", "max_von_mises_away_mpa", "max_von_mises_mpa",
                                                         "safety_factor_at_ultimate", "max_displacement_mm", "message")}
                                   for c in rec.get("cases", [])],

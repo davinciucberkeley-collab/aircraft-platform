@@ -154,3 +154,6 @@
 {"ts": "2026-12-01T06:44:48+00:00", "event": "subagent_stop", "agent_id": "aeeaa022dbd8b6243", "agent_type": ""}
 {"ts": "2026-12-01T06:45:07+00:00", "event": "bash_write_violation", "caller": "builder", "files": ["plans/agent-log.jsonl", "plans/conductor-edits.md"]}
 {"ts": "2026-12-01T06:45:41+00:00", "event": "subagent_stop", "agent_id": "abf95a8e477fc2754", "agent_type": "builder"}
+{"ts": "2026-12-01T06:46:05+00:00", "event": "subagent_stop", "agent_id": "aa4b04d1ffd7d9979", "agent_type": ""}
+{"ts": "2026-12-01T06:46:27+00:00", "event": "bash_write_violation", "caller": "builder", "files": ["plans/2026-12-01-overnight.md", "plans/agent-log.jsonl"]}
+{"ts": "2026-12-01T06:50:44+00:00", "event": "subagent_stop", "agent_id": "a73a492ea982f5c07", "agent_type": "builder"}
