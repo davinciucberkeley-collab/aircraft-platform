@@ -126,3 +126,4 @@
 {"ts": "2026-12-01T06:30:03+00:00", "event": "subagent_stop", "agent_id": "abc52ec14dd7aea36", "agent_type": "builder"}
 {"ts": "2026-12-01T06:30:33+00:00", "event": "subagent_stop", "agent_id": "a12fe80b797d6362d", "agent_type": ""}
 {"ts": "2026-12-01T06:30:47+00:00", "event": "subagent_stop", "agent_id": "abc52ec14dd7aea36", "agent_type": "builder"}
+{"ts": "2026-12-01T06:30:57+00:00", "event": "agent_done", "step": "B30", "subagent_type": "builder", "model": "haiku", "description": "B30 record concept-b baseline", "plan": "plans/2026-12-01-overnight.md", "usage": {}, "caller": "main"}
