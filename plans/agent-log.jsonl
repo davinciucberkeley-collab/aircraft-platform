@@ -172,3 +172,6 @@
 {"ts": "2026-12-01T07:12:01+00:00", "event": "bash_write_violation", "caller": "builder", "files": ["plans/2026-12-01-overnight.md", "plans/conductor-edits.md"]}
 {"ts": "2026-12-01T07:16:05+00:00", "event": "subagent_stop", "agent_id": "a85439cb84175ad8b", "agent_type": "builder"}
 {"ts": "2026-12-01T07:16:20+00:00", "event": "agent_done", "step": "R10", "subagent_type": "reviewer", "model": "opus", "description": "R10 review B37 and B38", "plan": "plans/2026-12-01-overnight.md", "usage": {}, "caller": "main"}
+{"ts": "2026-12-01T09:11:04+00:00", "event": "agent_done", "step": "B39", "subagent_type": "builder", "model": "haiku", "description": "B39 fix stale wing comment", "plan": "plans/2026-12-01-overnight.md", "usage": {}, "caller": "main"}
+{"ts": "2026-12-01T09:11:14+00:00", "event": "subagent_stop", "agent_id": "ae15078beaaf8ae7f", "agent_type": ""}
+{"ts": "2026-12-01T09:11:40+00:00", "event": "subagent_stop", "agent_id": "a6f7fa4a473cedbaf", "agent_type": "builder"}

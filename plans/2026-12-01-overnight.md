@@ -3,7 +3,7 @@
 Conductor: Opus (main session). Follows `standards/agents.md` v0.2. Continues `plans/2026-12-01-concept-b-followups.md`.
 
 ## Request (user's words), task checklist
-- [ ] (in progress; handoff at about 11:30 UTC) "keep working on this stuff, with the conductor leading, until our usage reset at 4:00 am. I'm going to go to bed, so I want you to do everything you can do without prompting me. If you come to a point where you need something from me, reprompt the conductor and find something else to do"
+- [x] (done 09:15 UTC, stopped early: nothing left that is both useful and doable without the user; see Handoff) "keep working on this stuff, with the conductor leading, until our usage reset at 4:00 am. I'm going to go to bed, so I want you to do everything you can do without prompting me. If you come to a point where you need something from me, reprompt the conductor and find something else to do"
   - Read as: work autonomously until 4:00 am, assumed Pacific (UC Berkeley) = 12:00 UTC; never prompt the user (no environment/network prompts, no questions); anything that needs the user goes under "Needs the user" below and the conductor moves on.
   - Pacing: the conductor schedules its own check-ins with send_later (about every 40 min) so work continues while no one is typing; last check-in at about 11:30 UTC writes the handoff.
 
@@ -94,3 +94,21 @@ Conductor: Opus (main session). Follows `standards/agents.md` v0.2. Continues `p
 - **Usage limit (07:30-08:30 UTC):** R10 and B38's background job stopped with HTTP 429 (5-hour limit, reset 08:30 UTC). The 07:50 check-in was delivered only at 09:10, when the user wrote "Try again". R10 had already written its full scorecard before stopping.
 - R10 (opus): **accept**, no blocking issues (`reviews/2026-12-01-overnight-r10.md`). R9 blocking fixed; validate 105/32/0; ESC 64×26×13 and 13 N pads per rule; FEA SF 27.34-42.88. Non-blocking: (1) stale wing comment "thickness_ratio 0.15 (-> 25.5 mm)" should say 33 mm at 220 mm chord → B39; (2) B38 helper could be inlined (minor, not done); (3) legacy_part_hash now unused by concept-b, but concept-a records still use it, so keep it (already under Needs the user); (4) README Key parts duplicates masses (optional, not done); (5) known hook false flag.
 - B39: launched (one comment line; no FEA rerun needed since B36).
+- B39 (haiku): **pass.** One comment line fixed (25.5 mm → 33 mm at the 220 mm chord); validate 105/32/0 with FEA still current and no rerun, which confirms B36 works on a real edit. Exit 1 is the known 32-SKIP state.
+
+## Cost check (overnight)
+| Role | Model | Runs | Steps |
+|---|---|---|---|
+| Builder | Haiku | 9 (+3 reworks via SendMessage) | B31 (+1), B30, B32, B33 (+1), B35, B34, B37 (+1), B38, B39 |
+| Builder | Sonnet | 1 | B36 (hard: platform code) |
+| Scout | Haiku | 1 | S14 |
+| Reviewer | Opus | 3 | R8, R9, R10 |
+| Auditor | Haiku | 1 | AU2 |
+- No launch outside the table; no escalations; no Opus/Sonnet builder-ready work. Reworks were all brief errors or findings, not tier failures. One usage-limit stop (07:30-08:30 UTC); the run resumed at 09:10.
+
+## Handoff (2026-12-01, 09:15 UTC)
+**State of concept-b:** `designs/concept-b/`, schema 0.5, 1246 g (MTOW 1470 g), hover T/W 2.18, stall 11.1 m/s, static margin 8.7 %, FEA 4 PASS (SF ≥ 27), 105 PASS / 32 SKIP / 0 FAIL. `plane validate` exits 1 only on the 32 SKIPs (16 joints × joint_load + drop_loads); CI's `plane baseline check --all` passes (baseline.json records those SKIPs). README is current.
+**Done overnight:** joint methods as data (schema 0.5 descriptions), CI baseline, viewer index checked, README rewritten, sourced FC (Kakute H7 Wing 28 g, turned 90° to clear the spar) and ESC masses/sizes (Cobra 40 A, 48.4 g, 64×26×13 mm, 13 N pads), tape/glued joint methods, FEA freshness now ignores comments and free text (+ tests), three fresh reviews (R8-R10), one audit.
+**Needs the user (see the section at the top):** bench tests per `designs/concept-b/test-list.md`; one batched network approval for the part-mass hosts (holybro.com, www.expresslrs.org, www.apcprop.com, plus a battery and a servo maker) so a scout can source the remaining masses; the hook design question (conductor commits of the agent log flag running agents); confirm the Pacific-time assumption and the tilt-servo mounting change.
+**Optional polish R10 left (not done, low value):** inline B38's test helper; trim the README parts table that repeats plane.yaml masses; remove `legacy_part_hash` once concept-a's FEA records are rewritten.
+

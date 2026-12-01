@@ -50,7 +50,7 @@ components:
   # Main wing centre section and outboard panels: reflexed flying-wing airfoil, rectangular planform, no sweep.
   # span 1000 from B20 brief. Wing slab chord 220 mm (B20 brief mean chord 220; conductor decision B21-3). The elevons (chord 50) are
   # separate components aft of the slab, hinged at x = 220 (the new trailing edge). Chord is 220 across the full span.
-  # thickness_ratio 0.15 (-> 25.5 mm) and the airfoil name: placeholder - not from source (sized so a 22 mm battery fits).
+  # thickness_ratio 0.15 (-> 33 mm at the 220 mm chord) and the airfoil name: placeholder - not from source (sized so a 22 mm battery fits).
   # No planform block: the schema only allows `planform` on non-lifting_surface geometry, and this wing is a lifting_surface.
   # mass 233 g: placeholder - not from source (hot-wired XPS plus skin); 180 g x 220/170 = 233 g, scaled with area, B21-3.
   - id: wing
