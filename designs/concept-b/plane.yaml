@@ -110,18 +110,20 @@ components:
 
   # Tilt pivot blocks: printed PETG on two 693ZZ bearings (3 x 8 x 4 mm), ball-link pushrod (S12a, A1).
   # mass 35 g each incl. bearings, bolts, pushrod: S12a A1 gives an ESTIMATE of 25-45 g per side (not a measurement); 35 g is the midpoint, placeholder - not from source.
-  # Box 30 x 24 x 30 mm: placeholder - not from source. Block spans x -22..8, so it overlaps the wing leading edge and the motor sits ahead of it.
+  # Box 30 x 24 x 30 mm: placeholder - not from source. B21-2: block moved OUTBOARD of the motor (side yoke). Block spans y 267.5..291.5 (right; mirrored
+  # to y -291.5..-267.5 on the left), x -22..8 (touches the wing leading edge at x 0), z -15..15. The motor's y extent is 232.5..267.5 and a tilt about y
+  # never changes y, so the motor cannot enter the block. Pivot at the motor rear face, x -22, y 267.5 (outboard face of the motor).
   - id: pivot_block_r
     type: structure
     geometry: {box: {size: [30, 24, 30]}}
-    position: [-7, 250, 0]
+    position: [-7, 279.5, 0]
     mass_g: 35
     material: petg
     manufacturing: {method: 3d-print-fdm, machine: jacobs-fdm-fortus}
   - id: pivot_block_l
     type: structure
     geometry: {box: {size: [30, 24, 30]}}
-    position: [-7, -250, 0]
+    position: [-7, -279.5, 0]
     mass_g: 35
     material: petg
     manufacturing: {method: 3d-print-fdm, machine: jacobs-fdm-fortus}
@@ -256,26 +258,26 @@ attachments:
   # All rated_load_n values are placeholder - not from source (rating_basis: placeholder; S12 gives no joint capacities).
   # Floor for the tilt joints: thrust 1.36 kg x 9.81 = 13.3 N (S12c C7), and 3 g x 1.5 x carried mass (motor 141 + prop 15 g = 156 g -> 6.9 N). 40 N covers both with margin.
   - {id: wing-spar, parent: wing, child: wing_spar, method: glued, location: [105, 0, 0], embed_ok: true, rated_load_n: 60, rating_basis: placeholder}
-  - {id: block-r, parent: wing, child: pivot_block_r, method: glued, location: [3, 250, 0], embed_ok: true, rated_load_n: 60, rating_basis: placeholder}
-  - {id: block-l, parent: wing, child: pivot_block_l, method: glued, location: [3, -250, 0], embed_ok: true, rated_load_n: 60, rating_basis: placeholder}
+  - {id: block-r, parent: wing, child: pivot_block_r, method: glued, location: [3, 279.5, 0], embed_ok: true, rated_load_n: 60, rating_basis: placeholder}
+  - {id: block-l, parent: wing, child: pivot_block_l, method: glued, location: [3, -279.5, 0], embed_ok: true, rated_load_n: 60, rating_basis: placeholder}
   # Tilt joints: rotation applies to the motor and its prop. Axis +y, range +-60 deg (S12b: at least 45 deg each side, 60 preferred; TRE reached 63 deg, S12a A4).
   # Poses: hover 0 and cruise 0 deg are the neutral positions - placeholder - not from source (no trim angle found).
   - id: tilt-r
     parent: pivot_block_r
     child: motor_r
     method: hinge
-    location: [-22, 250, 0]
+    location: [-22, 267.5, 0]
     rated_load_n: 40
     rating_basis: placeholder
-    articulation: {type: revolute, pivot: [-22, 250, 0], axis: [0, 1, 0], range_deg: [-60, 60], poses: {hover: 0, cruise: 0}}
+    articulation: {type: revolute, pivot: [-22, 267.5, 0], axis: [0, 1, 0], range_deg: [-60, 60], poses: {hover: 0, cruise: 0}}
   - id: tilt-l
     parent: pivot_block_l
     child: motor_l
     method: hinge
-    location: [-22, -250, 0]
+    location: [-22, -267.5, 0]
     rated_load_n: 40
     rating_basis: placeholder
-    articulation: {type: revolute, pivot: [-22, -250, 0], axis: [0, 1, 0], range_deg: [-60, 60], poses: {hover: 0, cruise: 0}}
+    articulation: {type: revolute, pivot: [-22, -267.5, 0], axis: [0, 1, 0], range_deg: [-60, 60], poses: {hover: 0, cruise: 0}}
   - {id: prop-r, parent: motor_r, child: prop_r, method: press-fit, location: [-62, 250, 0], rated_load_n: 30, rating_basis: placeholder}
   - {id: prop-l, parent: motor_l, child: prop_l, method: press-fit, location: [-62, -250, 0], rated_load_n: 30, rating_basis: placeholder}
   - {id: tilt-servo-r, parent: wing, child: tilt_servo_r, method: clamp, location: [50, 300, 0], embed_ok: true, rated_load_n: 20, rating_basis: placeholder}
