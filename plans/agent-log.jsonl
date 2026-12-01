@@ -49,3 +49,5 @@
 {"ts": "2026-12-01T01:11:28+00:00", "event": "subagent_stop", "agent_id": "a31c0f73c770c2a1b", "agent_type": ""}
 {"ts": "2026-12-01T01:15:11+00:00", "event": "subagent_stop", "agent_id": "af72b9a3e4a62b875", "agent_type": "builder"}
 {"ts": "2026-12-01T01:15:45+00:00", "event": "bash_write_violation", "caller": "main session", "files": ["designs/concept-b/README.md", "designs/concept-b/plane.yaml"]}
+{"ts": "2026-12-01T01:16:17+00:00", "event": "subagent_stop", "agent_id": "adf38844d6f22c0be", "agent_type": ""}
+{"ts": "2026-12-01T01:17:05+00:00", "event": "subagent_stop", "agent_id": "ab655654d9f686801", "agent_type": "tactician"}
