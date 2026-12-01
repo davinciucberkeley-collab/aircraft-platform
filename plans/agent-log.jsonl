@@ -158,3 +158,6 @@
 {"ts": "2026-12-01T06:46:27+00:00", "event": "bash_write_violation", "caller": "builder", "files": ["plans/2026-12-01-overnight.md", "plans/agent-log.jsonl"]}
 {"ts": "2026-12-01T06:50:44+00:00", "event": "subagent_stop", "agent_id": "a73a492ea982f5c07", "agent_type": "builder"}
 {"ts": "2026-12-01T06:52:04+00:00", "event": "agent_done", "step": "R9", "subagent_type": "reviewer", "model": "opus", "description": "R9 review overnight batch 2", "plan": "plans/2026-12-01-overnight.md", "usage": {}, "caller": "main"}
+{"ts": "2026-12-01T06:52:17+00:00", "event": "subagent_stop", "agent_id": "a137c9c3d048abff7", "agent_type": ""}
+{"ts": "2026-12-01T06:54:47+00:00", "event": "bash_write_violation", "caller": "reviewer", "files": ["plans/agent-log.jsonl"]}
+{"ts": "2026-12-01T06:59:25+00:00", "event": "subagent_stop", "agent_id": "a7fef6f416d69991c", "agent_type": "reviewer"}
