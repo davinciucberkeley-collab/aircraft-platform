@@ -231,3 +231,11 @@ One block per part kind. Candidates are listed inside each block. Fields are ada
 - Chart columns for the I2C module masses (4.1, 4.1, 2.6 g) cannot be matched to named sensors.
 - Matek DLVR page blocked (403). Matek 4525DO and Matek DroneCAN DLVR not opened.
 - Fetch budget: 8 of 15 used (kakute, airspeed, two Holybro pages, compass advanced, positioning landing, magnetic interference, one Matek attempt blocked at 403).
+
+### S18, 2026-12-01: Kakute H7 Wing battery current and compass placement
+- **Who did it:** Holybro (Kakute H7 Wing); ArduPilot docs for the board.
+- **Source:** https://ardupilot.org/plane/docs/common-kakuteh7wing.html (opened via curl, 2026-12-01). No Holybro product page was linked from it; the only Holybro link is the shop root (https://shop.holybro.com/), which was not opened.
+- **Battery current through the board:** yes, the board reads battery current. The page says "The board has a built-in voltage and current sensor" and lists "Integrated 6S, 120A battery monitor." The power section says "Separate stacked power supply and power monitor board for isolation," so the sensing sits on a stacked board. The page does not say whether battery current runs through the FC board's own traces or only through the stacked board.
+- **Rated current:** current sensor reads up to 120 A (page text). The BECs are 5 V 2 A (3 A peak), 6 V/7.2 V 6 A (8 A peak), 9 V/12 V 2 A, 3.3 V 1 A. No PDB or ESC power-pad current rating is stated.
+- **Compass placement:** not stated. The page says "This board does not include a GPS or compass" and gives a JST-GH GPS/Compass connector, with no distance or placement rule.
+- **Fit with our requirements:** the board carries battery monitoring (120 A sensor) on or beside the power section, so the R12 concern is real on the power side. The page gives no distance from the sensor to a compass. Separation needs the magnetic-interference guidance from S17 or a bench test.
