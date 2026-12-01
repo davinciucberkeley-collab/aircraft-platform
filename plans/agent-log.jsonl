@@ -112,3 +112,6 @@
 {"ts": "2026-12-01T02:37:41+00:00", "event": "subagent_stop", "agent_id": "a0a2e1fab14522397", "agent_type": ""}
 {"ts": "2026-12-01T05:51:48+00:00", "event": "subagent_stop", "agent_id": "a063c6f96de2b1e58", "agent_type": ""}
 {"ts": "2026-12-01T06:11:27+00:00", "event": "agent_done", "step": "B29", "subagent_type": "builder", "model": "haiku", "description": "B29 schema version helper", "plan": "plans/2026-12-01-concept-b-followups.md", "usage": {}, "caller": "main"}
+{"ts": "2026-12-01T06:11:57+00:00", "event": "subagent_stop", "agent_id": "a838f3787e39d4fb3", "agent_type": ""}
+{"ts": "2026-12-01T06:12:16+00:00", "event": "bash_write_violation", "caller": "builder", "files": ["plans/2026-12-01-concept-b-followups.md"]}
+{"ts": "2026-12-01T06:15:38+00:00", "event": "subagent_stop", "agent_id": "a96be37424bf9405b", "agent_type": "builder"}

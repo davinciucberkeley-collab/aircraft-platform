@@ -32,6 +32,13 @@ STD = "design-standards.yaml#"
 
 
 # ---------------------------------------------------------------- tier 0
+def _version_at_least(design, minimum):
+    """True when the design's schema_version (default "0.1") is minimum or later."""
+    def key(v):
+        return tuple(int(x) for x in str(v).split("."))
+    return key(design.data.get("schema_version", "0.1")) >= key(minimum)
+
+
 def tier0_schema(design: Design) -> TierReport:
     schema = json.loads(SCHEMA_PATH.read_text())
     errors = sorted(Draft202012Validator(schema).iter_errors(design.data), key=lambda e: list(e.path))
@@ -42,34 +49,34 @@ def tier0_schema(design: Design) -> TierReport:
         res = [CheckResult("T0.schema", PASS, f"matches schema v{design.data.get('schema_version', '0.1')}", "schema/plane.schema.json")]
     uses_v02 = any(a.get("articulation") for a in design.data.get("attachments", [])) or \
         any(k in design.data.get("flight", {}) for k in ("hover_pose", "cruise_pose"))
-    if uses_v02 and design.data.get("schema_version") == "0.1":
+    if uses_v02 and not _version_at_least(design, "0.2"):
         res.append(CheckResult("T0.version", FAIL,
                                "articulation / flight.hover_pose / flight.cruise_pose need schema_version \"0.2\"",
                                "schema/plane.schema.json"))
     uses_v03 = any(c.get("cavities") for c in design.data.get("components", []))
-    if uses_v03 and design.data.get("schema_version") not in ("0.3", "0.4", "0.5"):
+    if uses_v03 and not _version_at_least(design, "0.3"):
         res.append(CheckResult("T0.version", FAIL,
                                "cavities need schema_version \"0.3\" or later",
                                "schema/plane.schema.json"))
     uses_v04 = any("point_mass" in c.get("geometry", {}) for c in design.data.get("components", []))
-    if uses_v04 and design.data.get("schema_version") not in ("0.4", "0.5"):
+    if uses_v04 and not _version_at_least(design, "0.4"):
         res.append(CheckResult("T0.version", FAIL,
                                "point_mass geometry needs schema_version \"0.4\"",
                                "schema/plane.schema.json"))
-    if any(a.get("kinematic_link") for a in design.data.get("attachments", [])) and design.data.get("schema_version") not in ("0.4", "0.5"):
+    if any(a.get("kinematic_link") for a in design.data.get("attachments", [])) and not _version_at_least(design, "0.4"):
         res.append(CheckResult("T0.version", FAIL,
                                "attachment kinematic_link needs schema_version \"0.4\"",
                                "schema/plane.schema.json"))
     uses_planform = [c["id"] for c in design.data.get("components", []) if "planform" in c]
-    if uses_planform and design.data.get("schema_version") not in ("0.4", "0.5"):
+    if uses_planform and not _version_at_least(design, "0.4"):
         res.append(CheckResult("T0.version", FAIL,
                                "component planform needs schema_version \"0.4\"",
                                "schema/plane.schema.json"))
-    if any("rating_basis" in a for a in design.data.get("attachments", [])) and design.data.get("schema_version") not in ("0.4", "0.5"):
+    if any("rating_basis" in a for a in design.data.get("attachments", [])) and not _version_at_least(design, "0.4"):
         res.append(CheckResult("T0.version", FAIL,
                                "attachment rating_basis needs schema_version \"0.4\"",
                                "schema/plane.schema.json"))
-    if any("description" in a for a in design.data.get("attachments", [])) and design.data.get("schema_version") != "0.5":
+    if any("description" in a for a in design.data.get("attachments", [])) and not _version_at_least(design, "0.5"):
         res.append(CheckResult("T0.version", FAIL,
                                "attachment.description needs schema_version \"0.5\"",
                                "schema/plane.schema.json"))

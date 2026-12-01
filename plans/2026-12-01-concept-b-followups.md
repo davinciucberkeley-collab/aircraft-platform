@@ -42,7 +42,7 @@ Hook fix first (stops the false positives that blocked builders), then B25 (FEA,
 Conductor-only (no agent; agents.md: only the main session edits `tools/agent_hooks.py`): hook exemption in `post_bash` for `plans/agent-log.jsonl` + a test in `tests/test_agent_hooks.py`, with dated conductor-edits rows first; the agents.md note (standards text).
 
 ## Cleanups (user, 2026-12-01: "do the cleanups R6 suggested")
-- [ ] One `_version_at_least` helper instead of the version lists in checks.py (B29)
+- [x] One `_version_at_least` helper instead of the version lists in checks.py (B29): 8 conditions replaced, messages unchanged; pytest 276 passed; all 8 designs' validate counts and exit codes identical. Edge case: a file with no schema_version now counts as 0.1 for the version checks (before: they didn't fire). schema_version is required by the schema, so such a file already fails T0.schema; accepted.
 - [x] README.md:8 schema version line (conductor, docs): now v0.5, lists the 0.4/0.5 additions
 - [x] Merge the agents.md tactician note into the Nesting paragraph (conductor, standards text)
 

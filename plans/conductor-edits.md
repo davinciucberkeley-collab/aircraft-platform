@@ -21,3 +21,4 @@ The main session (conductor) may not edit core/, tests/, designs/, schema/ or .g
 | 2026-12-01 | tests/test_hover_up_tailsitter.py | Commit only: B27's new test; row added before the commit. |
 | 2026-12-01 | schema/plane.schema.json | Commit only: B28 wrote it (schema 0.5, optional attachment.description); row added before the commit. |
 | 2026-12-01 | tests/test_attachment_description.py | Commit only: B28's new test; row added before the commit. |
+| 2026-12-01 | core/aircraft_platform/checks.py | Commit only: B29 wrote it (_version_at_least helper, no behaviour change on valid files); row added before the commit. |
