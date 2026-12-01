@@ -9,7 +9,7 @@ Conductor: Opus (main session). Follows `standards/agents.md` v0.2 and `skills/a
   - [x] Hook: exempt `plans/agent-log.jsonl` from the post-Bash write check (conductor; conductor-edits rows added first). Concurrent conductor writes to plan files can't be told apart from an agent's write, so they stay flagged; not exempted.
   - [ ] `checks.py`: a tailsitter with a declared hover_pose still uses -x as up
   - [ ] Schema: optional attachment `description` field (construction method)
-  - [ ] agents.md: note that cloud harnesses may not grant subagents the Agent tool (so briefing mode), as seen on T10
+  - [x] agents.md: note that cloud harnesses may not grant subagents the Agent tool (so briefing mode), as seen on T10 (conductor; `standards/agents.md` Nesting section)
   - [ ] Fresh final review
   - [ ] Bench tests: **not doable here** (team; `designs/concept-b/test-list.md`)
 
