@@ -1,0 +1,5 @@
+# Concept B, tilt-rotor tailsitter flying wing
+
+A 1470 g, 1000 mm span tailsitter flying wing with no tail. Two Cobra C-3510/20 Kv1000 motors with APC 10x4.7-SF props sit at the wing leading edge (y = +-250 mm) on printed PETG pivot blocks, each tilted +-60 deg by its own metal-gear servo so the motors vector thrust for hover and transition. Two elevons handle roll and forward-flight pitch, and two trailing-edge fins double as landing feet (it sits nose-up). The wing is hot-wired XPS foam on a carbon tube spar. The flight controller is meant to run ArduPilot as a vectored tailsitter (Q_TAILSIT_ENABLE=1, Q_FRAME_CLASS=10). Many masses, sizes and joint ratings are marked placeholders in `plane.yaml`.
+
+Question it answers: can a 1.47 kg two-motor tilt-rotor tailsitter, built from foam and printed parts with off-the-shelf motors, pass the platform's geometry, hover, stall and static-margin checks with tilt travel of +-60 deg and no prop strikes, and what do the failing checks say about what to change first?

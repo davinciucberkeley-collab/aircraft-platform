@@ -1,0 +1,313 @@
+# Concept B: tilt-rotor tailsitter flying wing, 1470 g. Built to the B20 brief (conductor decisions).
+# Frame: mm, g, N, deg; +x aft from the nose (wing leading edge at x = 0), +y right, +z up.
+# Cruise attitude is modelled; hover is nose-up (the drop test lands it nose-up).
+# Source keys used in comments:
+#   S12a/b/c = knowledge/approaches/tiltrotor-tailsitter-mechanism.md sections (a) mounts, (b) autopilot, (c) propulsion
+#   WVC      = knowledge/approaches/winged-vtol-concept.md
+#   ELV      = knowledge/approaches/elevon-mechanism-comparison.md
+# Every number cites a source here or is marked "placeholder - not from source".
+schema_version: "0.4"
+id: concept-b
+name: "Concept B, tilt-rotor tailsitter flying wing"
+authors: [B20 builder agent]
+status: concept
+description: >
+  Two-motor tailsitter flying wing, no tail. The motors tilt for thrust vectoring: each sits on a printed PETG pivot
+  block (693ZZ bearings, ball-link pushrod, metal-gear servo) at the wing leading edge, and the two elevons cover
+  roll and forward-flight pitch. Two fins at the trailing edge double as landing feet (sits nose-up).
+  Wing is hot-wired XPS foam on a carbon tube spar. The pushrod, bearings and bolts are not modelled; their mass is
+  inside the pivot block mass. ArduPilot: Q_TAILSIT_ENABLE=1, Q_FRAME_CLASS=10, tilt servos SERVO functions 75 (left)
+  and 76 (right), throttle 73/74 (S12 section b).
+lineage:
+  derived_from: []
+  inspired_by:
+    - "TRE-tailsitter, Ma, Smeur, de Croon (TU Delft), arXiv 2503.02158"
+    - "knowledge/approaches/winged-vtol-concept.md"
+morphology:
+  lift: flying-wing
+  vtol_method: tailsitter   # motors tilt for thrust vectoring
+  tail: none
+  propulsion_count: 2
+requirements:
+  mtow_g: 1470            # conductor decision (B20 brief)
+  cruise_speed_mps: 17    # conductor decision
+  stall_speed_max_mps: 13.08   # conductor decision
+  budget_usd: 2000        # conductor decision
+flight:
+  cl_max: 0.75            # conductor decision
+  air_density_kgm3: 1.2   # conductor decision
+  hover_pose: hover
+  cruise_pose: cruise
+root: wing
+materials:
+  xps-foam:
+    notes: "XPS foam core, hot-wired (B20 brief); density placeholder - not from source"
+  carbon-tube:
+    notes: "Carbon tube spar (B20 brief); diameter and density placeholder - not from source"
+  petg:
+    notes: "Printed PETG pivot blocks (B20 brief; allowable 12.6 MPa is in standards/design-standards.yaml)"
+components:
+  # Main wing centre section and outboard panels: reflexed flying-wing airfoil, rectangular planform, no sweep.
+  # span 1000 from B20 brief. Chord 170 here + 50 elevon chord = 220 mm mean chord over the elevon span (B20 brief: mean chord 220);
+  # the elevons are separate components, so the wing slab itself is 170. Outboard of the elevons (|y| 390..500) the chord is 170.
+  # thickness_ratio 0.15 (-> 25.5 mm) and the airfoil name: placeholder - not from source (sized so a 22 mm battery fits).
+  # No planform block: the schema only allows `planform` on non-lifting_surface geometry, and this wing is a lifting_surface.
+  # mass 180 g: placeholder - not from source (hot-wired XPS plus skin).
+  - id: wing
+    type: wing
+    description: Hot-wired XPS foam flying wing, reflexed airfoil, carbon tube spar
+    geometry:
+      lifting_surface: {span: 1000, root_chord: 170, tip_chord: 170, sweep_le_deg: 0, dihedral_deg: 0, thickness_ratio: 0.15, airfoil: "reflexed flying-wing airfoil (name placeholder - not from source)", mirrored: true, lifting: true}
+    position: [0, 0, 0]
+    mass_g: 180
+    material: xps-foam
+    manufacturing: {method: hotwire-foam}
+
+  # Carbon tube spar through the wing (B20 brief: carbon tube spar). Radius 5 (10 mm OD), x = 105, length 990: placeholder - not from source. mass 25 g: placeholder - not from source.
+  - id: wing_spar
+    type: structure
+    geometry: {cylinder: {radius: 5, length: 990, axis: y}}
+    position: [105, 0, 0]
+    mass_g: 25
+    material: carbon-tube
+    manufacturing: {method: purchased, part_number: "carbon tube 10 mm OD (placeholder - not from source)"}
+
+  # Elevons: one per side, y 10..390, chord 50, hinge at x = 170. Chord, span, thickness_ratio 0.2: placeholder - not from source.
+  # mass 18 g each includes the kept mass balance: placeholder - not from source (ELV: balance kept; no sourced balance mass used here).
+  # Left one is rolled 180 deg about x so its slab extends toward -y.
+  - id: elevon_r
+    type: wing
+    geometry:
+      lifting_surface: {span: 380, root_chord: 50, tip_chord: 50, sweep_le_deg: 0, thickness_ratio: 0.2, airfoil: "flat (placeholder - not from source)", mirrored: false, lifting: true}
+    position: [170, 10, 0]
+    mass_g: 18
+    material: xps-foam
+    manufacturing: {method: hotwire-foam}
+  - id: elevon_l
+    type: wing
+    geometry:
+      lifting_surface: {span: 380, root_chord: 50, tip_chord: 50, sweep_le_deg: 0, thickness_ratio: 0.2, airfoil: "flat (placeholder - not from source)", mirrored: false, lifting: true}
+    position: [170, -10, 0]
+    rotation_deg: [180, 0, 0]
+    mass_g: 18
+    material: xps-foam
+    manufacturing: {method: hotwire-foam}
+
+  # Elevon servos: EMAX ES08MD II, 12 g each (ELV: retailer listing racedayquads.com, 12 g). NEEDS SERVO RAIL <= 6.0 V (ES08MD II rated 4.8-6.0 V; ELV).
+  # Box size 23 x 12 x 24: placeholder - not from source. Position in wing bay at y = +-200: placeholder.
+  - id: elevon_servo_r
+    type: servo
+    geometry: {box: {size: [23, 12, 24]}}
+    position: [150, 200, 0]
+    mass_g: 12
+    manufacturing: {method: purchased, part_number: "EMAX ES08MD II 12 g digital metal-gear servo (needs servo rail <= 6.0 V)"}
+  - id: elevon_servo_l
+    type: servo
+    geometry: {box: {size: [23, 12, 24]}}
+    position: [150, -200, 0]
+    mass_g: 12
+    manufacturing: {method: purchased, part_number: "EMAX ES08MD II 12 g digital metal-gear servo (needs servo rail <= 6.0 V)"}
+
+  # Tilt pivot blocks: printed PETG on two 693ZZ bearings (3 x 8 x 4 mm), ball-link pushrod (S12a, A1).
+  # mass 35 g each incl. bearings, bolts, pushrod: S12a A1 gives an ESTIMATE of 25-45 g per side (not a measurement); 35 g is the midpoint, placeholder - not from source.
+  # Box 30 x 24 x 30 mm: placeholder - not from source. Block spans x -22..8, so it overlaps the wing leading edge and the motor sits ahead of it.
+  - id: pivot_block_r
+    type: structure
+    geometry: {box: {size: [30, 24, 30]}}
+    position: [-7, 250, 0]
+    mass_g: 35
+    material: petg
+    manufacturing: {method: 3d-print-fdm, machine: jacobs-fdm-fortus}
+  - id: pivot_block_l
+    type: structure
+    geometry: {box: {size: [30, 24, 30]}}
+    position: [-7, -250, 0]
+    mass_g: 35
+    material: petg
+    manufacturing: {method: 3d-print-fdm, machine: jacobs-fdm-fortus}
+
+  # Motors: Cobra C-3510/20 Kv1000, 141 g each, 32 A max continuous (S12c C5, Cobra chart).
+  # max_thrust_n 13.34 = 1360 g x 9.81 / 1000 with APC 10x4.7-SF on 3S at 23.21 A (S12c C7, Cobra chart).
+  # Body cylinder radius 17.5 x length 40: placeholder - not from source. Motors at y = +-250 (B20 brief), at the leading edge.
+  - id: motor_r
+    type: motor
+    geometry: {cylinder: {radius: 17.5, length: 40, axis: x}}
+    position: [-42, 250, 0]
+    mass_g: 141
+    manufacturing: {method: purchased, part_number: "Cobra C-3510/20 Kv1000"}
+    propulsion: {max_thrust_n: 13.34, axis: [-1, 0, 0], role: both}
+  - id: motor_l
+    type: motor
+    geometry: {cylinder: {radius: 17.5, length: 40, axis: x}}
+    position: [-42, -250, 0]
+    mass_g: 141
+    manufacturing: {method: purchased, part_number: "Cobra C-3510/20 Kv1000"}
+    propulsion: {max_thrust_n: 13.34, axis: [-1, 0, 0], role: both}
+
+  # Props: APC 10x4.7-SF as swept discs, 254 mm diameter (radius 127), length 10 mm: B20 brief; disc thickness placeholder - not from source.
+  # mass 15 g each: placeholder - not from source (S12 gives no prop mass).
+  - id: prop_r
+    type: propeller
+    description: Swept disc of an APC 10x4.7-SF
+    geometry: {cylinder: {radius: 127, length: 10, axis: x}}
+    position: [-67, 250, 0]
+    mass_g: 15
+    manufacturing: {method: purchased, part_number: "APC 10x4.7-SF"}
+  - id: prop_l
+    type: propeller
+    description: Swept disc of an APC 10x4.7-SF
+    geometry: {cylinder: {radius: 127, length: 10, axis: x}}
+    position: [-67, -250, 0]
+    mass_g: 15
+    manufacturing: {method: purchased, part_number: "APC 10x4.7-SF"}
+
+  # Tilt servos: metal-gear servo, one per motor (S12a A1: 9 g class ES-09MD; A3 warns plastic gears strip).
+  # mass 14 g each: S12a A1 estimate 9-14 g for the 9 g class; "placeholder - not from source" (S12 gives no mass at our load). Box size placeholder.
+  - id: tilt_servo_r
+    type: servo
+    geometry: {box: {size: [23, 12, 24]}}
+    position: [50, 300, 0]
+    mass_g: 14
+    manufacturing: {method: purchased, part_number: "metal-gear digital servo, 9 g class (model placeholder - not from source)"}
+  - id: tilt_servo_l
+    type: servo
+    geometry: {box: {size: [23, 12, 24]}}
+    position: [50, -300, 0]
+    mass_g: 14
+    manufacturing: {method: purchased, part_number: "metal-gear digital servo, 9 g class (model placeholder - not from source)"}
+
+  # ESCs (added: a motor needs one; not named in the brief). 30 A class, mass 25 g each, box size: placeholder - not from source.
+  - id: esc_r
+    type: esc
+    geometry: {box: {size: [45, 25, 8]}}
+    position: [40, 120, 0]
+    mass_g: 25
+    manufacturing: {method: purchased, part_number: "30 A ESC (placeholder - not from source)"}
+  - id: esc_l
+    type: esc
+    geometry: {box: {size: [45, 25, 8]}}
+    position: [40, -120, 0]
+    mass_g: 25
+    manufacturing: {method: purchased, part_number: "30 A ESC (placeholder - not from source)"}
+
+  # Battery: 3S LiPo (B20 brief). Capacity and mass: placeholder - not from source. Mass 320 g and box 100 x 40 x 22 are sized for
+  # about 46 A combined hover draw (2 x 23.21 A, S12c C7 Cobra chart); no pack was picked from a source.
+  - id: battery
+    type: battery
+    geometry: {box: {size: [100, 40, 22]}}
+    position: [50, 0, 0]
+    mass_g: 320
+    manufacturing: {method: purchased, part_number: "3S LiPo, capacity placeholder - not from source"}
+
+  # Flight controller: ArduPilot-capable wing FC (model placeholder - not from source), mass 25 g and size placeholder.
+  # Params (S12b B1): Q_TAILSIT_ENABLE=1, Q_FRAME_CLASS=10, Q_TAILSIT_MOTMX=0; tilt SERVO functions 75 (left) / 76 (right), throttle 73/74;
+  # needs 6 outputs minimum (2 tilt, 2 throttle, 2 elevon); Q_A_ANGLE_BOOST disabled (vectored tailsitter).
+  - id: flight_controller
+    type: flight_controller
+    geometry: {box: {size: [36, 36, 8]}}
+    position: [130, 0, 0]
+    mass_g: 25
+    manufacturing: {method: purchased, part_number: "ArduPilot-capable wing flight controller (placeholder - not from source)"}
+
+  # Receiver, GPS, airspeed sensor as separate components. Masses and sizes: placeholder - not from source.
+  - id: receiver
+    type: receiver
+    geometry: {box: {size: [25, 15, 6]}}
+    position: [130, 60, 0]
+    mass_g: 5
+    manufacturing: {method: purchased, part_number: "RC receiver (placeholder - not from source)"}
+  - id: gps
+    type: other
+    geometry: {box: {size: [25, 25, 8]}}
+    position: [130, -60, 0]
+    mass_g: 20
+    manufacturing: {method: purchased, part_number: "GPS module (placeholder - not from source)"}
+  - id: airspeed
+    type: other
+    geometry: {box: {size: [20, 10, 8]}}
+    position: [20, 100, 0]
+    mass_g: 8
+    manufacturing: {method: purchased, part_number: "airspeed (pitot) sensor (placeholder - not from source)"}
+
+  # Landing fins at the trailing edge, spread wide (y = +-400), vertical, extending +-120 mm in z, doubling as landing feet (sits nose-up).
+  # Rectangular 110 x 240 so the whole trailing edge (x = 250) touches the ground. Size and mass 20 g: placeholder - not from source.
+  - id: fin_r
+    type: tail_surface
+    description: Trailing-edge fin, also the landing foot in hover
+    geometry:
+      lifting_surface: {span: 240, root_chord: 110, tip_chord: 110, sweep_le_deg: 0, thickness_ratio: 0.06, mirrored: true, lifting: false}
+    position: [140, 400, 0]
+    rotation_deg: [90, 0, 0]
+    mass_g: 20
+    manufacturing: {method: laser-cut, machine: jacobs-laser}
+  - id: fin_l
+    type: tail_surface
+    description: Trailing-edge fin, also the landing foot in hover
+    geometry:
+      lifting_surface: {span: 240, root_chord: 110, tip_chord: 110, sweep_le_deg: 0, thickness_ratio: 0.06, mirrored: true, lifting: false}
+    position: [140, -400, 0]
+    rotation_deg: [90, 0, 0]
+    mass_g: 20
+    manufacturing: {method: laser-cut, machine: jacobs-laser}
+
+attachments:
+  # All rated_load_n values are placeholder - not from source (rating_basis: placeholder; S12 gives no joint capacities).
+  # Floor for the tilt joints: thrust 1.36 kg x 9.81 = 13.3 N (S12c C7), and 3 g x 1.5 x carried mass (motor 141 + prop 15 g = 156 g -> 6.9 N). 40 N covers both with margin.
+  - {id: wing-spar, parent: wing, child: wing_spar, method: glued, location: [105, 0, 0], embed_ok: true, rated_load_n: 60, rating_basis: placeholder}
+  - {id: block-r, parent: wing, child: pivot_block_r, method: glued, location: [3, 250, 0], embed_ok: true, rated_load_n: 60, rating_basis: placeholder}
+  - {id: block-l, parent: wing, child: pivot_block_l, method: glued, location: [3, -250, 0], embed_ok: true, rated_load_n: 60, rating_basis: placeholder}
+  # Tilt joints: rotation applies to the motor and its prop. Axis +y, range +-60 deg (S12b: at least 45 deg each side, 60 preferred; TRE reached 63 deg, S12a A4).
+  # Poses: hover 0 and cruise 0 deg are the neutral positions - placeholder - not from source (no trim angle found).
+  - id: tilt-r
+    parent: pivot_block_r
+    child: motor_r
+    method: hinge
+    location: [-22, 250, 0]
+    rated_load_n: 40
+    rating_basis: placeholder
+    articulation: {type: revolute, pivot: [-22, 250, 0], axis: [0, 1, 0], range_deg: [-60, 60], poses: {hover: 0, cruise: 0}}
+  - id: tilt-l
+    parent: pivot_block_l
+    child: motor_l
+    method: hinge
+    location: [-22, -250, 0]
+    rated_load_n: 40
+    rating_basis: placeholder
+    articulation: {type: revolute, pivot: [-22, -250, 0], axis: [0, 1, 0], range_deg: [-60, 60], poses: {hover: 0, cruise: 0}}
+  - {id: prop-r, parent: motor_r, child: prop_r, method: press-fit, location: [-62, 250, 0], rated_load_n: 30, rating_basis: placeholder}
+  - {id: prop-l, parent: motor_l, child: prop_l, method: press-fit, location: [-62, -250, 0], rated_load_n: 30, rating_basis: placeholder}
+  - {id: tilt-servo-r, parent: wing, child: tilt_servo_r, method: clamp, location: [50, 300, 0], embed_ok: true, rated_load_n: 20, rating_basis: placeholder}
+  - {id: tilt-servo-l, parent: wing, child: tilt_servo_l, method: clamp, location: [50, -300, 0], embed_ok: true, rated_load_n: 20, rating_basis: placeholder}
+  # Elevon hinges: travel +-30 deg (B20 brief), hinge line at x = 170.
+  - id: elevon-r
+    parent: wing
+    child: elevon_r
+    method: hinge
+    location: [170, 200, 0]
+    rated_load_n: 15
+    rating_basis: placeholder
+    articulation: {type: revolute, pivot: [170, 200, 0], axis: [0, 1, 0], range_deg: [-30, 30]}
+  - id: elevon-l
+    parent: wing
+    child: elevon_l
+    method: hinge
+    location: [170, -200, 0]
+    rated_load_n: 15
+    rating_basis: placeholder
+    articulation: {type: revolute, pivot: [170, -200, 0], axis: [0, 1, 0], range_deg: [-30, 30]}
+  - {id: elevon-servo-r, parent: wing, child: elevon_servo_r, method: clamp, location: [150, 200, 0], embed_ok: true, rated_load_n: 20, rating_basis: placeholder}
+  - {id: elevon-servo-l, parent: wing, child: elevon_servo_l, method: clamp, location: [150, -200, 0], embed_ok: true, rated_load_n: 20, rating_basis: placeholder}
+  - {id: esc-r, parent: wing, child: esc_r, method: clamp, location: [40, 120, 0], embed_ok: true, rated_load_n: 20, rating_basis: placeholder}
+  - {id: esc-l, parent: wing, child: esc_l, method: clamp, location: [40, -120, 0], embed_ok: true, rated_load_n: 20, rating_basis: placeholder}
+  - {id: battery-bay, parent: wing, child: battery, method: clamp, location: [50, 0, 0], embed_ok: true, rated_load_n: 80, rating_basis: placeholder}
+  - {id: fc-mount, parent: wing, child: flight_controller, method: clamp, location: [130, 0, 0], embed_ok: true, rated_load_n: 10, rating_basis: placeholder}
+  - {id: receiver-mount, parent: wing, child: receiver, method: clamp, location: [130, 60, 0], embed_ok: true, rated_load_n: 5, rating_basis: placeholder}
+  - {id: gps-mount, parent: wing, child: gps, method: clamp, location: [130, -60, 0], embed_ok: true, rated_load_n: 5, rating_basis: placeholder}
+  - {id: airspeed-mount, parent: wing, child: airspeed, method: clamp, location: [20, 100, 0], embed_ok: true, rated_load_n: 5, rating_basis: placeholder}
+  # Fins: slot-tab through the trailing edge. Landing load floor: 1.47 kg x 9.81 x 3 x 1.5 / 2 fins = 32 N each; 80 N covers it.
+  - {id: fin-r, parent: wing, child: fin_r, method: slot-tab, location: [155, 400, 0], embed_ok: true, rated_load_n: 80, rating_basis: placeholder}
+  - {id: fin-l, parent: wing, child: fin_l, method: slot-tab, location: [155, -400, 0], embed_ok: true, rated_load_n: 80, rating_basis: placeholder}
+
+notes: >
+  First build of concept B. Masses, sizes, ratings and tilt trim poses marked placeholder are not from a source; the
+  battery, flight controller, receiver, GPS, airspeed sensor and ESCs are not picked. Added beyond the brief spec: ESCs.
