@@ -33,3 +33,4 @@ The main session (conductor) may not edit core/, tests/, designs/, schema/ or .g
 | 2026-12-01 | core/aircraft_platform/cad.py | Commit only: B48 (plans/2026-12-01-concept-b-detailed.md, plane mesh command); row added before the commit. |
 | 2026-12-01 | core/aircraft_platform/cli.py | Commit only: B48 (plans/2026-12-01-concept-b-detailed.md, plane mesh command); row added before the commit. |
 | 2026-12-01 | tests/test_cad.py | Commit only: B48 (plans/2026-12-01-concept-b-detailed.md, plane mesh command); row added before the commit. |
+| 2026-12-01 | README.md | Record (R14): B48 added the 'Detailed parts: plane mesh' section; committed in 3766d84 without its own row (README is not gated; row added for the record). |
