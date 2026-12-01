@@ -599,10 +599,9 @@ def tier1_geometry(design: Design, std: dict) -> TierReport:
 
 # ---------------------------------------------------------------- hover thrust
 def _hover_up(design: Design) -> np.ndarray:
-    """'Up' in the body frame for hover. A declared hover_pose uses the posed thrust axes with body +z up;
-    a tailsitter hovers nose-up (-x); anything else is body +z."""
-    if design.data.get("flight", {}).get("hover_pose"):
-        return np.array([0.0, 0.0, 1.0])
+    """'Up' in the body frame for hover. A tailsitter hovers nose-up (-x) whatever its articulation pose, with or
+    without a declared flight.hover_pose (the posed thrust axes are then projected onto -x). Any other
+    configuration uses body +z up, with the posed thrust axes when a hover_pose is declared."""
     if design.data["morphology"].get("vtol_method") == "tailsitter":
         return np.array([-1.0, 0.0, 0.0])
     return np.array([0.0, 0.0, 1.0])
