@@ -31,7 +31,7 @@ Every step is classed **easy** or **hard** in the agent table. Hard means: a hig
 - Tactician → builder, scout. It may ask the conductor for an advisor.
 - Builder, scout, reviewer, advisor, auditor → nobody.
 
-**Nesting.** Claude Code allows subagents to launch subagents, up to 3 levels deep. The tactician definition includes the Agent tool, so a tactician launches its builders and scouts directly. Some harnesses don't pass the Agent tool to subagents at all (a Claude Code cloud session, 2026-12-01, T10 in `plans/2026-11-30-new-plane.md`); a tactician that finds no launch tool switches to briefing mode and says so in its first report, which is the expected fallback, not a process miss. (The 2026-11-11 A-series tactician ran with no launch tool for the same reason.)
+**Nesting.** Claude Code allows subagents to launch subagents, up to 3 levels deep. The tactician definition includes the Agent tool, so a tactician launches its builders and scouts directly. Some harnesses don't pass the Agent tool to subagents at all (a Claude Code cloud session, 2026-12-01, T10 in `plans/2026-11-30-new-plane.md`); a tactician that finds no launch tool switches to briefing mode and says so in its first report, which is the expected fallback, not a process miss. (The 2026-11-11 A-series tactician ran with no launch tool; that setup is gone.)
 
 **Briefing mode** is only the fallback where nesting is disabled: the tactician writes the builder briefs to `plans/<task>/briefs/*.md` and returns; the conductor launches one builder per brief, then hands the results back to the same tactician (SendMessage) to check. A tactician that does the builder work itself must report it as a process miss.
 

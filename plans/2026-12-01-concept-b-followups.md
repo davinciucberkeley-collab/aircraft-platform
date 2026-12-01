@@ -42,7 +42,7 @@ Hook fix first (stops the false positives that blocked builders), then B25 (FEA,
 Conductor-only (no agent; agents.md: only the main session edits `tools/agent_hooks.py`): hook exemption in `post_bash` for `plans/agent-log.jsonl` + a test in `tests/test_agent_hooks.py`, with dated conductor-edits rows first; the agents.md note (standards text).
 
 ## Cleanups (user, 2026-12-01: "do the cleanups R6 suggested")
-- [x] One `_version_at_least` helper instead of the version lists in checks.py (B29): 8 conditions replaced, messages unchanged; pytest 276 passed; all 8 designs' validate counts and exit codes identical. Edge case: a file with no schema_version now counts as 0.1 for the version checks (before: they didn't fire). schema_version is required by the schema, so such a file already fails T0.schema; accepted.
+- [x] One `_version_at_least` helper instead of the version lists in checks.py (B29): 8 conditions replaced, messages unchanged; pytest 276 passed; all 8 designs' validate counts and exit codes identical. Edge case: a file with no schema_version now counts as 0.1 for the version checks (before: 6 of the 7 checks already fired; only the v0.2 check didn't; corrected per R7). schema_version is required by the schema, so such a file already fails T0.schema; accepted.
 - [x] README.md:8 schema version line (conductor, docs): now v0.5, lists the 0.4/0.5 additions
 - [x] Merge the agents.md tactician note into the Nesting paragraph (conductor, standards text)
 
@@ -50,6 +50,8 @@ Conductor-only (no agent; agents.md: only the main session edits `tools/agent_ho
 |---|---|---|---|---|---|---|
 | B29 | Builder | easy | Haiku | brief `plans/2026-12-01-concept-b-followups/briefs/B29.md` | edit to `core/aircraft_platform/checks.py` | pytest green; no version tuples left; every design's validate counts unchanged |
 | R7 | Reviewer | hard | Opus | cleanup diff | `reviews/2026-12-01-concept-b-cleanups-r7.md` | pytest + validate pasted; no behaviour change; scorecard |
+
+- R7 (opus): **accept with fixes** (`reviews/2026-12-01-concept-b-cleanups-r7.md`). pytest 276; all designs' counts and accepted flags identical. Blocking: B29's helper crashed with ValueError on a non-numeric schema_version ("v0.5", null) where before it gave a T0.schema FAIL → sent back to B29 (same unit). Non-blocking, done by the conductor: hook gap (rewrite the log, commit it, restore the working copy) closed by never exempting the log when the command committed it (+ test, fails on old code; hook tests 60 passed); agents.md "for the same reason" claim about the 2026-11-11 tactician removed (unsupported; restored the original wording); plan note on the edge case corrected; conductor-edits row added describing the current hook rule. Not done: README version list → pointer to the schema (optional).
 
 ## Overrides
 - None.

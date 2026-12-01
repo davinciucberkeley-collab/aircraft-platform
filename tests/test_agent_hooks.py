@@ -514,6 +514,25 @@ def test_bash_post_flags_agent_log_rewrite(git_repo):
     assert out["decision"] == "block" and "agent-log" in out["reason"]
 
 
+def test_bash_post_flags_agent_log_rewrite_committed_then_restored(git_repo):
+    # rewrite the log, commit it, restore the working copy: the commit must still be flagged
+    log = git_repo / "plans" / "agent-log.jsonl"
+    env = dict(os.environ, GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@example.invalid",
+               GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@example.invalid")
+    log.write_text(json.dumps({"event": "agent_done", "model": "haiku"}) + "\n", encoding="utf-8")
+    subprocess.run("git add -A && git commit -q -m base", shell=True, cwd=str(git_repo), env=env,
+                   check=True, capture_output=True)
+    original = log.read_bytes()
+    tid = uuid.uuid4().hex
+    _bash("pre-bash", git_repo, tid, "a13", "builder")
+    log.write_text(json.dumps({"event": "agent_done", "model": "opus"}) + "\n", encoding="utf-8")
+    subprocess.run("git add plans/agent-log.jsonl && git commit -q -m forge", shell=True, cwd=str(git_repo),
+                   env=env, check=True, capture_output=True)
+    log.write_bytes(original)
+    out = json.loads(_bash("post-bash", git_repo, tid, "a13", "builder").stdout.decode("utf-8"))
+    assert out["decision"] == "block" and "agent-log" in out["reason"]
+
+
 def test_bash_post_still_flags_real_write_alongside_agent_log(git_repo):
     tid = uuid.uuid4().hex
     _bash("pre-bash", git_repo, tid, "a11", "scout")

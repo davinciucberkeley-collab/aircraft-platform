@@ -587,13 +587,16 @@ def post_bash(data):
     top, paths = got
     changed = changed_since(snap.get("files", {}), top, paths)
     old_head, new_head = snap.get("head"), _git_head(cwd)
+    committed = set()
     if old_head and new_head and old_head != new_head:
         # a command may commit files that are clean afterwards; count every file its commits touched
-        changed = sorted(set(changed) | set(_git_committed_between(cwd, old_head, new_head)))
+        committed = set(_git_committed_between(cwd, old_head, new_head))
+        changed = sorted(set(changed) | committed)
     # The hooks append the agent log themselves (launches, stops, these violation lines), often while another
     # agent's command runs, so a pure append is not evidence of that command writing it (2026-12-01).
-    # A rewrite or truncation of the log is still flagged (R6, reviews/2026-12-01-concept-b-followups-r6.md).
-    if AGENT_LOG in changed and _log_only_appended(top / AGENT_LOG, snap.get("log")):
+    # A rewrite or truncation of the log is still flagged (R6, reviews/2026-12-01-concept-b-followups-r6.md),
+    # and so is any commit of the log by the command: hooks never commit it (R7, ...-cleanups-r7.md).
+    if AGENT_LOG in changed and AGENT_LOG not in committed and _log_only_appended(top / AGENT_LOG, snap.get("log")):
         changed = [p for p in changed if p != AGENT_LOG]
     if not changed:
         return 0
