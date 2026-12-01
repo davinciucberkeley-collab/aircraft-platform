@@ -10,3 +10,5 @@ The main session (conductor) may not edit core/, tests/, designs/, schema/ or .g
 | 2026-11-23 | .claude/agents/advisor.md | Agent standard v0.2 adds the advisor role as a read-only Opus agent definition for drifting work |
 | 2026-11-23 | .claude/agents/auditor.md | Agent standard v0.2 adds the auditor role as a read-only Haiku agent that checks long runs for stalls |
 | 2026-11-30 | tests/test_agent_hooks.py | test_post_agent_writes_log_line hard-coded the plan name 2026-11-18, so it failed on every other day and blocked CI; it now uses TODAY like the fixture |
+| 2026-12-01 | designs/concept-b/plane.yaml | Commit only: the conductor commits and pushes builder-written content (B20, then B21 fixes) per the user's "just push to the branch"; the conductor writes none of it. The post-Bash check counts committed files as edits. |
+| 2026-12-01 | designs/concept-b/README.md | Commit only, same reason as plane.yaml (B20 wrote it). |
