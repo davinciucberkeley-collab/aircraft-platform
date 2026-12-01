@@ -13,3 +13,5 @@ The main session (conductor) may not edit core/, tests/, designs/, schema/ or .g
 | 2026-12-01 | designs/concept-b/plane.yaml | Commit only: the conductor commits and pushes builder-written content (B20, then B21 fixes) per the user's "just push to the branch"; the conductor writes none of it. The post-Bash check counts committed files as edits. |
 | 2026-12-01 | designs/concept-b/README.md | Commit only, same reason as plane.yaml (B20 wrote it). |
 | 2026-12-01 | designs/concept-b/test-list.md | Commit only: B22 wrote it; the conductor committed it (48e9ac8). Row added after the commit, so a process miss, logged in the plan. |
+| 2026-12-01 | tools/agent_hooks.py | User-approved follow-up ("do those next steps you listed"): exempt plans/agent-log.jsonl from post_bash write violations; the hooks append it themselves during other agents' commands (about 10 false positives this run, one blocked B20). Plan: plans/2026-12-01-concept-b-followups.md. |
+| 2026-12-01 | tests/test_agent_hooks.py | Test for the agent-log exemption above. |

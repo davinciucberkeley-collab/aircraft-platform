@@ -1,0 +1,50 @@
+# Plan: concept B follow-ups (2026-12-01)
+
+Conductor: Opus (main session). Follows `standards/agents.md` v0.2 and `skills/agent-roles/SKILL.md`. Continues `plans/2026-11-30-new-plane.md` (read its Handoff).
+
+## Request (user's words), task checklist
+- [ ] "are you still working? if not do those next steps you listed"
+  - Read as: the handoff's open items this session can do, plus the four follow-ups listed as needing approval (the user's "do those" is that approval). Bench tests are physical and cannot be done here; they stay open for the team.
+  - [ ] FEA on the PETG pivot blocks (set up OpenCAE here, run `plane fea concept-b --all`)
+  - [x] Hook: exempt `plans/agent-log.jsonl` from the post-Bash write check (conductor; conductor-edits rows added first). Concurrent conductor writes to plan files can't be told apart from an agent's write, so they stay flagged; not exempted.
+  - [ ] `checks.py`: a tailsitter with a declared hover_pose still uses -x as up
+  - [ ] Schema: optional attachment `description` field (construction method)
+  - [ ] agents.md: note that cloud harnesses may not grant subagents the Agent tool (so briefing mode), as seen on T10
+  - [ ] Fresh final review
+  - [ ] Bench tests: **not doable here** (team; `designs/concept-b/test-list.md`)
+
+## Failure modes
+1. OpenCAE may not run on Linux (README documents Windows only), or need a GUI/Qt env, or CalculiX/Gmsh/fTetWild may be missing. → B25 installs from package managers only, stops and reports on the first blocker it can't clear in 2 tries; no rewrites of OpenCAE or platform code.
+2. FEA might FAIL the 12.6 MPa allowable. → that is a real result; the fix goes subtract-first in a new unit, not a threshold change.
+3. Platform changes (hook, checks.py, schema) break existing designs or tests. → each unit runs the full test suite and validates every design in `designs/`; results must match before/after except the intended change.
+4. The checks.py change could hide a real modelling error. → the new rule applies only when `morphology.vtol_method == tailsitter`, and a test covers concept-b both with and without hover_pose.
+5. Schema change without a version bump breaks the version rules. → add `description` as optional in a new schema 0.5, with the same "needs schema_version 0.5" check pattern as 0.2–0.4 (`checks.py` ~line 44); 0.1–0.4 files validate unchanged.
+6. Hook edits: only the main session may edit `tools/agent_hooks.py` and `tests/` (with dated `plans/conductor-edits.md` rows, added BEFORE the edit). The conductor does the hook fix itself (small, test-backed), per agents.md.
+7. Concurrent agents editing core/ and schema/ at once → B27 and B28 run one after the other, not in parallel.
+
+## Open decisions and permissions
+- None needed from the user to start (approval given). Network: OpenCAE source comes from public GitHub through the git proxy; CalculiX/Gmsh via apt/pip (package managers allowed). If a non-registry host is needed, B25 stops and the conductor makes one batched request.
+- Pushing to `claude/admiring-hamilton-2g2xv0` only; no PRs (user, 2026-11-30).
+
+## Order
+Hook fix first (stops the false positives that blocked builders), then B25 (FEA, longest) in parallel with B27 (checks.py), then B28 (schema, after B27, same core/ area), then the agents.md note, then R6.
+
+## Agent table
+
+| Step | Role | Tier | Model | Input | Output | Pass criterion |
+|---|---|---|---|---|---|---|
+| B25 | Builder | hard | Sonnet | brief `plans/2026-12-01-concept-b-followups/briefs/B25.md`: clone OpenCAEModel, install CalculiX/Gmsh/fTetWild from package managers, `plane fea --setup`, `plane fea concept-b --all` | FEA results stored where `plane fea` writes them for concept-b; report | `plane validate designs/concept-b --tier all` shows T2.fea_strength PASS or FAIL (not SKIP), or a named blocker after 2 tries |
+| B27 | Builder | hard | Sonnet | brief `.../briefs/B27.md`: `core/aircraft_platform/checks.py` hover-up rule + a test | edits to `core/aircraft_platform/checks.py`, new test in `tests/` | full pytest green; concept-b hover T/W identical with and without `flight.hover_pose: cruise`-style tilt-0 pose; every other design's validate counts unchanged |
+| B28 | Builder | hard | Sonnet | brief `.../briefs/B28.md`: schema 0.5 optional attachment `description` | edits to `schema/plane.schema.json`, `checks.py` version check, test | full pytest green; all designs validate unchanged; a 0.5 file with `description` validates; a 0.4 file with it fails with the version message |
+| R6 | Reviewer | hard | Opus | this plan's diff (hook, checks.py, schema, FEA results, agents.md note) | `reviews/2026-12-01-concept-b-followups-r6.md` | validators + pytest run and pasted; each change scored against named criteria; process section |
+| AU2 | Auditor | easy | Haiku | this plan, agent log | report to conductor | run if the task passes 1 h |
+
+Conductor-only (no agent; agents.md: only the main session edits `tools/agent_hooks.py`): hook exemption in `post_bash` for `plans/agent-log.jsonl` + a test in `tests/test_agent_hooks.py`, with dated conductor-edits rows first; the agents.md note (standards text).
+
+## Overrides
+- None.
+
+## Results
+- Hook fix (conductor): `tools/agent_hooks.py` post_bash drops `plans/agent-log.jsonl` from violations; 2 new tests in `tests/test_agent_hooks.py` (log-only change silent; real write alongside the log still flagged). New test fails on the old code, passes on the new; suite 58 passed.
+- Tactician Agent tool: `.claude/agents/tactician.md` already lists Agent; this cloud harness didn't grant it to the subagent. So the fix is the agents.md note, not a config change.
+- B25, B27: briefs written, launched in parallel.

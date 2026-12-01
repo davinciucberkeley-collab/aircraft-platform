@@ -574,6 +574,9 @@ def post_bash(data):
     if old_head and new_head and old_head != new_head:
         # a command may commit files that are clean afterwards; count every file its commits touched
         changed = sorted(set(changed) | set(_git_committed_between(cwd, old_head, new_head)))
+    # The hooks append the agent log themselves (launches, stops, these violation lines), often while another
+    # agent's command runs, so a change to it is never evidence of that command writing it (2026-12-01).
+    changed = [p for p in changed if p != AGENT_LOG]
     if not changed:
         return 0
     if data.get("agent_id"):

@@ -492,6 +492,28 @@ def test_bash_post_flags_main_session_core_write(git_repo):
     assert out["decision"] == "block" and "core/x.py" in out["reason"]
 
 
+def test_bash_post_ignores_agent_log_appended_by_hooks(git_repo):
+    # another agent's launch/stop line lands in the log while this builder's command runs
+    tid = uuid.uuid4().hex
+    _bash("pre-bash", git_repo, tid, "a10", "builder")
+    log = git_repo / "plans" / "agent-log.jsonl"
+    with log.open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps({"event": "subagent_stop", "agent_id": "other"}) + "\n")
+    post = _bash("post-bash", git_repo, tid, "a10", "builder")
+    assert post.returncode == 0 and post.stdout == b""
+
+
+def test_bash_post_still_flags_real_write_alongside_agent_log(git_repo):
+    tid = uuid.uuid4().hex
+    _bash("pre-bash", git_repo, tid, "a11", "scout")
+    with (git_repo / "plans" / "agent-log.jsonl").open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps({"event": "subagent_stop", "agent_id": "other"}) + "\n")
+    (git_repo / "core" / "x.py").write_text("x = 4\n", encoding="utf-8")
+    out = json.loads(_bash("post-bash", git_repo, tid, "a11", "scout").stdout.decode("utf-8"))
+    assert out["decision"] == "block" and "core/x.py" in out["reason"]
+    assert "agent-log" not in out["reason"]
+
+
 def test_bash_post_without_snapshot_is_silent(git_repo):
     post = _bash("post-bash", git_repo, uuid.uuid4().hex, "a7", "scout")
     assert post.returncode == 0 and post.stdout == b""
