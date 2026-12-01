@@ -178,19 +178,21 @@ components:
     mass_g: 14
     manufacturing: {method: purchased, part_number: "metal-gear digital servo, 9 g class (model placeholder - not from source)"}
 
-  # ESCs (added: a motor needs one; not named in the brief). 30 A class, mass 25 g each, box size: placeholder - not from source.
+  # ESCs (added: a motor needs one; not named in the brief). Cobra 40 A ESC: 40 A continuous, 2-6 S, mass 48.4 g each without connectors
+  # (source https://www.cobramotorsusa.com/esc-40amp.html via knowledge/approaches/concept-b-part-masses.md). 40 A gives headroom over the 23.2 A per-motor hover draw.
+  # Box size 45 x 25 x 8: box size placeholder - not from source.
   - id: esc_r
     type: esc
     geometry: {box: {size: [45, 25, 8]}}
     position: [40, 120, 0]
-    mass_g: 25
-    manufacturing: {method: purchased, part_number: "30 A ESC (placeholder - not from source)"}
+    mass_g: 48.4
+    manufacturing: {method: purchased, part_number: "Cobra 40A ESC"}
   - id: esc_l
     type: esc
     geometry: {box: {size: [45, 25, 8]}}
     position: [40, -120, 0]
-    mass_g: 25
-    manufacturing: {method: purchased, part_number: "30 A ESC (placeholder - not from source)"}
+    mass_g: 48.4
+    manufacturing: {method: purchased, part_number: "Cobra 40A ESC"}
 
   # Battery: 3S LiPo (B20 brief). Capacity and mass: placeholder - not from source. Mass 320 g and box 100 x 40 x 22 are sized for
   # about 46 A combined hover draw (2 x 23.21 A, S12c C7 Cobra chart); no pack was picked from a source.
@@ -201,15 +203,17 @@ components:
     mass_g: 320
     manufacturing: {method: purchased, part_number: "3S LiPo, capacity placeholder - not from source"}
 
-  # Flight controller: ArduPilot-capable wing FC (model placeholder - not from source), mass 25 g and size placeholder.
+  # Flight controller: Holybro Kakute H7 Wing, mass 28 g (includes USB extender board), board 45 x 30 x 13.5 mm,
+  # mounted turned 90 deg in plan (box 30 x 45 x 13.5) to clear wing_spar (x 100..110); x 115..145.
+  # (source https://ardupilot.org/plane/docs/common-kakuteh7wing.html via knowledge/approaches/concept-b-part-masses.md).
   # Params (S12b B1): Q_TAILSIT_ENABLE=1, Q_FRAME_CLASS=10, Q_TAILSIT_MOTMX=0; tilt SERVO functions 75 (left) / 76 (right), throttle 73/74;
   # needs 6 outputs minimum (2 tilt, 2 throttle, 2 elevon); Q_A_ANGLE_BOOST disabled (vectored tailsitter).
   - id: flight_controller
     type: flight_controller
-    geometry: {box: {size: [36, 36, 8]}}
+    geometry: {box: {size: [30, 45, 13.5]}}
     position: [130, 0, 0]
-    mass_g: 25
-    manufacturing: {method: purchased, part_number: "ArduPilot-capable wing flight controller (placeholder - not from source)"}
+    mass_g: 28
+    manufacturing: {method: purchased, part_number: "Holybro Kakute H7 Wing"}
 
   # Receiver, GPS, airspeed sensor as separate components. Masses and sizes: placeholder - not from source.
   # Receiver and GPS moved forward to x = 13 (B21-3, static margin): sit at |y| 60, clear of the battery (|y| <= 20).
@@ -307,13 +311,13 @@ attachments:
     articulation: {type: revolute, pivot: [220, -200, 0], axis: [0, 1, 0], range_deg: [-30, 30]}
   - {id: elevon-servo-r, parent: wing, child: elevon_servo_r, method: clamp, location: [200, 200, 0], embed_ok: true, rated_load_n: 20, rating_basis: placeholder, description: "servo epoxied into a foam pocket; rating placeholder"}
   - {id: elevon-servo-l, parent: wing, child: elevon_servo_l, method: clamp, location: [200, -200, 0], embed_ok: true, rated_load_n: 20, rating_basis: placeholder, description: "servo epoxied into a foam pocket; rating placeholder"}
-  # esc-r: 5 N/cm PS x 25 mm pad (short side of esc_r 45 x 25 x 8 mm box) = 12.5 N, derived
+  # esc-r: 5 N/cm PS x 25 mm pad (short side of esc_r 45 x 25 x 8 mm box) = 12.5 N, derived (ESC box size unchanged with the Cobra 40 A part)
   - {id: esc-r, parent: wing, child: esc_r, method: clamp, location: [40, 120, 0], embed_ok: true, rated_load_n: 12.5, rating_basis: derived, description: "tesa 4952 foam tape plus cable tie (tie not rated); rated from adhesion to PS 5 N/cm x 25 mm pad"}
-  # esc-l: 5 N/cm PS x 25 mm pad (short side of esc_l 45 x 25 x 8 mm box) = 12.5 N, derived
+  # esc-l: 5 N/cm PS x 25 mm pad (short side of esc_l 45 x 25 x 8 mm box) = 12.5 N, derived (ESC box size unchanged with the Cobra 40 A part)
   - {id: esc-l, parent: wing, child: esc_l, method: clamp, location: [40, -120, 0], embed_ok: true, rated_load_n: 12.5, rating_basis: derived, description: "tesa 4952 foam tape plus cable tie (tie not rated); rated from adhesion to PS 5 N/cm x 25 mm pad"}
   - {id: battery-bay, parent: wing, child: battery, method: clamp, location: [50, 0, 0], embed_ok: true, rated_load_n: 80, rating_basis: placeholder, description: "2 x 20 mm hook-and-loop strap around the pack plus hook-and-loop pad; rating placeholder"}
-  # fc-mount: 5 N/cm PS x 36 mm pad (short side of flight_controller 36 x 36 x 8 mm box) = 18 N, derived
-  - {id: fc-mount, parent: wing, child: flight_controller, method: clamp, location: [130, 0, 0], embed_ok: true, rated_load_n: 18, rating_basis: derived, description: "tesa 4952 foam tape; rated from adhesion to PS 5 N/cm x 36 mm pad"}
+  # fc-mount: 5 N/cm PS x 30 mm pad (shorter in-plane side of flight_controller box 30 x 45 x 13.5 mm; board mounted turned 90 deg to clear wing_spar) = 15 N, derived
+  - {id: fc-mount, parent: wing, child: flight_controller, method: clamp, location: [130, 0, 0], embed_ok: true, rated_load_n: 15, rating_basis: derived, description: "tesa 4952 foam tape; rated from adhesion to PS 5 N/cm x 36 mm pad"}
   # receiver-mount: 5 N/cm PS x 15 mm pad (short side of receiver 25 x 15 x 6 mm box) = 7.5 N, derived
   - {id: receiver-mount, parent: wing, child: receiver, method: clamp, location: [13, 60, 0], embed_ok: true, rated_load_n: 7.5, rating_basis: derived, description: "tesa 4952 foam tape; rated from adhesion to PS 5 N/cm x 15 mm pad"}
   # gps-mount: 5 N/cm PS x 25 mm pad (short side of gps 25 x 25 x 8 mm box) = 12.5 N, derived

@@ -27,10 +27,10 @@
     {
       "name": "landing",
       "status": "PASS",
-      "max_von_mises_away_mpa": 0.406,
-      "max_von_mises_mpa": 0.406,
-      "safety_factor_at_ultimate": 31.05,
-      "max_displacement_mm": 0.0006,
+      "max_von_mises_away_mpa": 0.422,
+      "max_von_mises_mpa": 0.422,
+      "safety_factor_at_ultimate": 29.85,
+      "max_displacement_mm": 0.0007,
       "nodes": 3449,
       "mesh_size_max_mm": 4.0,
       "equilibrium_ok": true,
@@ -77,13 +77,13 @@
         {
           "name": "tilt-r from motor_r",
           "force_n": [
-            30.285,
-            13.239,
-            0.0
+            30.547,
+            11.91,
+            -0.0
           ],
           "moment_nmm": [
-            156.18,
-            -4.21,
+            170.53,
+            -6.27,
             0.0
           ],
           "at_mm": [
@@ -122,7 +122,7 @@
   "status": "PASS",
   "worst_case": "landing",
   "design": "concept-b",
-  "hash": "eed98ca68e771981",
-  "generated": "2026-12-01T06:30:34+00:00",
+  "hash": "b4d5b7cb2e588181",
+  "generated": "2026-12-01T06:41:24+00:00",
   "opencae_version": "0.2.0"
 }
