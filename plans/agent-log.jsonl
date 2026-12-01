@@ -91,3 +91,5 @@
 {"ts": "2026-12-01T01:50:04+00:00", "event": "subagent_stop", "agent_id": "a7c5c29c9e9428b95", "agent_type": ""}
 {"ts": "2026-12-01T01:50:05+00:00", "event": "bash_write_violation", "caller": "builder", "files": ["plans/agent-log.jsonl"]}
 {"ts": "2026-12-01T01:50:16+00:00", "event": "subagent_stop", "agent_id": "a901d8fcd9cece95a", "agent_type": "builder"}
+{"ts": "2026-12-01T01:50:46+00:00", "event": "subagent_stop", "agent_id": "ae39a459939fddf81", "agent_type": ""}
+{"ts": "2026-12-01T01:51:41+00:00", "event": "subagent_stop", "agent_id": "a901d8fcd9cece95a", "agent_type": "builder"}
