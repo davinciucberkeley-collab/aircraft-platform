@@ -32,22 +32,24 @@ Not accepted until the bench tests in [test-list.md](test-list.md) are entered a
 
 | Part | Mass (g) | Sourced or placeholder |
 |---|---|---|
-| Motors, 2 x Cobra C-3510/20 Kv1000 | 141 each | Sourced: S12c C5 and Cobra chart (per plane.yaml comment) |
-| Props, 2 x APC 10x4.7-SF | 11.9 each | Sourced: [APC 10x4.7-SF page](https://www.apcprop.com/product/10x4-7sf/), 0.42 oz converted. Diameter sourced (B20 brief). Disc thickness placeholder. |
-| Battery, Gens Ace 2200 mAh 3S 25C (Deans) | 166 (+-20) | Sourced: [GensTattu page](https://www.genstattu.com/gens-ace-2200mah-3s-25c-11-1v-g-tech-lipo-battery-pack-with-deans-plug/), 106 x 34 x 22 mm, turned 90 deg in plan ahead of the spar. 55 A continuous vs about 46 A hover draw. Deans plug: the ESC side needs a lead or adapter. |
-| Tilt servos, 2 x EMAX ES3059MD | 12 each | Sourced mass: [EMAX ES3059MD page](https://emaxmodel.com/servo-detail-dark.html?servo=emax-es3059md-12g-metal-digital-actuator-for-rc-model-and-robot-pwm-actuator); torque at 6 V is not published. Box placeholder. Crash path: the pushrod ball link pops off first, the foam pocket is second. Glued (epoxy) into foam pockets in the wing next to the pivot blocks; drives the tilt via ball-link pushrods. |
-| Elevon servos, 2 x EMAX ES08MD II | 12 each | Sourced: ELV retailer listing (per plane.yaml comment) |
-| Flight controller, Holybro Kakute H7 Wing | 28 | Sourced: [ardupilot.org Kakute H7 Wing page](https://ardupilot.org/plane/docs/common-kakuteh7wing.html), mass includes the USB extender board. Mounted turned 90 deg in plan to clear the spar. |
-| ESCs, 2 x Cobra 40 A | 48.4 each | Sourced: [Cobra 40 A ESC page](https://www.cobramotorsusa.com/esc-40amp.html), mass without connectors. Box 64 x 26 x 13 mm, same page. Tape pad 13 N (5 N/cm x 26 mm). |
-| Wing, hot-wired XPS | 233 | Placeholder. Scaled from 180 g (B21-3). |
-| Carbon tube spar | 25 | Placeholder. |
-| Pivot blocks, 2 x printed PETG | 35 each | Placeholder. S12a A1 estimate 25 to 45 g. |
-| Elevons, 2 x XPS | 18 each | Placeholder (includes balance). |
-| Receiver | 5 | Placeholder. Moved to y = -85. |
-| GPS, Holybro M10 GPS V2 | 36.8 | Sourced: [Holybro M9N & M10 GPS V2 page](https://holybro.com/products/m9n-m10-gps-v2). Box 51 x 51 x 18.5 mm (real size), just behind the spar at x 111.5..162.5, y -120 (moved from y -60 in B44, away from the Kakute H7 Wing power board, S18; ArduPilot: check compass offsets < 600 at setup). Tape pad 25.5 N. May protrude through the top skin at the rear edge. |
-| Airspeed sensor, Holybro I2C (MS5525DSO) | 4.1 | Sourced: [Holybro digital airspeed page](https://holybro.com/products/digital-air-speed-sensor-standard); chart lists 4.1 / 4.1 / 2.6 g with no reliable column match, the larger is used. Box 25 x 17 x 13 mm, the larger of the two charted sizes (S17). On a Kakute H7 Wing I2C port. Tape pad 8.5 N (5 N/cm x 17 mm). |
-| Pitot tube with tubing | 20.9 | Derived: 38.3 g DLVR kit minus 17.4 g module (assumes the same Holybro pitot). Box 91.5 x 28 x 30 mm, from the DLVR page. Rear 25.75 mm sits in a foam channel cut into the leading edge (about 28 % of its length, under the 35 % embed limit); the rest sticks out ahead of it at y = 85, inboard of the prop disc. Glued, rating placeholder. |
-| Fins, 2 x | 20 each | Placeholder. |
+| Motors, 2 x Cobra C-3510/20 Kv1000 | 141 each | Sourced: Cobra chart |
+| Props, 2 x APC 10x4.7-SF | 11.9 each | Sourced: [APC](https://www.apcprop.com/product/10x4-7sf/) |
+| Battery, Gens Ace 2200 mAh 3S 25C (Deans) | 166 (+-20) | Sourced: [GensTattu](https://www.genstattu.com/gens-ace-2200mah-3s-25c-11-1v-g-tech-lipo-battery-pack-with-deans-plug/) |
+| Tilt servos, 2 x EMAX ES3059MD | 12 each | Sourced: [EMAX](https://emaxmodel.com/servo-detail-dark.html?servo=emax-es3059md-12g-metal-digital-actuator-for-rc-model-and-robot-pwm-actuator) |
+| Elevon servos, 2 x EMAX ES08MD II | 12 each | Sourced: ELV retailer listing |
+| Flight controller, Holybro Kakute H7 Wing | 28 | Sourced: [ArduPilot](https://ardupilot.org/plane/docs/common-kakuteh7wing.html) |
+| ESCs, 2 x Cobra 40 A | 48.4 each | Sourced: [Cobra 40 A](https://www.cobramotorsusa.com/esc-40amp.html) |
+| Wing, hot-wired XPS | 233 | Placeholder |
+| Carbon tube spar | 25 | Placeholder |
+| Pivot blocks, 2 x printed PETG | 35 each | Placeholder |
+| Elevons, 2 x XPS | 18 each | Placeholder |
+| Receiver | 5 | Placeholder |
+| GPS, Holybro M10 GPS V2 | 36.8 | Sourced: [Holybro](https://holybro.com/products/m9n-m10-gps-v2) |
+| Airspeed sensor, Holybro I2C (MS5525DSO) | 4.1 | Sourced: [Holybro](https://holybro.com/products/digital-air-speed-sensor-standard) |
+| Pitot tube with tubing | 20.9 | Placeholder, derived from the DLVR kit page |
+| Fins, 2 x | 20 each | Placeholder |
+
+Sources, sizes and placement reasons: see the comments in plane.yaml and knowledge/approaches/concept-b-part-masses.md.
 
 ## Placeholders
 
@@ -87,3 +89,5 @@ grep -n -i placeholder designs/concept-b/plane.yaml
 - [reviews/2026-12-01-new-plane-r5.md](../../reviews/2026-12-01-new-plane-r5.md)
 - [reviews/2026-12-01-concept-b-followups-r6.md](../../reviews/2026-12-01-concept-b-followups-r6.md)
 - [reviews/2026-12-01-overnight-r8.md](../../reviews/2026-12-01-overnight-r8.md)
+
+**(d) Foam pocket wall.** Elevon servo pockets: about 0.1 mm of foam per skin by estimate (24 mm servo in a ~24.2 mm section, R12's thickness calculation in reviews/2026-12-01-morning-r12.md). No published minimum wall found (knowledge/approaches/foam-pocket-wall.md, S19). One Flite Test build leaves 1/16 in of the servo sticking out of the pocket and seals servos with hot glue, so a servo flush with the skin is within that practice.

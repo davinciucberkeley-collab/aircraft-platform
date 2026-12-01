@@ -227,3 +227,8 @@
 {"ts": "2026-12-01T20:31:52+00:00", "event": "subagent_stop", "agent_id": "a289fc7418f119c57", "agent_type": "scout"}
 {"ts": "2026-12-01T20:32:02+00:00", "event": "subagent_stop", "agent_id": "ad6fb74234bfb33f7", "agent_type": ""}
 {"ts": "2026-12-01T20:34:29+00:00", "event": "subagent_stop", "agent_id": "aefb0e1eb57085ff7", "agent_type": "builder"}
+{"ts": "2026-12-01T20:34:47+00:00", "event": "agent_done", "step": "B46", "subagent_type": "builder", "model": "haiku", "description": "B46 trim concept-b README", "plan": "plans/2026-12-01-overnight.md", "usage": {}, "caller": "main"}
+{"ts": "2026-12-01T20:34:56+00:00", "event": "subagent_stop", "agent_id": "a062bedafe80f9f0f", "agent_type": ""}
+{"ts": "2026-12-01T20:35:09+00:00", "event": "subagent_stop", "agent_id": "a1163ecbcb8035926", "agent_type": "builder"}
+{"ts": "2026-12-01T20:35:22+00:00", "event": "subagent_stop", "agent_id": "a0f8ad8916906d108", "agent_type": ""}
+{"ts": "2026-12-01T20:35:47+00:00", "event": "subagent_stop", "agent_id": "a1163ecbcb8035926", "agent_type": "builder"}
