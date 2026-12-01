@@ -15,3 +15,5 @@ The main session (conductor) may not edit core/, tests/, designs/, schema/ or .g
 | 2026-12-01 | designs/concept-b/test-list.md | Commit only: B22 wrote it; the conductor committed it (48e9ac8). Row added after the commit, so a process miss, logged in the plan. |
 | 2026-12-01 | tools/agent_hooks.py | User-approved follow-up ("do those next steps you listed"): exempt plans/agent-log.jsonl from post_bash write violations; the hooks append it themselves during other agents' commands (about 10 false positives this run, one blocked B20). Plan: plans/2026-12-01-concept-b-followups.md. |
 | 2026-12-01 | tests/test_agent_hooks.py | Test for the agent-log exemption above. |
+| 2026-12-01 | designs/concept-b/fea/pivot_block_l.json | Commit only: written by `plane fea` (B25, plans/2026-12-01-concept-b-followups.md); row added before the commit. |
+| 2026-12-01 | designs/concept-b/fea/pivot_block_r.json | Commit only: written by `plane fea` (B25, plans/2026-12-01-concept-b-followups.md); row added before the commit. |

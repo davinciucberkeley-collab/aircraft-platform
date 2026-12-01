@@ -1,0 +1,128 @@
+{
+  "part": "pivot_block_r",
+  "material_id": "db_petg_um",
+  "allowable_key": "fea_allowable_printed_petg_mpa",
+  "allowable_mpa": 12.6,
+  "ultimate_factor": 1.5,
+  "wall_mm": {
+    "p5": 24.0,
+    "median": 30.0
+  },
+  "part_size_mm": 48.74,
+  "supports": [
+    {
+      "joint": "block-r",
+      "other": "wing",
+      "how": "contact within 0.5 mm"
+    }
+  ],
+  "load_joints": [
+    {
+      "joint": "tilt-r",
+      "other": "motor_r",
+      "how": "contact within 0.5 mm"
+    }
+  ],
+  "cases": [
+    {
+      "name": "landing",
+      "status": "PASS",
+      "max_von_mises_away_mpa": 0.406,
+      "max_von_mises_mpa": 0.406,
+      "safety_factor_at_ultimate": 31.05,
+      "max_displacement_mm": 0.0006,
+      "nodes": 3449,
+      "mesh_size_max_mm": 4.0,
+      "equilibrium_ok": true,
+      "load_share_on_clamped_faces": 0.075,
+      "location_mm": [
+        -22.0,
+        267.5,
+        -5.62
+      ],
+      "project": ".studio/fea/concept-b/pivot_block_r/concept-b-pivot_block_r-landing.ocae",
+      "report": ".studio/fea/concept-b/pivot_block_r/concept-b-pivot_block_r-landing_report.html",
+      "route": "opencae-cad",
+      "material_from": "OpenCAE material database"
+    },
+    {
+      "name": "thrust",
+      "status": "PASS",
+      "max_von_mises_away_mpa": 0.294,
+      "max_von_mises_mpa": 0.294,
+      "safety_factor_at_ultimate": 42.88,
+      "max_displacement_mm": 0.0005,
+      "nodes": 3449,
+      "mesh_size_max_mm": 4.0,
+      "equilibrium_ok": true,
+      "load_share_on_clamped_faces": 0.074,
+      "location_mm": [
+        -22.0,
+        267.5,
+        -5.62
+      ],
+      "project": ".studio/fea/concept-b/pivot_block_r/concept-b-pivot_block_r-thrust.ocae",
+      "report": ".studio/fea/concept-b/pivot_block_r/concept-b-pivot_block_r-thrust_report.html",
+      "route": "opencae-cad",
+      "material_from": "OpenCAE material database"
+    }
+  ],
+  "notes": [],
+  "error": null,
+  "load_cases": [
+    {
+      "name": "landing",
+      "about": "tier-2 drop test, each joint at the instant of its largest force (an envelope), force and moment, x 1.5 ultimate factor",
+      "loads": [
+        {
+          "name": "tilt-r from motor_r",
+          "force_n": [
+            30.285,
+            13.239,
+            0.0
+          ],
+          "moment_nmm": [
+            156.18,
+            -4.21,
+            0.0
+          ],
+          "at_mm": [
+            -42.0,
+            250.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "thrust",
+      "about": "hover at full thrust held at the root: every motor at max_thrust_n plus gravity, joint forces and moments from a static solve, x 1.5 ultimate factor",
+      "loads": [
+        {
+          "name": "tilt-r from motor_r",
+          "force_n": [
+            -17.714,
+            -0.0,
+            -0.0
+          ],
+          "moment_nmm": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "at_mm": [
+            -42.0,
+            250.0,
+            0.0
+          ]
+        }
+      ]
+    }
+  ],
+  "status": "PASS",
+  "worst_case": "landing",
+  "design": "concept-b",
+  "hash": "67dd1c5dd499d1ab",
+  "generated": "2026-12-01T02:19:55+00:00",
+  "opencae_version": "0.2.0"
+}
