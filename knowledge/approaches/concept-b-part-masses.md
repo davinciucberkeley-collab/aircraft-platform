@@ -185,3 +185,49 @@ One block per part kind. Candidates are listed inside each block. Fields are ada
 - **S16, 2026-12-01, 3S battery:** only the Gens Ace 2200 mAh 3S 25C (Deans plug) has a sourced mass in range. Tattu 2200-4000 mAh 3S masses were not found. The genstattu.com non-www product pages returned 403, a guessed www slug returned 404, and the Tattu 30C and Tattu batteries listings opened had no 3S 2200-4000 mAh entries. The XT60 variant of the 2200 mAh pack, if one exists, was not checked.
 - **S16, 2026-12-01, fetch budget:** 12 fetches used (emaxmodel.com home and servo category, three servo detail pages, genstattu 3S category, Gens Ace 2200 page with three failed attempts, Tattu batteries and Tattu 30C listings).
 - **S16, 2026-12-01, out of scope:** git status shows designs/concept-b/plane.yaml modified (3 insertions, 3 deletions). S16 did not write to it and did not revert it.
+
+### S17, 2026-12-01: Flight-controller ports for airspeed and compass (Kakute H7 Wing)
+- **Who did it:** Holybro (Kakute H7 Wing); ArduPilot docs for the board.
+- **Source:** https://ardupilot.org/plane/docs/common-kakuteh7wing.html (opened via curl, 2026-12-01)
+- **Evidence it worked:** claimed only (board spec page; no flight test on the page).
+- **Cost to us:** 28 g (with USB Extender Board), 45 x 30 x 13.5 mm. Ports: one CAN port ("port 1 parameters should be used"); "2x I2C ports for external compass, airspeed, etc."; 6 UARTs; 5 V BEC rated for "Air Speed Sensor". No analog airspeed input is listed on the page; not found.
+- **Fit with our requirements:** the board has one CAN port, so a DroneCAN airspeed sensor is possible, and it has two I2C ports, so an I2C sensor is possible. Both interface types are open.
+
+### S17, 2026-12-01: Airspeed sensor candidates (Holybro, DroneCAN and I2C)
+- **Who did it:** Holybro. ArduPilot's airspeed page lists the Holybro DroneCAN DLVR and Holybro I2C sensors as ArduPilot partner sensors.
+- **Source:**
+  - https://ardupilot.org/plane/docs/airspeed.html (opened; partner list, interface rules)
+  - https://holybro.com/products/high-precision-dronecan-airspeed-sensor-dlvr (opened via curl; Shopify variant data and spec chart)
+  - https://holybro.com/products/digital-air-speed-sensor-standard (opened via curl; variant data and comparison chart)
+- **Evidence it worked:** claimed only (manufacturer spec). ArduPilot lists both as supported, with no flight test cited.
+- **Cost to us:**
+  - Candidate 1, DroneCAN DLVR (model DLVR-L10D). Sensor module 17.4 g (spec chart, first column). Dimensions 29 x 35.5 x 16.5 mm on the DLVR page and 29 x 37 x 16.7 mm on the standard page's chart. Working 4.75-5.25 V, about 100 mA. Interface DroneCAN. Pitot kit mass: 38.3 g from the S15 read; this run's HTML text does not show it, so re-check before use. Stock at read time: L10D sensor board only, in stock; L10D PT40 and PT60 kits, sold out; L20D sensor board only, in stock; "Pitot Tube Only" PT40 and PT60, in stock (these are separate SKUs 32022 and 32023, and compatibility with the L10D is not checked here).
+  - Candidate 2, I2C standard range (MS5525DSO, MS4525DO, AS1318C). Chart gives sensor module weights of 4.1 g, 4.1 g and 2.6 g, and dimensions 25 x 17 x 13 mm and 22 x 20 x 11.4 mm. The chart columns cannot be matched to named sensors from the flat text, so no module mass is assigned to a named part. Interface I2C. Stock at read time: MS5525DSO sensor only, PT40 and PT60 all in stock; MS4525DO sensor only and PT40 sold out, PT60 in stock; AS1318C sensor only in stock, PT40 and PT60 sold out. Pitot-kit mass not stated.
+  - Shopify variant "weight" fields read 80 g for most PT40 and PT60 kits and 5 g for "Pitot Only" PT40. These look like shipping allowances, so they are not used as masses.
+- **Fit with our requirements:** the DLVR module (17.4 g) needs the CAN port and is in stock as a bare board. The I2C sensors need an I2C port (two are on the Kakute H7 Wing) and are mostly in stock for MS5525DSO. The mass gap between the two classes is not settled, because the I2C module masses are not matched to parts. The R11 figure of about 30 g is not reproduced by these chart numbers (the DLVR module at 17.4 g against an I2C class at 2.6 to 4.1 g is about 13 to 15 g per module).
+- Also listed on the ArduPilot page but not opened (blocked): Matek DLVR and Matek DroneCAN DLVR (mateksys.com, 403 from the proxy).
+
+### S17, 2026-12-01: Compass placement and interference rules
+- **Who did it:** ArduPilot documentation team (general guidance; not a specific build).
+- **Source:**
+  - https://ardupilot.org/plane/docs/common-magnetic-interference.html (opened via curl)
+  - https://ardupilot.org/plane/docs/common-compass-setup-advanced.html (opened via curl)
+- **Evidence it worked:** claimed only (ArduPilot guidance; the page cites theory and general practice, not a measured test).
+- **Cost to us:** no mass or dimensions.
+- **Rules as stated (quotes under 10 words):**
+  - Magnetic-interference page: "mounted on a mast up and away from magnetic source" (external compass or GPS+compass, away from the power distribution board).
+  - "Keep the wires ... as short as possible" (PDB, ESCs and battery).
+  - "Twist the wires ... grounded shielding where possible."
+  - "decreases as a function of the cube of the distance" (field from a current loop).
+  - "semi-spherical fields as large or larger than their diameter" (PDB traces).
+  - Advanced compass setup page: "One of your compass offsets exceeds 600" is the stated sign of interference.
+  - No numeric separation between a compass and a battery or ESC is stated on either page. "15 ft (5 m) minimum" (powerline, electrical box) is a calibration-site distance, not an onboard placement rule.
+- **Fit with our requirements:** the page gives placement rules (mast, away from power, short and twisted wires) but no millimetre distance. The layout pass (B41) needs a distance from the page's rules, or a measured offset check (the 600 offset threshold) after build.
+
+## S17 gaps
+- No numeric compass-to-battery or compass-to-ESC distance on the opened ArduPilot pages.
+- No analog airspeed input on the Kakute H7 Wing page; not found.
+- Pitot-kit mass for the Holybro sensors is not in the fetched HTML; the 38.3 g figure is from S15, not re-confirmed.
+- Chart columns for the I2C module masses (4.1, 4.1, 2.6 g) cannot be matched to named sensors.
+- Matek DLVR page blocked (403). Matek 4525DO and Matek DroneCAN DLVR not opened.
+- Fetch budget: 8 of 15 used (kakute, airspeed, two Holybro pages, compass advanced, positioning landing, magnetic interference, one Matek attempt blocked at 403).
