@@ -226,8 +226,7 @@ components:
   # GPS: Holybro M9N & M10 GPS V2, 36.8 g, phi51 x 18.5 mm modelled as a 51 x 51 x 18.5 box (https://holybro.com/products/m9n-m10-gps-v2, S15).
   # Moved from y -60 to y -120 (B44): the Kakute H7 Wing FC sits at y -22.5..22.5 and the GPS at y -60 was only about 12 mm from its edge. S18 (https://ardupilot.org/plane/docs/common-kakuteh7wing.html) says "Integrated 6S, 120A battery monitor" and "Separate stacked power supply and power monitor board for isolation", so battery current is sensed right under the FC. At y -120 the GPS inner edge is about 72 mm from the FC edge.
   # ArduPilot compass rules (S17, https://ardupilot.org/plane/docs/common-magnetic-interference.html): mount on a mast up and away from magnetic sources, away from the power distribution board; keep power wires short and twisted; field "decreases as a function of the cube of the distance"; at setup check compass offsets < 600.
-  # Position x 111.5..162.5, y -145.5..-94.5: behind the spar (x 100..110), clear of esc_l (x 8..72) and elevon_servo_l (y -206..-194). The airfoil check below was made at y -60 and is not repeated at y -120.
-  # Airfoil check: a 15 % section is 28.9 mm thick at x 111.5, 24.0 mm at x 137 and 18.0 mm at x 162.5, so the 18.5 mm unit fits except the last few mm aft; it should sit on the top skin for sky view and may protrude through the skin there (noted).
+  # Position x 111.5..162.5, y -145.5..-94.5: behind the spar (x 100..110), clear of esc_l (x 8..72) and elevon_servo_l (y -206..-194).  # Airfoil check: a 15 % section is 28.9 mm thick at x 111.5, 24.0 mm at x 137 and 18.0 mm at x 162.5, so the 18.5 mm unit fits except the last few mm aft; it should sit on the top skin for sky view and may protrude through the skin there (noted).
   - id: gps
     type: other
     geometry: {box: {size: [51, 51, 18.5]}}
@@ -278,7 +277,7 @@ attachments:
   # Derived tape ratings: tesa 4952 adhesion to PS (polystyrene, closest to XPS), initial 5 N/cm, https://www.tesa.com/en/industry/tesa-4952-4.html (opened by R5, 2026-12-01). The same 5 N/cm applies on both substrates.
   #   Rating = 5 N/cm x shorter in-plane side of the child box (pad width). XPS skin tear is not covered; see test-list.md.
   # Floor for the tilt joints: thrust 1.36 kg x 9.81 = 13.3 N (S12c C7), and 3 g x 1.5 x carried mass (motor 141 + prop 15 g = 156 g -> 6.9 N).
-  # Fins: static hand load at MTOW is 32.4 N each (static only). The drop simulation governs: peak 96.4 N per fin at 1196 g. Pass target 118.5 N per fin (test-list.md).
+  # Fins: static hand load at MTOW is 32.4 N each (static only). The drop simulation governs: see the fin rows in test-list.md (targets regenerated from validate at the current mass).
   - {id: wing-spar, parent: wing, child: wing_spar, method: glued, location: [105, 0, 0], embed_ok: true, rated_load_n: 60, rating_basis: placeholder, description: "carbon tube epoxied into a slot in the XPS wing; rating placeholder"}
   - {id: block-r, parent: wing, child: pivot_block_r, method: glued, location: [3, 279.5, 0], embed_ok: true, rated_load_n: 60, rating_basis: placeholder, description: "printed PETG pivot block epoxied to the carbon spar and XPS wing; rating placeholder"}
   - {id: block-l, parent: wing, child: pivot_block_l, method: glued, location: [3, -279.5, 0], embed_ok: true, rated_load_n: 60, rating_basis: placeholder, description: "printed PETG pivot block epoxied to the carbon spar and XPS wing; rating placeholder"}
@@ -339,11 +338,11 @@ attachments:
   - {id: gps-mount, parent: wing, child: gps, method: tape, location: [137, -120, 0], embed_ok: true, rated_load_n: 25.5, rating_basis: derived, description: "tesa 4952 foam tape; rated from adhesion to PS 5 N/cm x 51 mm pad"}
   # airspeed-mount: 5 N/cm PS x 17 mm pad (shorter in-plane side of airspeed 25 x 17 x 13 mm box, S17) = 8.5 N, derived
   - {id: airspeed-mount, parent: wing, child: airspeed, method: tape, location: [40, 85, 0], embed_ok: true, rated_load_n: 8.5, rating_basis: derived, description: "tesa 4952 foam tape; rated from adhesion to PS 5 N/cm x 17 mm pad"}
-  # Pitot: rear end in a foam channel cut into the leading edge (B45); embed_ok true, overlap 28 % of the pitot's volume (limit 35 %); rating placeholder, bench test on test-list.md.
+  # Pitot: rear end in a foam channel cut into the leading edge (B45); embed_ok true, overlap about 28 % of its length inside the wing (about 18 % of its volume by R13's estimate; limit 35 %); rating placeholder, bench test on test-list.md.
   - {id: pitot-mount, parent: wing, child: pitot, method: glued, location: [10, 85, 0], embed_ok: true, rated_load_n: 10, rating_basis: placeholder, description: "pitot tube glued into a foam channel cut into the leading edge; rating placeholder"}
-  # Rating placeholder 80 N: not from source, below the 96.4 N drop peak, not checked. Bench test on test-list.md.
+  # Rating placeholder 80 N: not from source, below the drop peak (see the fin rows in test-list.md, targets regenerated from validate at the current mass), not checked. Bench test on test-list.md.
   - {id: fin-r, parent: wing, child: fin_r, method: slot-tab, location: [205, 400, 0], embed_ok: true, rated_load_n: 80, rating_basis: placeholder, description: "fin epoxied into a slot in the trailing edge; rating placeholder 80 N"}
-  # Rating placeholder 80 N: not from source, below the 96.4 N drop peak, not checked. Bench test on test-list.md.
+  # Rating placeholder 80 N: not from source, below the drop peak (see the fin rows in test-list.md, targets regenerated from validate at the current mass), not checked. Bench test on test-list.md.
   - {id: fin-l, parent: wing, child: fin_l, method: slot-tab, location: [205, -400, 0], embed_ok: true, rated_load_n: 80, rating_basis: placeholder, description: "fin epoxied into a slot in the trailing edge; rating placeholder 80 N"}
 
 notes: >

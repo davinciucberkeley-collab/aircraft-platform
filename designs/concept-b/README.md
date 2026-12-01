@@ -90,4 +90,6 @@ grep -n -i placeholder designs/concept-b/plane.yaml
 - [reviews/2026-12-01-concept-b-followups-r6.md](../../reviews/2026-12-01-concept-b-followups-r6.md)
 - [reviews/2026-12-01-overnight-r8.md](../../reviews/2026-12-01-overnight-r8.md)
 
-**(d) Foam pocket wall.** Elevon servo pockets: about 0.1 mm of foam per skin by estimate (24 mm servo in a ~24.2 mm section, R12's thickness calculation in reviews/2026-12-01-morning-r12.md). No published minimum wall found (knowledge/approaches/foam-pocket-wall.md, S19). One Flite Test build leaves 1/16 in of the servo sticking out of the pocket and seals servos with hot glue, so a servo flush with the skin is within that practice.
+**(d) Foam pocket wall.** Elevon servo pockets: about 0.1 mm of foam per skin by estimate (24 mm servo in a ~24.2 mm section, R12's thickness calculation in reviews/2026-12-01-morning-r12.md). No published minimum wall found (knowledge/approaches/foam-pocket-wall.md, S19). One Flite Test build leaves 1/16 in of the servo sticking out of the pocket and seals servos with hot glue, so servos that sit at or slightly past the skin are used in practice; ours sit flush.
+
+**(e) Airspeed calibration.** The pitot inlet is about 65 mm ahead of the leading edge, near the prop plane; calibrate the airspeed sensor in flight (ArduPilot airspeed calibration) and check for prop-wash error.

@@ -235,3 +235,6 @@
 {"ts": "2026-12-01T20:36:04+00:00", "event": "agent_done", "step": "R13", "subagent_type": "reviewer", "model": "opus", "description": "R13 review polish batch", "plan": "plans/2026-12-01-overnight.md", "usage": {}, "caller": "main"}
 {"ts": "2026-12-01T20:36:11+00:00", "event": "subagent_stop", "agent_id": "a45843925fc7e75e4", "agent_type": ""}
 {"ts": "2026-12-01T20:40:50+00:00", "event": "subagent_stop", "agent_id": "adde43a2603da57b7", "agent_type": "reviewer"}
+{"ts": "2026-12-01T20:41:15+00:00", "event": "agent_done", "step": "B47", "subagent_type": "builder", "model": "haiku", "description": "B47 R13 text fixes", "plan": "plans/2026-12-01-overnight.md", "usage": {}, "caller": "main"}
+{"ts": "2026-12-01T20:41:24+00:00", "event": "subagent_stop", "agent_id": "a6796a31fa1c3103c", "agent_type": ""}
+{"ts": "2026-12-01T20:41:47+00:00", "event": "subagent_stop", "agent_id": "a0c39cc66bcb7833a", "agent_type": "builder"}
