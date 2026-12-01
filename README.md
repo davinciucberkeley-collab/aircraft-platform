@@ -5,7 +5,7 @@ One shared place, format and toolset for our aircraft designs, so everything we 
 **One schema; every tool reads and writes it.**
 
 ```
-schema/        plane.schema.json — the design language (v0.3: articulated joints, hollow-part cavities; v0.1–v0.2 files still validate)
+schema/        plane.schema.json — the design language (v0.5: articulated joints, hollow-part cavities, point masses, planforms, joint rating basis and description; v0.1–v0.4 files still validate)
 core/          Python library: load, validate (tiers 0–5), mass properties, export, sim
                + the `plane` CLI and `plane-mcp` MCP server (thin wrappers over core)
 designs/       one folder per design: designs/<id>/plane.yaml

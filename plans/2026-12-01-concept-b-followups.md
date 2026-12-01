@@ -43,8 +43,8 @@ Conductor-only (no agent; agents.md: only the main session edits `tools/agent_ho
 
 ## Cleanups (user, 2026-12-01: "do the cleanups R6 suggested")
 - [ ] One `_version_at_least` helper instead of the version lists in checks.py (B29)
-- [ ] README.md:8 schema version line (conductor, docs)
-- [ ] Merge the agents.md tactician note into the Nesting paragraph (conductor, standards text)
+- [x] README.md:8 schema version line (conductor, docs): now v0.5, lists the 0.4/0.5 additions
+- [x] Merge the agents.md tactician note into the Nesting paragraph (conductor, standards text)
 
 | Step | Role | Tier | Model | Input | Output | Pass criterion |
 |---|---|---|---|---|---|---|
