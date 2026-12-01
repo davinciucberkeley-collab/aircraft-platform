@@ -126,6 +126,32 @@ One block per part kind. Candidates are listed inside each block. Fields are ada
 - **Cost to us:** none found. No EMAX servo page was reached.
 - **Fit with our requirements:** no sourced servo mass or torque yet.
 
+### S16, 2026-12-01: Metal-gear servo, 9-25 g class (motor tilt)
+- **Who did it:** EMAX (emaxmodel.com).
+- **Source:**
+  - https://emaxmodel.com/ (opened; homepage, links to the servo category)
+  - https://emaxmodel.com/servos-dark.html (opened; category list with weights)
+  - https://emaxmodel.com/servo-detail-dark.html?servo=emax-es08ma-ii-12g-mini-metal-gear-analog-servo-for-rc-model-robot-pwm-servo (opened)
+  - https://emaxmodel.com/servo-detail-dark.html?servo=emax-es3059md-12g-metal-digital-actuator-for-rc-model-and-robot-pwm-actuator (opened)
+  - https://emaxmodel.com/servo-detail-dark.html?servo=emax-es3004-17g-3-5kg-0-13sec-23t-metal-gear-analog-servo-for-rc-airplane-es3104-upgrade (opened)
+- **Evidence it worked:** claimed only (manufacturer spec page).
+- **Cost to us:**
+  - ES08MA II, 12 g mini metal-gear analog (SKU 0102003010 / 0102003024). Weight 12 g on the page. Torque at 6 V: not stated.
+  - ES3059MD, 12 g metal-gear digital actuator (SKU 0102003034). Weight 12 g on the page. Torque at 6 V: not stated.
+  - ES3004, 17 g metal-gear analog (SKU 0102004010). Weight 17 g on the page. The title gives 3.5 kg and 0.13 s with no voltage. The category page gives the same figures for the 17 g family and also gives no voltage. So the torque at 6 V is not confirmed.
+  - ES3302, 12.4 g mini metal-gear analog: mass from the category page text only; its detail page was not opened.
+  - The brief's suggested ES08MD II, ES3352MD and ES9051 do not appear on the category page, so they were not checked.
+- **Fit with our requirements:** three opened pages give a mass in the 9-25 g window. None states torque at 6 V, so the torque requirement has no sourced number. ES3054HV (concept A) is excluded. The 12 g parts are the lightest; ES3059MD is digital.
+
+### S16, 2026-12-01: 3S LiPo, 2200-4000 mAh, at least 20 C
+- **Who did it:** Gens Ace (sold by GensTattu).
+- **Source:**
+  - https://www.genstattu.com/3s-11-1v-lipo-battery.html (opened; 3S category list)
+  - https://www.genstattu.com/gens-ace-2200mah-3s-25c-11-1v-g-tech-lipo-battery-pack-with-deans-plug/ (opened on the www host; the non-www host returned 403)
+- **Evidence it worked:** claimed only (retailer spec table).
+- **Cost to us:** Gens Ace 2200 mAh 3S 25C 11.1 V, Deans plug, Air Classic series: net weight 166 g (+/-20 g), 106 x 34 x 22 mm (tolerances +/-5, +/-2, +/-2 mm), 25 C, AWG14 wire, 100 mm leads. The page's capacity field reads "2000-2999", and the title says 2200.
+- **Fit with our requirements:** in range on capacity (2200 mAh) and C (25 C is at least 20). The connector is Deans, not XT60, so the ESC and power-lead side needs checking. This is the only in-range 3S candidate with a sourced mass so far. The Tattu 1800 mAh from S15 is out of range.
+
 ## Comparison
 | Part kind | Candidate | Mass g | Key spec | Source |
 |---|---|---|---|---|
@@ -145,6 +171,8 @@ One block per part kind. Candidates are listed inside each block. Fields are ada
 | S15, 2026-12-01: APC 10x4.7-SF prop | APC 10x4.7SF (LP10047SF) | about 11.9 (0.42 oz, converted) | 10 in, pitch 4.7 in, Slow Flyer | https://www.apcprop.com/product/10x4-7sf/ |
 | S15, 2026-12-01: 3S LiPo 2200-4000 mAh, 20 C+ | none in range with mass; Tattu 1800 mAh 3S 75C (out of capacity range) | 159 (+/-20) | 1800 mAh, 75 C, 150 C burst, 105x35x19.3 mm | https://www.genstattu.com/tattu-1800mah-75c-3s1p-lipo-battery-pack-with-xt60-plug.html |
 | S15, 2026-12-01: Metal-gear servo | none found | not found | not found | emaxmodel.com homepage only |
+| S16, 2026-12-01: Metal-gear servo 9-25 g | EMAX ES08MA II 12 g; ES3059MD 12 g; ES3004 17 g | 12; 12; 17 | torque at 6 V not stated on any page | https://emaxmodel.com/servo-detail-dark.html?servo=emax-es08ma-ii-12g-mini-metal-gear-analog-servo-for-rc-model-robot-pwm-servo ; https://emaxmodel.com/servo-detail-dark.html?servo=emax-es3059md-12g-metal-digital-actuator-for-rc-model-and-robot-pwm-actuator ; https://emaxmodel.com/servo-detail-dark.html?servo=emax-es3004-17g-3-5kg-0-13sec-23t-metal-gear-analog-servo-for-rc-airplane-es3104-upgrade |
+| S16, 2026-12-01: 3S LiPo 2200-4000 mAh, 20 C+ | Gens Ace 2200 mAh 3S 25C (Deans) | 166 (+/-20) | 2200 mAh, 25 C, 106x34x22 mm | https://www.genstattu.com/gens-ace-2200mah-3s-25c-11-1v-g-tech-lipo-battery-pack-with-deans-plug/ |
 
 ## Gaps
 - **Blocked hosts (403 from the proxy, not retried):** holybro.com (M8N and M9N GPS product pages), www.expresslrs.org, www.innov8tivedesigns.com, www.apcprop.com. Needed hosts: holybro.com, www.expresslrs.org, www.apcprop.com. Innov8tive Designs was not fetched successfully, so its pages are unknown.
@@ -153,3 +181,7 @@ One block per part kind. Candidates are listed inside each block. Fields are ada
 - **ESC class mismatch:** the sourced ESC is 40 A, the placeholder is the 30 A class. The Cobra 33 A page (esc-33amp.html, linked from the Cobra homepage) was not opened.
 - **Servo, battery and prop:** no source opened for a metal-gear servo, a 3S LiPo, or the APC 10x4.7-SF mass. Searches for these were limited to hosts already in this environment, so these remain open.
 - **Receiver and airspeed:** the allowed pages gave no mass. Vendor pages (Holybro, Matek, ExpressLRS) are the next step and need host access.
+- **S16, 2026-12-01, servo torque:** none of the three EMAX servo pages opened (ES08MA II, ES3059MD, ES3004) states torque at 6 V. The ES3004 3.5 kg figure has no voltage. Torque at 6 V needs a manufacturer datasheet or a retailer page that gives the voltage.
+- **S16, 2026-12-01, 3S battery:** only the Gens Ace 2200 mAh 3S 25C (Deans plug) has a sourced mass in range. Tattu 2200-4000 mAh 3S masses were not found. The genstattu.com non-www product pages returned 403, a guessed www slug returned 404, and the Tattu 30C and Tattu batteries listings opened had no 3S 2200-4000 mAh entries. The XT60 variant of the 2200 mAh pack, if one exists, was not checked.
+- **S16, 2026-12-01, fetch budget:** 12 fetches used (emaxmodel.com home and servo category, three servo detail pages, genstattu 3S category, Gens Ace 2200 page with three failed attempts, Tattu batteries and Tattu 30C listings).
+- **S16, 2026-12-01, out of scope:** git status shows designs/concept-b/plane.yaml modified (3 insertions, 3 deletions). S16 did not write to it and did not revert it.

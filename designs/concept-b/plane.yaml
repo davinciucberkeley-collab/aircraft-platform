@@ -147,20 +147,20 @@ components:
     propulsion: {max_thrust_n: 13.34, axis: [-1, 0, 0], role: both}
 
   # Props: APC 10x4.7-SF as swept discs, 254 mm diameter (radius 127), length 10 mm: B20 brief; disc thickness placeholder - not from source.
-  # mass 15 g each: placeholder - not from source (S12 gives no prop mass).
+  # mass 11.9 g each: APC 10x4.7-SF product weight 0.42 oz on https://www.apcprop.com/product/10x4-7sf/, converted from 0.42 oz (S15 in knowledge/approaches/concept-b-part-masses.md).
   - id: prop_r
     type: propeller
     description: Swept disc of an APC 10x4.7-SF
     geometry: {cylinder: {radius: 127, length: 10, axis: x}}
     position: [-67, 250, 0]
-    mass_g: 15
+    mass_g: 11.9
     manufacturing: {method: purchased, part_number: "APC 10x4.7-SF"}
   - id: prop_l
     type: propeller
     description: Swept disc of an APC 10x4.7-SF
     geometry: {cylinder: {radius: 127, length: 10, axis: x}}
     position: [-67, -250, 0]
-    mass_g: 15
+    mass_g: 11.9
     manufacturing: {method: purchased, part_number: "APC 10x4.7-SF"}
 
   # Tilt servos: metal-gear servo, one per motor (S12a A1: 9 g class ES-09MD; A3 warns plastic gears strip).
@@ -215,7 +215,7 @@ components:
     mass_g: 28
     manufacturing: {method: purchased, part_number: "Holybro Kakute H7 Wing"}
 
-  # Receiver, GPS, airspeed sensor as separate components. Masses and sizes: placeholder - not from source.
+  # Receiver as a separate component: mass and size placeholder - not from source.
   # Receiver and GPS moved forward to x = 13 (B21-3, static margin): sit at |y| 60, clear of the battery (|y| <= 20).
   # Flight controller left at x = 130 (B21-3): moving it forward overlaps wing_spar (x 100..110) (T1.interference).
   - id: receiver
@@ -224,18 +224,22 @@ components:
     position: [13, 60, 0]
     mass_g: 5
     manufacturing: {method: purchased, part_number: "RC receiver (placeholder - not from source)"}
+  # GPS: Holybro M9N & M10 GPS V2, mass 36.8 g (https://holybro.com/products/m9n-m10-gps-v2, via S15 in knowledge/approaches/concept-b-part-masses.md).
+  # Box 25 x 25 x 8 mm kept at placeholder size: real size 51 x 51 x 18.5 mm (source in knowledge/approaches/concept-b-part-masses.md); box kept at placeholder size until the layout pass after the battery choice.
   - id: gps
     type: other
     geometry: {box: {size: [25, 25, 8]}}
     position: [13, -60, 0]
-    mass_g: 20
-    manufacturing: {method: purchased, part_number: "GPS module (placeholder - not from source)"}
+    mass_g: 36.8
+    manufacturing: {method: purchased, part_number: "Holybro M10 GPS V2"}
+  # Airspeed: Holybro DroneCAN DLVR airspeed sensor kit including pitot, mass 38.3 g (https://holybro.com/products/high-precision-dronecan-airspeed-sensor-dlvr, via S15).
+  # Box 29 x 35.5 x 16.5 mm: real size from Holybro page (source in knowledge/approaches/concept-b-part-masses.md); moved inboard from y=100 to y=86 to clear esc_r and the receiver.
   - id: airspeed
     type: other
-    geometry: {box: {size: [20, 10, 8]}}
-    position: [20, 100, 0]
-    mass_g: 8
-    manufacturing: {method: purchased, part_number: "airspeed (pitot) sensor (placeholder - not from source)"}
+    geometry: {box: {size: [29, 35.5, 16.5]}}
+    position: [20, 86, 0]
+    mass_g: 38.3
+    manufacturing: {method: purchased, part_number: "Holybro DroneCAN DLVR airspeed kit"}
 
   # Landing fins at the trailing edge, spread wide (y = +-400), vertical, extending +-120 mm in z, doubling as landing feet (sits nose-up).
   # Rectangular 110 x 240 so the whole trailing edge (x = 250) touches the ground. Size and mass 20 g: placeholder - not from source.
@@ -320,10 +324,10 @@ attachments:
   - {id: fc-mount, parent: wing, child: flight_controller, method: tape, location: [130, 0, 0], embed_ok: true, rated_load_n: 15, rating_basis: derived, description: "tesa 4952 foam tape; rated from adhesion to PS 5 N/cm x 30 mm pad"}
   # receiver-mount: 5 N/cm PS x 15 mm pad (short side of receiver 25 x 15 x 6 mm box) = 7.5 N, derived
   - {id: receiver-mount, parent: wing, child: receiver, method: tape, location: [13, 60, 0], embed_ok: true, rated_load_n: 7.5, rating_basis: derived, description: "tesa 4952 foam tape; rated from adhesion to PS 5 N/cm x 15 mm pad"}
-  # gps-mount: 5 N/cm PS x 25 mm pad (short side of gps 25 x 25 x 8 mm box) = 12.5 N, derived
+  # gps-mount: 5 N/cm PS x 25 mm pad (short side of gps 25 x 25 x 8 mm placeholder box) = 12.5 N, derived
   - {id: gps-mount, parent: wing, child: gps, method: tape, location: [13, -60, 0], embed_ok: true, rated_load_n: 12.5, rating_basis: derived, description: "tesa 4952 foam tape; rated from adhesion to PS 5 N/cm x 25 mm pad"}
-  # airspeed-mount: 5 N/cm PS x 10 mm pad (short side of airspeed 20 x 10 x 8 mm box) = 5 N, derived
-  - {id: airspeed-mount, parent: wing, child: airspeed, method: tape, location: [20, 100, 0], embed_ok: true, rated_load_n: 5, rating_basis: derived, description: "tesa 4952 foam tape; rated from adhesion to PS 5 N/cm x 10 mm pad"}
+  # airspeed-mount: 5 N/cm PS x 29 mm pad (shorter in-plane side of airspeed 29 x 35.5 x 16.5 mm box, real size from Holybro page) = 14.5 N, derived; real size from Holybro page, moved inboard from y=100 to y=86 to clear esc_r and the receiver.
+  - {id: airspeed-mount, parent: wing, child: airspeed, method: tape, location: [20, 86, 0], embed_ok: true, rated_load_n: 14.5, rating_basis: derived, description: "tesa 4952 foam tape; rated from adhesion to PS 5 N/cm x 29 mm pad"}
   # Rating placeholder 80 N: not from source, below the 96.4 N drop peak, not checked. Bench test on test-list.md.
   - {id: fin-r, parent: wing, child: fin_r, method: slot-tab, location: [205, 400, 0], embed_ok: true, rated_load_n: 80, rating_basis: placeholder, description: "fin epoxied into a slot in the trailing edge; rating placeholder 80 N"}
   # Rating placeholder 80 N: not from source, below the 96.4 N drop peak, not checked. Bench test on test-list.md.
