@@ -264,7 +264,7 @@ attachments:
   # block-l method (conductor decision, plan Results): printed PETG pivot block epoxied to the spar/wing
   - {id: block-l, parent: wing, child: pivot_block_l, method: glued, location: [3, -279.5, 0], embed_ok: true, rated_load_n: 60, rating_basis: placeholder}
   # Tilt joints: rotation applies to the motor and its prop. Axis +y, range +-60 deg (S12b: at least 45 deg each side, 60 preferred; TRE reached 63 deg, S12a A4).
-  # Poses: hover 0 and cruise 0 deg are the neutral positions - placeholder - not from source (no trim angle found).
+  # Poses: cruise 0 deg is the neutral position - placeholder - not from source (no trim angle found). hover pose removed: tailsitter hovers nose-up at tilt 0, B21-1/B23.
   # tilt-r method (conductor decision, plan Results): steel pin in 693ZZ bearings seated in PETG (rating needs FEA or test)
   - id: tilt-r
     parent: pivot_block_r
@@ -273,7 +273,7 @@ attachments:
     location: [-22, 267.5, 0]
     rated_load_n: 40
     rating_basis: placeholder
-    articulation: {type: revolute, pivot: [-22, 267.5, 0], axis: [0, 1, 0], range_deg: [-60, 60], poses: {hover: 0, cruise: 0}}
+    articulation: {type: revolute, pivot: [-22, 267.5, 0], axis: [0, 1, 0], range_deg: [-60, 60], poses: {cruise: 0}}
   # tilt-l method (conductor decision, plan Results): steel pin in 693ZZ bearings seated in PETG (rating needs FEA or test)
   - id: tilt-l
     parent: pivot_block_l
@@ -282,7 +282,7 @@ attachments:
     location: [-22, -267.5, 0]
     rated_load_n: 40
     rating_basis: placeholder
-    articulation: {type: revolute, pivot: [-22, -267.5, 0], axis: [0, 1, 0], range_deg: [-60, 60], poses: {hover: 0, cruise: 0}}
+    articulation: {type: revolute, pivot: [-22, -267.5, 0], axis: [0, 1, 0], range_deg: [-60, 60], poses: {cruise: 0}}
   # prop-r method (conductor decision, plan Results): prop on the motor's prop adapter (manufacturer-supplied)
   - {id: prop-r, parent: motor_r, child: prop_r, method: press-fit, location: [-62, 250, 0], rated_load_n: 30, rating_basis: placeholder}
   # prop-l method (conductor decision, plan Results): prop on the motor's prop adapter (manufacturer-supplied)
@@ -336,9 +336,12 @@ attachments:
   # rating: 5 N/cm ABS adhesion, initial (test standard not stated on the page) x 25 mm pad width = 12.5 N (derived), https://www.tesa.com/en/industry/tesa-4952-4.html, via knowledge/approaches/joint-ratings-foam-printed.md
   # pad width 25 mm = shorter in-plane side of the gps box 25 x 25 x 8 mm (components). Measured on ABS; the mount is on XPS, not tested.
   - {id: gps-mount, parent: wing, child: gps, method: clamp, location: [13, -60, 0], embed_ok: true, rated_load_n: 12.5, rating_basis: derived}
-  # airspeed-mount method (conductor decision, plan Results): not given in the YAML or the conductor decision, so not rated (see test-list.md)
-  - {id: airspeed-mount, parent: wing, child: airspeed, method: clamp, location: [20, 100, 0], embed_ok: true, rated_load_n: 5, rating_basis: placeholder}
-  # Fins: slot-tab through the trailing edge. Landing load floor: 1.47 kg x 9.81 x 3 x 1.5 / 2 fins = 32 N each; 80 N covers it.
+  # airspeed-mount method (conductor decision, plan Results): tesa 4952 double-sided foam tape (not VHB-class)
+  # rating: 5 N/cm ABS adhesion, initial (test standard not stated on the page) x 10 mm pad width = 5 N (derived), https://www.tesa.com/en/industry/tesa-4952-4.html, via knowledge/approaches/joint-ratings-foam-printed.md
+  # pad width 10 mm = shorter in-plane side of the airspeed box 20 x 10 x 8 mm (components). Measured on ABS; the mount is on XPS, not tested.
+  - {id: airspeed-mount, parent: wing, child: airspeed, method: clamp, location: [20, 100, 0], embed_ok: true, rated_load_n: 5, rating_basis: derived}
+  # Fins: slot-tab through the trailing edge. Static hand load at MTOW: 1.47 kg x 9.81 x 4.5 / 2 fins = 32.4 N each (static only, not the sizing case).
+  # The drop simulation governs: peak 96.4 N per fin at the current 1196 g (T2.sim_drop_loads: fin-r 96.35, fin-l 96.39). Test-list target 118.5 N per fin (96.4 x 1470 / 1196). Rating stays placeholder 80 N (not from source; below the drop peak, not checked).
   # fin-r method (conductor decision, plan Results): fin epoxied into a slot in the wing trailing edge (slot-and-tab)
   - {id: fin-r, parent: wing, child: fin_r, method: slot-tab, location: [205, 400, 0], embed_ok: true, rated_load_n: 80, rating_basis: placeholder}
   # fin-l method (conductor decision, plan Results): fin epoxied into a slot in the wing trailing edge (slot-and-tab)
