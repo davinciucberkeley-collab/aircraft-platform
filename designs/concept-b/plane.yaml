@@ -48,18 +48,18 @@ materials:
     notes: "Printed PETG pivot blocks (B20 brief; allowable 12.6 MPa is in standards/design-standards.yaml)"
 components:
   # Main wing centre section and outboard panels: reflexed flying-wing airfoil, rectangular planform, no sweep.
-  # span 1000 from B20 brief. Chord 170 here + 50 elevon chord = 220 mm mean chord over the elevon span (B20 brief: mean chord 220);
-  # the elevons are separate components, so the wing slab itself is 170. Outboard of the elevons (|y| 390..500) the chord is 170.
+  # span 1000 from B20 brief. Wing slab chord 220 mm (B20 brief mean chord 220; conductor decision B21-3). The elevons (chord 50) are
+  # separate components aft of the slab, hinged at x = 220 (the new trailing edge). Chord is 220 across the full span.
   # thickness_ratio 0.15 (-> 25.5 mm) and the airfoil name: placeholder - not from source (sized so a 22 mm battery fits).
   # No planform block: the schema only allows `planform` on non-lifting_surface geometry, and this wing is a lifting_surface.
-  # mass 180 g: placeholder - not from source (hot-wired XPS plus skin).
+  # mass 233 g: placeholder - not from source (hot-wired XPS plus skin); 180 g x 220/170 = 233 g, scaled with area, B21-3.
   - id: wing
     type: wing
     description: Hot-wired XPS foam flying wing, reflexed airfoil, carbon tube spar
     geometry:
-      lifting_surface: {span: 1000, root_chord: 170, tip_chord: 170, sweep_le_deg: 0, dihedral_deg: 0, thickness_ratio: 0.15, airfoil: "reflexed flying-wing airfoil (name placeholder - not from source)", mirrored: true, lifting: true}
+      lifting_surface: {span: 1000, root_chord: 220, tip_chord: 220, sweep_le_deg: 0, dihedral_deg: 0, thickness_ratio: 0.15, airfoil: "reflexed flying-wing airfoil (name placeholder - not from source)", mirrored: true, lifting: true}
     position: [0, 0, 0]
-    mass_g: 180
+    mass_g: 233
     material: xps-foam
     manufacturing: {method: hotwire-foam}
 
@@ -72,14 +72,14 @@ components:
     material: carbon-tube
     manufacturing: {method: purchased, part_number: "carbon tube 10 mm OD (placeholder - not from source)"}
 
-  # Elevons: one per side, y 10..390, chord 50, hinge at x = 170. Chord, span, thickness_ratio 0.2: placeholder - not from source.
+  # Elevons: one per side, y 10..390, chord 50, hinge at x = 220 (moved aft with the wing trailing edge, B21-3). Chord, span, thickness_ratio 0.2: placeholder - not from source.
   # mass 18 g each includes the kept mass balance: placeholder - not from source (ELV: balance kept; no sourced balance mass used here).
   # Left one is rolled 180 deg about x so its slab extends toward -y.
   - id: elevon_r
     type: wing
     geometry:
       lifting_surface: {span: 380, root_chord: 50, tip_chord: 50, sweep_le_deg: 0, thickness_ratio: 0.2, airfoil: "flat (placeholder - not from source)", mirrored: false, lifting: true}
-    position: [170, 10, 0]
+    position: [220, 10, 0]
     mass_g: 18
     material: xps-foam
     manufacturing: {method: hotwire-foam}
@@ -87,7 +87,7 @@ components:
     type: wing
     geometry:
       lifting_surface: {span: 380, root_chord: 50, tip_chord: 50, sweep_le_deg: 0, thickness_ratio: 0.2, airfoil: "flat (placeholder - not from source)", mirrored: false, lifting: true}
-    position: [170, -10, 0]
+    position: [220, -10, 0]
     rotation_deg: [180, 0, 0]
     mass_g: 18
     material: xps-foam
@@ -98,13 +98,13 @@ components:
   - id: elevon_servo_r
     type: servo
     geometry: {box: {size: [23, 12, 24]}}
-    position: [150, 200, 0]
+    position: [200, 200, 0]
     mass_g: 12
     manufacturing: {method: purchased, part_number: "EMAX ES08MD II 12 g digital metal-gear servo (needs servo rail <= 6.0 V)"}
   - id: elevon_servo_l
     type: servo
     geometry: {box: {size: [23, 12, 24]}}
-    position: [150, -200, 0]
+    position: [200, -200, 0]
     mass_g: 12
     manufacturing: {method: purchased, part_number: "EMAX ES08MD II 12 g digital metal-gear servo (needs servo rail <= 6.0 V)"}
 
@@ -210,16 +210,18 @@ components:
     manufacturing: {method: purchased, part_number: "ArduPilot-capable wing flight controller (placeholder - not from source)"}
 
   # Receiver, GPS, airspeed sensor as separate components. Masses and sizes: placeholder - not from source.
+  # Receiver and GPS moved forward to x = 13 (B21-3, static margin): sit at |y| 60, clear of the battery (|y| <= 20).
+  # Flight controller left at x = 130 (B21-3): moving it forward overlaps wing_spar (x 100..110) (T1.interference).
   - id: receiver
     type: receiver
     geometry: {box: {size: [25, 15, 6]}}
-    position: [130, 60, 0]
+    position: [13, 60, 0]
     mass_g: 5
     manufacturing: {method: purchased, part_number: "RC receiver (placeholder - not from source)"}
   - id: gps
     type: other
     geometry: {box: {size: [25, 25, 8]}}
-    position: [130, -60, 0]
+    position: [13, -60, 0]
     mass_g: 20
     manufacturing: {method: purchased, part_number: "GPS module (placeholder - not from source)"}
   - id: airspeed
@@ -236,7 +238,7 @@ components:
     description: Trailing-edge fin, also the landing foot in hover
     geometry:
       lifting_surface: {span: 240, root_chord: 110, tip_chord: 110, sweep_le_deg: 0, thickness_ratio: 0.06, mirrored: true, lifting: false}
-    position: [140, 400, 0]
+    position: [190, 400, 0]
     rotation_deg: [90, 0, 0]
     mass_g: 20
     manufacturing: {method: laser-cut, machine: jacobs-laser}
@@ -245,7 +247,7 @@ components:
     description: Trailing-edge fin, also the landing foot in hover
     geometry:
       lifting_surface: {span: 240, root_chord: 110, tip_chord: 110, sweep_le_deg: 0, thickness_ratio: 0.06, mirrored: true, lifting: false}
-    position: [140, -400, 0]
+    position: [190, -400, 0]
     rotation_deg: [90, 0, 0]
     mass_g: 20
     manufacturing: {method: laser-cut, machine: jacobs-laser}
@@ -278,35 +280,35 @@ attachments:
   - {id: prop-l, parent: motor_l, child: prop_l, method: press-fit, location: [-62, -250, 0], rated_load_n: 30, rating_basis: placeholder}
   - {id: tilt-servo-r, parent: wing, child: tilt_servo_r, method: clamp, location: [50, 300, 0], embed_ok: true, rated_load_n: 20, rating_basis: placeholder}
   - {id: tilt-servo-l, parent: wing, child: tilt_servo_l, method: clamp, location: [50, -300, 0], embed_ok: true, rated_load_n: 20, rating_basis: placeholder}
-  # Elevon hinges: travel +-30 deg (B20 brief), hinge line at x = 170.
+  # Elevon hinges: travel +-30 deg (B20 brief), hinge line at x = 220 (B21-3).
   - id: elevon-r
     parent: wing
     child: elevon_r
     method: hinge
-    location: [170, 200, 0]
+    location: [220, 200, 0]
     rated_load_n: 15
     rating_basis: placeholder
-    articulation: {type: revolute, pivot: [170, 200, 0], axis: [0, 1, 0], range_deg: [-30, 30]}
+    articulation: {type: revolute, pivot: [220, 200, 0], axis: [0, 1, 0], range_deg: [-30, 30]}
   - id: elevon-l
     parent: wing
     child: elevon_l
     method: hinge
-    location: [170, -200, 0]
+    location: [220, -200, 0]
     rated_load_n: 15
     rating_basis: placeholder
-    articulation: {type: revolute, pivot: [170, -200, 0], axis: [0, 1, 0], range_deg: [-30, 30]}
-  - {id: elevon-servo-r, parent: wing, child: elevon_servo_r, method: clamp, location: [150, 200, 0], embed_ok: true, rated_load_n: 20, rating_basis: placeholder}
-  - {id: elevon-servo-l, parent: wing, child: elevon_servo_l, method: clamp, location: [150, -200, 0], embed_ok: true, rated_load_n: 20, rating_basis: placeholder}
+    articulation: {type: revolute, pivot: [220, -200, 0], axis: [0, 1, 0], range_deg: [-30, 30]}
+  - {id: elevon-servo-r, parent: wing, child: elevon_servo_r, method: clamp, location: [200, 200, 0], embed_ok: true, rated_load_n: 20, rating_basis: placeholder}
+  - {id: elevon-servo-l, parent: wing, child: elevon_servo_l, method: clamp, location: [200, -200, 0], embed_ok: true, rated_load_n: 20, rating_basis: placeholder}
   - {id: esc-r, parent: wing, child: esc_r, method: clamp, location: [40, 120, 0], embed_ok: true, rated_load_n: 20, rating_basis: placeholder}
   - {id: esc-l, parent: wing, child: esc_l, method: clamp, location: [40, -120, 0], embed_ok: true, rated_load_n: 20, rating_basis: placeholder}
   - {id: battery-bay, parent: wing, child: battery, method: clamp, location: [50, 0, 0], embed_ok: true, rated_load_n: 80, rating_basis: placeholder}
   - {id: fc-mount, parent: wing, child: flight_controller, method: clamp, location: [130, 0, 0], embed_ok: true, rated_load_n: 10, rating_basis: placeholder}
-  - {id: receiver-mount, parent: wing, child: receiver, method: clamp, location: [130, 60, 0], embed_ok: true, rated_load_n: 5, rating_basis: placeholder}
-  - {id: gps-mount, parent: wing, child: gps, method: clamp, location: [130, -60, 0], embed_ok: true, rated_load_n: 5, rating_basis: placeholder}
+  - {id: receiver-mount, parent: wing, child: receiver, method: clamp, location: [13, 60, 0], embed_ok: true, rated_load_n: 5, rating_basis: placeholder}
+  - {id: gps-mount, parent: wing, child: gps, method: clamp, location: [13, -60, 0], embed_ok: true, rated_load_n: 5, rating_basis: placeholder}
   - {id: airspeed-mount, parent: wing, child: airspeed, method: clamp, location: [20, 100, 0], embed_ok: true, rated_load_n: 5, rating_basis: placeholder}
   # Fins: slot-tab through the trailing edge. Landing load floor: 1.47 kg x 9.81 x 3 x 1.5 / 2 fins = 32 N each; 80 N covers it.
-  - {id: fin-r, parent: wing, child: fin_r, method: slot-tab, location: [155, 400, 0], embed_ok: true, rated_load_n: 80, rating_basis: placeholder}
-  - {id: fin-l, parent: wing, child: fin_l, method: slot-tab, location: [155, -400, 0], embed_ok: true, rated_load_n: 80, rating_basis: placeholder}
+  - {id: fin-r, parent: wing, child: fin_r, method: slot-tab, location: [205, 400, 0], embed_ok: true, rated_load_n: 80, rating_basis: placeholder}
+  - {id: fin-l, parent: wing, child: fin_l, method: slot-tab, location: [205, -400, 0], embed_ok: true, rated_load_n: 80, rating_basis: placeholder}
 
 notes: >
   First build of concept B. Masses, sizes, ratings and tilt trim poses marked placeholder are not from a source; the
