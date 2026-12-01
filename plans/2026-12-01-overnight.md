@@ -9,6 +9,7 @@ Conductor: Opus (main session). Follows `standards/agents.md` v0.2. Continues `p
 
 ## Needs the user (morning)
 - Bench tests for the 16 joints in `designs/concept-b/test-list.md` (physical; each row has a pass target).
+- Network hosts S14 needed for part masses (not requested, to avoid prompting): holybro.com (GPS), www.expresslrs.org (receiver), www.apcprop.com (prop mass); a battery maker's site and a servo maker's site (none tried). One batched approval in the morning would let a scout source the remaining part masses.
 - Anything below marked "needs user" as the night goes on.
 
 ## Failure modes
@@ -53,3 +54,4 @@ Conductor: Opus (main session). Follows `standards/agents.md` v0.2. Continues `p
 - B32: launched.
 - B32 (haiku): **pass.** README rewritten: status table matches validate (105/32/0, accepted false), key parts, 58 placeholder rows, open items; links resolve. Conductor spot-checked the status table.
 - R8 and S14 launched in parallel (S14 writes knowledge/ only).
+- S14 (haiku): `knowledge/approaches/concept-b-part-masses.md`. Sourced: wing FCs (Kakute H7 Wing 28 g, BlitzH743 Wing 35 g, SpeedyBee F405 Wing 35 g, all ardupilot.org); ESC Cobra 40 A 48.4 g (cobramotorsusa.com). None found: GPS, airspeed sensor, ELRS receiver, metal-gear servo, 3S LiPo, APC 10x4.7-SF mass (hosts refused; listed under Needs the user). B33 waits for R8 so the review isn't run against a moving file.

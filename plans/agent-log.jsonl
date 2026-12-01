@@ -134,3 +134,6 @@
 {"ts": "2026-12-01T06:33:29+00:00", "event": "subagent_stop", "agent_id": "a288596814844d192", "agent_type": "builder"}
 {"ts": "2026-12-01T06:34:10+00:00", "event": "agent_done", "step": "S14", "subagent_type": "scout", "model": "haiku", "description": "S14 concept-b part masses scout", "plan": "plans/2026-12-01-overnight.md", "usage": {}, "caller": "main"}
 {"ts": "2026-12-01T06:34:10+00:00", "event": "agent_done", "step": "R8", "subagent_type": "reviewer", "model": "opus", "description": "R8 review overnight batch", "plan": "plans/2026-12-01-overnight.md", "usage": {}, "caller": "main"}
+{"ts": "2026-12-01T06:34:25+00:00", "event": "subagent_stop", "agent_id": "adc6bca0282122360", "agent_type": ""}
+{"ts": "2026-12-01T06:34:58+00:00", "event": "bash_write_violation", "caller": "reviewer", "files": ["plans/agent-log.jsonl"]}
+{"ts": "2026-12-01T06:35:37+00:00", "event": "subagent_stop", "agent_id": "a801896eaeb117e76", "agent_type": "scout"}
