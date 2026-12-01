@@ -130,3 +130,5 @@
 {"ts": "2026-12-01T06:31:11+00:00", "event": "subagent_stop", "agent_id": "a7c4f54ddd29ba00d", "agent_type": ""}
 {"ts": "2026-12-01T06:31:49+00:00", "event": "subagent_stop", "agent_id": "a237146365fef271b", "agent_type": "builder"}
 {"ts": "2026-12-01T06:31:59+00:00", "event": "agent_done", "step": "B32", "subagent_type": "builder", "model": "haiku", "description": "B32 refresh concept-b README", "plan": "plans/2026-12-01-overnight.md", "usage": {}, "caller": "main"}
+{"ts": "2026-12-01T06:32:13+00:00", "event": "subagent_stop", "agent_id": "a04c2b7324f6620e7", "agent_type": ""}
+{"ts": "2026-12-01T06:33:29+00:00", "event": "subagent_stop", "agent_id": "a288596814844d192", "agent_type": "builder"}

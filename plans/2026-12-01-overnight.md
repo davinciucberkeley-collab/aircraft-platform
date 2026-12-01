@@ -33,6 +33,8 @@ Conductor: Opus (main session). Follows `standards/agents.md` v0.2. Continues `p
 | B31 | Builder | easy | Haiku | brief `plans/2026-12-01-overnight/briefs/B31.md` | edit `designs/concept-b/plane.yaml` (schema_version 0.5, descriptions) | validate (check_id, status) counts identical except none; T0 PASS at 0.5; every attachment has a description; header method table removed |
 | B30 | Builder | easy | Haiku | brief `.../briefs/B30.md` | `designs/concept-b/baseline.json` via `plane baseline update` | `plane baseline check --all` exits 0 |
 | B32 | Builder | easy | Haiku | brief `.../briefs/B32.md` | `designs/concept-b/README.md` | every placeholder in plane.yaml listed; status matches validate; links resolve |
+| S14 | Scout | easy | Haiku | brief `plans/2026-12-01-overnight/briefs/S14.md` | `knowledge/approaches/concept-b-part-masses.md` | each part kind has a sourced candidate mass or none found; every URL opened; no new host requested |
+| B33 | Builder | easy | Haiku | brief by the conductor after S14: apply sourced masses to matching placeholders, rebalance CG if needed, rerun FEA | edit `designs/concept-b/plane.yaml` (+ fea, baseline) | no new FAIL; static margin in 5-15 %; baseline check exit 0; each changed mass cites S14 |
 | R8 | Reviewer | hard | Opus | overnight batch diff | `reviews/2026-12-01-overnight-r8.md` | validators + pytest + baseline check pasted; scorecard |
 | AU2 | Auditor | easy | Haiku | this plan, agent log | report to conductor | stalls, loops, broken rules, dropped requests |
 | AU3 | Auditor | easy | Haiku | this plan, agent log | report to conductor | same |
@@ -49,3 +51,5 @@ Conductor: Opus (main session). Follows `standards/agents.md` v0.2. Continues `p
 - B30: launched.
 - B30 (haiku): **pass.** `designs/concept-b/baseline.json` (32 known SKIPs); `plane baseline check --all` exit 0, concept-b Regressions 0; no other design touched. CI's baseline step will now pass on a PR.
 - B32: launched.
+- B32 (haiku): **pass.** README rewritten: status table matches validate (105/32/0, accepted false), key parts, 58 placeholder rows, open items; links resolve. Conductor spot-checked the status table.
+- R8 and S14 launched in parallel (S14 writes knowledge/ only).
