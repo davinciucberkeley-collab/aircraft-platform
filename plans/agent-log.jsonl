@@ -244,3 +244,12 @@
 {"ts": "2026-12-01T22:28:08+00:00", "event": "subagent_stop", "agent_id": "ab809c492a1c9efb5", "agent_type": ""}
 {"ts": "2026-12-01T22:29:19+00:00", "event": "subagent_stop", "agent_id": "a8eeeb9ede52f1c91", "agent_type": ""}
 {"ts": "2026-12-01T22:31:21+00:00", "event": "subagent_stop", "agent_id": "a4abfa4ea34b53770", "agent_type": ""}
+{"ts": "2026-12-01T23:01:57+00:00", "event": "agent_done", "step": "S20", "subagent_type": "scout", "model": "sonnet", "description": "S20 airfoil candidates scout", "plan": "plans/2026-12-01-concept-b-detailed.md", "usage": {}, "caller": "main"}
+{"ts": "2026-12-01T23:01:57+00:00", "event": "agent_done", "step": "B48", "subagent_type": "builder", "model": "sonnet", "description": "B48 plane mesh command", "plan": "plans/2026-12-01-concept-b-detailed.md", "usage": {}, "caller": "main"}
+{"ts": "2026-12-01T23:02:07+00:00", "event": "subagent_stop", "agent_id": "a9913f42fe4c979b5", "agent_type": ""}
+{"ts": "2026-12-01T23:03:02+00:00", "event": "bash_write_violation", "caller": "scout", "files": ["tests/test_cad.py"]}
+{"ts": "2026-12-01T23:03:32+00:00", "event": "subagent_stop", "agent_id": "a60226f74a033ac2f", "agent_type": "scout"}
+{"ts": "2026-12-01T23:03:59+00:00", "event": "subagent_stop", "agent_id": "ae6e6cc3e5b776a1e", "agent_type": ""}
+{"ts": "2026-12-01T23:05:24+00:00", "event": "subagent_stop", "agent_id": "a60226f74a033ac2f", "agent_type": "scout"}
+{"ts": "2026-12-01T23:05:41+00:00", "event": "subagent_stop", "agent_id": "acfe023526eb46361", "agent_type": ""}
+{"ts": "2026-12-01T23:07:00+00:00", "event": "subagent_stop", "agent_id": "ad9a9d4f7297e2dc2", "agent_type": "builder"}

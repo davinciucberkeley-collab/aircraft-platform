@@ -505,6 +505,22 @@ def check_citations_cmd(base_ref, fmt):
     sys.exit(1 if any(r.status == "FAIL" for r in results) else 0)
 
 
+@cli.command("mesh")
+@click.argument("path", type=click.Path(exists=True, file_okay=False))
+@click.option("--part", "parts", multiple=True, help="Build only this component id (repeatable).")
+def mesh_cmd(path, parts):
+    """Build detailed part meshes from PATH/cad/shapes.yaml into PATH/meshes/<id>.stl."""
+    from .cad import CadError, build_parts
+    try:
+        results = build_parts(path, parts or None)
+    except CadError as e:
+        click.echo(f"plane: {e}", err=True)
+        sys.exit(1)
+    for r in results:
+        click.echo(f"{r.id}  {r.volume_mm3:.1f} mm3  watertight={'yes' if r.watertight else 'no'}  {r.path}")
+    sys.exit(0 if all(r.watertight for r in results) else 1)
+
+
 def main():
     cli()
 

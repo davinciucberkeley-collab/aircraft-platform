@@ -77,6 +77,26 @@ A fresh import should differ from the committed `designs/concept-a/` only in the
 
 Claude Code: `claude mcp add aircraft-platform -- plane-mcp` (see docs/mcp.md).
 
+## Detailed parts: plane mesh
+
+Detailed parts are described in `designs/<id>/cad/shapes.yaml` (millimetres) and built with
+`plane mesh designs/<id> [--part ID ...]`, which writes `designs/<id>/meshes/<component_id>.stl` and prints one line
+per part (id, volume, watertight, file). It exits 1 if a part fails to build or is not watertight.
+
+```yaml
+units: mm
+parts:
+  bracket:                        # component id
+    position: [0, 0, 0]           # body-frame translation, mm
+    rotation_deg: [0, 0, 90]      # optional, applied X then Y then Z
+    bodies:                       # unioned
+      - {kind: prism, axis: Z, offset: 0, depth: 10, loops: [[[0,0],[40,0],[40,20],[0,20]]]}  # first loop outline, rest holes
+      - {kind: revolve, axis: X, center: [0,0,0], profile: [[0,0],[0,5],[30,5],[30,0]]}
+      - {kind: loft, axis: Y, smooth: false, sections: [[0, [[0,0],[9,0],[9,9],[0,9]]], [20, [[0,0],[9,0],[9,9],[0,9]]]]}
+    cuts:                         # subtracted, each with its own position/rotation_deg
+      - {kind: revolve, axis: Z, center: [20,10,-1], profile: [[0,0],[0,3],[12,3],[12,0]]}
+```
+
 ## The bar (validation tiers)
 
 | Tier | Checks |
