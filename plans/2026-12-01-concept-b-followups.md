@@ -53,6 +53,8 @@ Conductor-only (no agent; agents.md: only the main session edits `tools/agent_ho
 
 - R7 (opus): **accept with fixes** (`reviews/2026-12-01-concept-b-cleanups-r7.md`). pytest 276; all designs' counts and accepted flags identical. Blocking: B29's helper crashed with ValueError on a non-numeric schema_version ("v0.5", null) where before it gave a T0.schema FAIL → sent back to B29 (same unit). Non-blocking, done by the conductor: hook gap (rewrite the log, commit it, restore the working copy) closed by never exempting the log when the command committed it (+ test, fails on old code; hook tests 60 passed); agents.md "for the same reason" claim about the 2026-11-11 tactician removed (unsupported; restored the original wording); plan note on the edge case corrected; conductor-edits row added describing the current hook rule. Not done: README version list → pointer to the schema (optional).
 
+- B29 rework (haiku): **pass.** Malformed schema_version → T0 FAILs, no exception; new test fails on old code; pytest 277 passed; all designs' counts identical. R7 blocking item closed. Cleanups complete; continued in `plans/2026-12-01-overnight.md`.
+
 ## Overrides
 - None.
 

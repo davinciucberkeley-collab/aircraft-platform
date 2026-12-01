@@ -1,0 +1,44 @@
+# Plan: overnight work on concept B (2026-12-01)
+
+Conductor: Opus (main session). Follows `standards/agents.md` v0.2. Continues `plans/2026-12-01-concept-b-followups.md`.
+
+## Request (user's words), task checklist
+- [ ] "keep working on this stuff, with the conductor leading, until our usage reset at 4:00 am. I'm going to go to bed, so I want you to do everything you can do without prompting me. If you come to a point where you need something from me, reprompt the conductor and find something else to do"
+  - Read as: work autonomously until 4:00 am, assumed Pacific (UC Berkeley) = 12:00 UTC; never prompt the user (no environment/network prompts, no questions); anything that needs the user goes under "Needs the user" below and the conductor moves on.
+  - Pacing: the conductor schedules its own check-ins with send_later (about every 40 min) so work continues while no one is typing; last check-in at about 11:30 UTC writes the handoff.
+
+## Needs the user (morning)
+- Bench tests for the 16 joints in `designs/concept-b/test-list.md` (physical; each row has a pass target).
+- Anything below marked "needs user" as the night goes on.
+
+## Failure modes
+1. Running past the usage reset mid-change → every unit is small and committed when it passes; the handoff is written at the last check-in.
+2. A step needs a new network host → do not request it (it would prompt the user); record it under Needs the user and skip.
+3. Busywork that adds risk → only items that close a known gap (CI baseline, placeholders made visible, schema 0.5 used where it was meant for); no speculative redesign.
+4. Hook false positives from concurrent conductor plan edits → known, ignore when they name only plans/ files.
+5. Losing track over a long unattended run → auditor (AU) every check-in or two; this file is the task file.
+
+## Order and units
+1. B31: move concept-b joint construction methods from comments into `attachment.description` (schema 0.5).
+2. B30: record `designs/concept-b/baseline.json` (after B31, so it records the final state) so the CI baseline check passes on a PR.
+3. Conductor check: concept-b appears in `plane build-index` output (viewer data).
+4. B32: refresh `designs/concept-b/README.md`: what it is, current validate status, every placeholder by component, open items (test list, needs-user).
+5. R8: fresh review of the batch.
+6. Further units only if they close a gap found by R8 or AU.
+
+## Agent table
+
+| Step | Role | Tier | Model | Input | Output | Pass criterion |
+|---|---|---|---|---|---|---|
+| B31 | Builder | easy | Haiku | brief `plans/2026-12-01-overnight/briefs/B31.md` | edit `designs/concept-b/plane.yaml` (schema_version 0.5, descriptions) | validate (check_id, status) counts identical except none; T0 PASS at 0.5; every attachment has a description; header method table removed |
+| B30 | Builder | easy | Haiku | brief `.../briefs/B30.md` | `designs/concept-b/baseline.json` via `plane baseline update` | `plane baseline check --all` exits 0 |
+| B32 | Builder | easy | Haiku | brief `.../briefs/B32.md` | `designs/concept-b/README.md` | every placeholder in plane.yaml listed; status matches validate; links resolve |
+| R8 | Reviewer | hard | Opus | overnight batch diff | `reviews/2026-12-01-overnight-r8.md` | validators + pytest + baseline check pasted; scorecard |
+| AU2 | Auditor | easy | Haiku | this plan, agent log | report to conductor | stalls, loops, broken rules, dropped requests |
+| AU3 | Auditor | easy | Haiku | this plan, agent log | report to conductor | same |
+
+## Overrides
+- None.
+
+## Results
+- (empty)
