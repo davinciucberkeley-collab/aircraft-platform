@@ -100,3 +100,14 @@ parts:
       - {kind: prism, axis: Y, offset: 275.5, depth: 16, loops: [[[-22, -15], [8, -15], [8, 15], [-22, 15]]]}  # pivot pocket r: footprint of pivot_block_r where it overlaps the wing (B56); open top and bottom in the leading-edge notch
       - {kind: prism, axis: Y, offset: -291.5, depth: 16, loops: [[[-22, -15], [8, -15], [8, 15], [-22, 15]]]}  # pivot pocket l: mirror of the r pocket (B56)
       - {kind: prism, axis: Z, offset: -6, depth: 31, loops: [[[111.5, -145.5], [162.5, -145.5], [162.5, -94.5], [111.5, -94.5]]]}  # GPS, open top (B56: top z 25); the GPS protrudes above the skin
+  # Fins (B51): laser-cut outline only (conductor Q3), flat plate in the XZ plane at each fin's y. Part origin = the fin centre plane.
+  fin_r:
+    position: [0, 400, 0]
+    bodies:
+      # flat plate, chord 110 x height 240 x 6.6 (t/c 0.06 of the old fin); size placeholder - not from source
+      - {kind: prism, axis: Y, offset: -3.3, depth: 6.6, loops: [[[190, -120], [300, -120], [300, 120], [190, 120]]]}
+  fin_l:
+    position: [0, -400, 0]
+    bodies:
+      # mirror of fin_r about y = 0; size placeholder - not from source
+      - {kind: prism, axis: Y, offset: -3.3, depth: 6.6, loops: [[[190, -120], [300, -120], [300, 120], [190, 120]]]}

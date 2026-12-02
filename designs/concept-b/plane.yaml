@@ -310,19 +310,15 @@ components:
   - id: fin_r
     type: tail_surface
     description: Trailing-edge fin, also the landing foot in hover
-    geometry:
-      lifting_surface: {span: 240, root_chord: 110, tip_chord: 110, sweep_le_deg: 0, thickness_ratio: 0.06, mirrored: true, lifting: false}
-    position: [190, 400, 0]
-    rotation_deg: [90, 0, 0]
+    geometry: {mesh: {file: meshes/fin_r.stl}}
+    position: [0, 0, 0]
     mass_g: 20
     manufacturing: {method: laser-cut, machine: jacobs-laser}
   - id: fin_l
     type: tail_surface
     description: Trailing-edge fin, also the landing foot in hover
-    geometry:
-      lifting_surface: {span: 240, root_chord: 110, tip_chord: 110, sweep_le_deg: 0, thickness_ratio: 0.06, mirrored: true, lifting: false}
-    position: [190, -400, 0]
-    rotation_deg: [90, 0, 0]
+    geometry: {mesh: {file: meshes/fin_l.stl}}
+    position: [0, 0, 0]
     mass_g: 20
     manufacturing: {method: laser-cut, machine: jacobs-laser}
 
