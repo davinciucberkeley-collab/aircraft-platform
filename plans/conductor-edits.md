@@ -81,3 +81,13 @@ The main session (conductor) may not edit core/, tests/, designs/, schema/ or .g
 | 2026-12-02 | designs/concept-b/meshes/tilt_servo_l.stl | Commit only: B52 (new mesh); row added before the commit. |
 | 2026-12-02 | designs/concept-b/meshes/tilt_servo_r.stl | Commit only: B52 (new mesh); row added before the commit. |
 | 2026-12-02 | designs/concept-b/README.md | Commit only: B53 (detailed-design README); row added before its commit. |
+| 2026-12-02 | designs/concept-b/cad/shapes.yaml | Commit only: B57 (R17 fixes); row added before its commit. |
+| 2026-12-02 | designs/concept-b/README.md | Commit only: B57 (R17 fixes); row added before its commit. |
+| 2026-12-02 | designs/concept-b/test-list.md | Commit only: B57 (R17 fixes); row added before its commit. |
+| 2026-12-02 | designs/concept-b/meshes/motor_r.stl | Commit only: B57 (R17 fixes); row added before its commit. |
+| 2026-12-02 | designs/concept-b/meshes/motor_l.stl | Commit only: B57 (R17 fixes); row added before its commit. |
+| 2026-12-02 | designs/concept-b/fea/yoke_r.json | Commit only: B57 (R17 fixes); row added before its commit. |
+| 2026-12-02 | designs/concept-b/fea/yoke_l.json | Commit only: B57 (R17 fixes); row added before its commit. |
+| 2026-12-02 | designs/concept-b/fea/pivot_block_r.json | Commit only: B57 (R17 fixes); row added before its commit. |
+| 2026-12-02 | designs/concept-b/fea/pivot_block_l.json | Commit only: B57 (R17 fixes); row added before its commit. |
+| 2026-12-02 | designs/concept-b/baseline.json | Commit only: B57 (R17 fixes); row added before its commit. |

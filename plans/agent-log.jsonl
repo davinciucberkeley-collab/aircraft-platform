@@ -296,3 +296,5 @@
 {"ts": "2026-12-02T02:58:02+00:00", "event": "subagent_stop", "agent_id": "a96a70299121207c6", "agent_type": "builder"}
 {"ts": "2026-12-02T02:58:15+00:00", "event": "subagent_stop", "agent_id": "a96a70299121207c6", "agent_type": "builder"}
 {"ts": "2026-12-02T02:58:18+00:00", "event": "subagent_stop", "agent_id": "a96a70299121207c6", "agent_type": "builder"}
+{"ts": "2026-12-02T02:58:37+00:00", "event": "agent_done", "step": "R17", "subagent_type": "reviewer", "model": "opus", "description": "R17 review wave 4 parts", "plan": "plans/2026-12-01-concept-b-detailed.md", "usage": {}, "caller": "main"}
+{"ts": "2026-12-02T03:03:24+00:00", "event": "subagent_stop", "agent_id": "a40e17acd761cd04b", "agent_type": "reviewer"}
