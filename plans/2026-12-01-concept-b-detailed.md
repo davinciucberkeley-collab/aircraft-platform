@@ -110,3 +110,5 @@ AU5 auditor every 30-60 min of active running.
 - B52 (haiku): motors, tilt and elevon servos, GPS as real shapes (masses unchanged). Stopped once: elevon-servo tabs (x ±16) clipped the spar by 8 mm³ each; the tab span is a placeholder (no opened page gives servo dimensions), so conductor allowed the trim to ±14 (marked placeholder). **Pass:** 124 PASS / 46 SKIP / 0 FAIL; FEA all PASS; baseline check exit 0 (unchanged); test-list regenerated; 1121 g, SM 12.2 %, stall 9.8 m/s.
 - B53 (final consolidation: README for the detailed design) and R17 next.
 - B53: brief written (README only; fresh mesh/validate/baseline); launched.
+- B53 (haiku): **pass.** README: fresh status table (124/46/0; stall 9.8 m/s; SM 12.2 %; hover T/W 2.43; FEA SFs), new Detailed geometry section (meshed vs still-box parts, rebuild with `plane mesh`, rerun FEA after geometry changes), placeholders incl. a pointer to cad/shapes.yaml part-shape placeholders, open items updated; links resolve; baseline check exit 0.
+- R17 (wave 4 review) launched.

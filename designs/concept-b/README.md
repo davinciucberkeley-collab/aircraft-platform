@@ -8,25 +8,34 @@ Sources: [plan](../../plans/2026-11-30-new-plane.md), [winged VTOL concept](../.
 
 ## Status
 
-Fresh run: `plane validate designs/concept-b --tier all --format json` (B54, 2026-12-02, after the AD2 yoke fix and the 7 mm motor-plate fallback). Result: 123 PASS, 46 SKIP, 0 FAIL. `accepted` is false, so `plane validate` exits 1.
+Fresh run (B53, 2026-12-02): `plane validate designs/concept-b --tier all --format json`. Result: 124 PASS, 46 SKIP, 0 FAIL. `accepted` is false, so `plane validate` exits 1. The 46 SKIPs are the known ones in `designs/concept-b/baseline.json`.
 
 | Item | Result |
 |---|---|
-| Counts | 123 PASS / 46 SKIP / 0 FAIL |
+| Counts | 124 PASS / 46 SKIP / 0 FAIL |
 | Mass (T3.mass) | 1121 g vs MTOW 1470 g: PASS |
-| Hover T/W (T3.hover_tw) | 2.44 (minimum 1.5): PASS |
-| Stall (T3.stall) | 10.5 m/s (requirement at most 13.08 m/s): PASS |
-| Static margin (T3.static_margin) | 8.7% MAC (target 5% to 15%): PASS |
-| Lateral CG (T3.lateral_cg) | 0.2% of span offset (limit 2%): PASS (was 0.0% before the GPS moved to y -120, B44) |
-| Hover moment (T2.hover_moment) | 0.07 N m: PASS |
+| Hover T/W (T3.hover_tw) | 2.43 (minimum 1.5): PASS |
+| Stall (T3.stall) | 9.8 m/s at 43.9 g/dm^2 (requirement at most 13.08 m/s): PASS |
+| Static margin (T3.static_margin) | 12.2% MAC (target 5% to 15%): PASS |
+| Lateral CG (T3.lateral_cg) | 0.2% of span offset (limit 2%): PASS |
+| Hover moment (T2.hover_moment) | 0.08 N m: PASS |
 | Drop test (T2.sim_drop_loads) | 6 PASS (ESCs, flight controller, receiver, GPS and airspeed mounts). 23 SKIP, one per joint, because the joint rating is a placeholder. |
 | Joint loads (T2.joint_load) | 6 PASS (the same six mounts). 23 SKIP, one per joint, because the joint rating is a placeholder. |
-| FEA, pivot blocks and yokes (T2.fea_strength) | 8 PASS. Pivot blocks: landing SF 20.61 to 23.95, thrust SF 4.0 to 5.77. Yokes (7 mm motor plate): landing SF 3.42 (left) and 3.52 (right), thrust SF 5.71 and 6.2. The yoke landing SF was 0.85 and 0.88 at 5 mm, so the plate was made 7 mm deep (fallback in AD2). |
+| FEA, pivot blocks (T2.fea_strength) | Landing SF 20.7 to 24.1; thrust SF 4.0 (right) and 5.8 (left): PASS. Minimum SF for the printed pivot block: 4.0 (thrust). |
+| FEA, yokes (T2.fea_strength) | 7 mm motor plate. Landing SF 3.5 (right) and 3.4 (left); thrust SF 5.7 and 6.2: PASS. Minimum SF for the printed yoke: 3.4 (landing, left). The yoke landing SF was 0.85 and 0.88 at 5 mm, so the plate was made 7 mm deep (fallback in AD2). |
 | Part 107 mass (T5.part107_mass) | 1121 g vs 24947 g: PASS |
 
-The 46 SKIPs are the 23 joint-load and 23 drop-load checks above (the B54 additions are the two 693ZZ press-fits and the motor-mount bolts on each side). `designs/concept-b/baseline.json` records these 46 known SKIPs for CI.
-
 Not accepted until the bench tests in [test-list.md](test-list.md) are entered as sourced ratings.
+
+## Detailed geometry
+
+`plane mesh` builds the component meshes in `meshes/` from `cad/shapes.yaml`.
+
+- **Real meshes:** wing (MH 78 section, coordinates in [mh78.dat](../../knowledge/data/airfoils/mh78.dat)); tilt yokes, pivot blocks and 693ZZ bearings (both sides); fins; motors; tilt and elevon servos; GPS.
+- **Still boxes:** battery, flight controller, ESCs, receiver, airspeed module, pitot. No opened source gives a finer shape for these.
+- **Props** stay swept discs, for the prop-strike check.
+
+**How to rebuild:** `plane mesh designs/concept-b` regenerates `meshes/` from `cad/shapes.yaml`. After any geometry change, rerun `plane fea designs/concept-b --all`.
 
 ## Key parts
 
@@ -55,7 +64,11 @@ Sources, sizes and placement reasons: see the comments in plane.yaml and knowled
 
 Every value still marked "placeholder - not from source" (or `rating_basis: placeholder`) in `plane.yaml` falls in one of the groups below. Each line says what is still a placeholder and what would replace it. The receiver mass still needs a maker site, so it is weighed by hand.
 
-- **Materials:** XPS density and carbon tube diameter and density. Replace with a supplier datasheet or a weighed offcut.
+- **Part shapes:** dimensions in `cad/shapes.yaml` are placeholders unless noted: motor can and shaft, servo bodies and tabs (elevon tab span trimmed to ±14 mm to clear the spar, B52), fins, yoke and pivot-block shapes, pin, 693ZZ bearing and seat dimensions. List them with `grep -n -i placeholder designs/concept-b/cad/shapes.yaml`.
+- **Materials:** XPS density and carbon tube diameter and density. Wing mass 233 g has no sourced XPS density, so it is scaled from area and not recomputed from the mesh. Replace with a supplier datasheet or a weighed offcut.
+- **Printed parts:** infill is 100 % placeholder (pivot blocks and yokes; PETG density 1.27 g/cm^3 is sourced). Replace with a print setting from the printer.
+- **Bearings:** 693ZZ dimensions (OD 8, ID 3, 4 mm wide) are from the S12a build list, not a datasheet; each bearing is 1 g. Replace by weighing and measuring the purchased bearings.
+- **Hardware:** 3 g per side on the yoke (pin, screws, pushrod, ball links). Replace by weighing the built parts.
 - **Battery:** none; sourced (Gens Ace 2200 mAh 3S 25C, 166 g +-20 g). Weigh the real pack.
 - **Receiver:** mass (5 g), box and model. Replace with a purchase decision, then weigh and measure.
 - **GPS:** none; mass and box are sourced.
@@ -93,3 +106,7 @@ grep -n -i placeholder designs/concept-b/plane.yaml
 **(d) Foam pocket wall.** Elevon servo pockets: about 0.1 mm of foam per skin by estimate (24 mm servo in a ~24.2 mm section, R12's thickness calculation in reviews/2026-12-01-morning-r12.md). No published minimum wall found (knowledge/approaches/foam-pocket-wall.md, S19). One Flite Test build leaves 1/16 in of the servo sticking out of the pocket and seals servos with hot glue, so servos that sit at or slightly past the skin are used in practice; ours sit flush.
 
 **(e) Airspeed calibration.** The pitot inlet is about 65 mm ahead of the leading edge, near the prop plane; calibrate the airspeed sensor in flight (ArduPilot airspeed calibration) and check for prop-wash error.
+
+**(f) Thinnest walls.** Thinnest foam web is 1.5 mm, at the spar and GPS. Thinnest skin is 1.04 mm, over the flight controller. Check both during the build.
+
+**(g) FEA mesh.** The yoke walls have 1-2 mesh elements through them. The yoke SF above is a pass with margin, not a converged value.
