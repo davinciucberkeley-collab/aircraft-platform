@@ -1,0 +1,128 @@
+{
+  "part": "yoke_r",
+  "material_id": "db_petg_um",
+  "allowable_key": "fea_allowable_printed_petg_mpa",
+  "allowable_mpa": 12.6,
+  "ultimate_factor": 1.5,
+  "wall_mm": {
+    "p5": 7.0,
+    "median": 7.0
+  },
+  "part_size_mm": 56.2,
+  "supports": [
+    {
+      "joint": "tilt-r",
+      "other": "bearing_near_r",
+      "how": "contact within 0.5 mm"
+    }
+  ],
+  "load_joints": [
+    {
+      "joint": "motor-mount-r",
+      "other": "motor_r",
+      "how": "contact within 0.5 mm"
+    }
+  ],
+  "cases": [
+    {
+      "name": "landing",
+      "status": "PASS",
+      "max_von_mises_away_mpa": 3.581,
+      "max_von_mises_mpa": 3.581,
+      "safety_factor_at_ultimate": 3.52,
+      "max_displacement_mm": 0.159,
+      "nodes": 5143,
+      "mesh_size_max_mm": 4.0,
+      "equilibrium_ok": true,
+      "load_share_on_clamped_faces": 0.012,
+      "location_mm": [
+        -21.44,
+        268.5,
+        1.19
+      ],
+      "project": ".studio/fea/concept-b/yoke_r/concept-b-yoke_r-landing.ocae",
+      "report": ".studio/fea/concept-b/yoke_r/concept-b-yoke_r-landing_report.html",
+      "route": "opencae-cad",
+      "material_from": "OpenCAE material database"
+    },
+    {
+      "name": "thrust",
+      "status": "PASS",
+      "max_von_mises_away_mpa": 2.205,
+      "max_von_mises_mpa": 2.205,
+      "safety_factor_at_ultimate": 5.71,
+      "max_displacement_mm": 0.0821,
+      "nodes": 5143,
+      "mesh_size_max_mm": 4.0,
+      "equilibrium_ok": true,
+      "load_share_on_clamped_faces": 0.007,
+      "location_mm": [
+        -21.44,
+        268.5,
+        1.19
+      ],
+      "project": ".studio/fea/concept-b/yoke_r/concept-b-yoke_r-thrust.ocae",
+      "report": ".studio/fea/concept-b/yoke_r/concept-b-yoke_r-thrust_report.html",
+      "route": "opencae-cad",
+      "material_from": "OpenCAE material database"
+    }
+  ],
+  "notes": [],
+  "error": null,
+  "load_cases": [
+    {
+      "name": "landing",
+      "about": "tier-2 drop test, each joint at the instant of its largest force (an envelope), force and moment, x 1.5 ultimate factor",
+      "loads": [
+        {
+          "name": "motor-mount-r from motor_r",
+          "force_n": [
+            18.187,
+            -9.384,
+            -0.0
+          ],
+          "moment_nmm": [
+            251.35,
+            -142.86,
+            -0.0
+          ],
+          "at_mm": [
+            -42.0,
+            250.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "thrust",
+      "about": "hover at full thrust held at the root: every motor at max_thrust_n plus gravity, joint forces and moments from a static solve, x 1.5 ultimate factor",
+      "loads": [
+        {
+          "name": "motor-mount-r from motor_r",
+          "force_n": [
+            -17.76,
+            0.0,
+            -0.0
+          ],
+          "moment_nmm": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "at_mm": [
+            -42.0,
+            250.0,
+            0.0
+          ]
+        }
+      ]
+    }
+  ],
+  "status": "PASS",
+  "worst_case": "landing",
+  "design": "concept-b",
+  "hash": "f02365de98f90e0a",
+  "generated": "2026-12-02T02:19:45+00:00",
+  "opencae_version": "0.2.0"
+}

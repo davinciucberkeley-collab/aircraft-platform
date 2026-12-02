@@ -34,3 +34,20 @@ The main session (conductor) may not edit core/, tests/, designs/, schema/ or .g
 | 2026-12-01 | core/aircraft_platform/cli.py | Commit only: B48 (plans/2026-12-01-concept-b-detailed.md, plane mesh command); row added before the commit. |
 | 2026-12-01 | tests/test_cad.py | Commit only: B48 (plans/2026-12-01-concept-b-detailed.md, plane mesh command); row added before the commit. |
 | 2026-12-01 | README.md | Record (R14): B48 added the 'Detailed parts: plane mesh' section; committed in 3766d84 without its own row (README is not gated; row added for the record). |
+| 2026-12-02 | designs/concept-b/cad/shapes.yaml | Commit only: B49/B54 (plans/2026-12-01-concept-b-detailed.md), written by builders or by plane mesh/plane fea; row added before the commit. |
+| 2026-12-02 | designs/concept-b/fea/yoke_r.json | Commit only: B49/B54 (plans/2026-12-01-concept-b-detailed.md), written by builders or by plane mesh/plane fea; row added before the commit. |
+| 2026-12-02 | designs/concept-b/fea/yoke_l.json | Commit only: B49/B54 (plans/2026-12-01-concept-b-detailed.md), written by builders or by plane mesh/plane fea; row added before the commit. |
+| 2026-12-02 | designs/concept-b/meshes/bearing_far_l.stl | Commit only: B49/B54 (plans/2026-12-01-concept-b-detailed.md), written by builders or by plane mesh/plane fea; row added before the commit. |
+| 2026-12-02 | designs/concept-b/meshes/bearing_far_r.stl | Commit only: B49/B54 (plans/2026-12-01-concept-b-detailed.md), written by builders or by plane mesh/plane fea; row added before the commit. |
+| 2026-12-02 | designs/concept-b/meshes/bearing_near_l.stl | Commit only: B49/B54 (plans/2026-12-01-concept-b-detailed.md), written by builders or by plane mesh/plane fea; row added before the commit. |
+| 2026-12-02 | designs/concept-b/meshes/bearing_near_r.stl | Commit only: B49/B54 (plans/2026-12-01-concept-b-detailed.md), written by builders or by plane mesh/plane fea; row added before the commit. |
+| 2026-12-02 | designs/concept-b/meshes/pivot_block_l.stl | Commit only: B49/B54 (plans/2026-12-01-concept-b-detailed.md), written by builders or by plane mesh/plane fea; row added before the commit. |
+| 2026-12-02 | designs/concept-b/meshes/pivot_block_r.stl | Commit only: B49/B54 (plans/2026-12-01-concept-b-detailed.md), written by builders or by plane mesh/plane fea; row added before the commit. |
+| 2026-12-02 | designs/concept-b/meshes/yoke_l.stl | Commit only: B49/B54 (plans/2026-12-01-concept-b-detailed.md), written by builders or by plane mesh/plane fea; row added before the commit. |
+| 2026-12-02 | designs/concept-b/meshes/yoke_r.stl | Commit only: B49/B54 (plans/2026-12-01-concept-b-detailed.md), written by builders or by plane mesh/plane fea; row added before the commit. |
+| 2026-12-02 | designs/concept-b/plane.yaml | Commit only: B49/B54; row added before the commit. |
+| 2026-12-02 | designs/concept-b/README.md | Commit only: B49/B54; row added before the commit. |
+| 2026-12-02 | designs/concept-b/test-list.md | Commit only: B49/B54; row added before the commit. |
+| 2026-12-02 | designs/concept-b/baseline.json | Commit only: B49/B54; row added before the commit. |
+| 2026-12-02 | designs/concept-b/fea/pivot_block_r.json | Commit only: B49/B54; row added before the commit. |
+| 2026-12-02 | designs/concept-b/fea/pivot_block_l.json | Commit only: B49/B54; row added before the commit. |

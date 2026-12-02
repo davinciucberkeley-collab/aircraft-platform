@@ -16,7 +16,7 @@ description: >
   block (693ZZ bearings, ball-link pushrod, metal-gear servo) at the wing leading edge, and the two elevons cover
   roll and forward-flight pitch. Two fins at the trailing edge double as landing feet (sits nose-up).
   Wing is hot-wired XPS foam on a carbon tube spar. The pushrod, bearings and bolts are not modelled; their mass is
-  inside the pivot block mass. ArduPilot: Q_TAILSIT_ENABLE=1, Q_FRAME_CLASS=10, tilt servos SERVO functions 75 (left)
+  a 3 g placeholder per side carried on the yoke (bearings are 1 g components). ArduPilot: Q_TAILSIT_ENABLE=1, Q_FRAME_CLASS=10, tilt servos SERVO functions 75 (left)
   and 76 (right), throttle 73/74 (S12 section b).
 lineage:
   derived_from: []
@@ -108,26 +108,78 @@ components:
     mass_g: 12
     manufacturing: {method: purchased, part_number: "EMAX ES08MD II 12 g digital metal-gear servo (needs servo rail <= 6.0 V)"}
 
-  # Tilt pivot blocks: printed PETG on two 693ZZ bearings (3 x 8 x 4 mm), ball-link pushrod (S12a, A1).
-  # mass 35 g each incl. bearings, bolts, pushrod: S12a A1 gives an ESTIMATE of 25-45 g per side (not a measurement); 35 g is the midpoint, placeholder - not from source.
-  # Box 30 x 24 x 30 mm: placeholder - not from source. B21-2: block moved OUTBOARD of the motor (side yoke). Block spans y 267.5..291.5 (right; mirrored
-  # to y -291.5..-267.5 on the left), x -22..8 (touches the wing leading edge at x 0), z -15..15. The motor's y extent is 232.5..267.5 and a tilt about y
-  # never changes y, so the motor cannot enter the block. Pivot at the motor rear face, x -22, y 267.5 (outboard face of the motor).
+  # Tilt mount (B49): fixed pivot block + moving yoke, meshes from cad/shapes.yaml (placement is in shapes.yaml, so position here is [0, 0, 0]).
+  # Pivot block mass 19.2 g: printed PETG 15154.4 mm3 x 1.27 g/cm3 (UltiMaker PETG TDS, standards fea_material_printed_petg) x infill 100 % (placeholder - not from source: infill is a print setting we don't have) = 19.2 g.
+  # Yoke mass 16.5 g (B54, AD2 yoke fix + 7 mm plate fallback: 1 mm pull-back of plate and lug, 1 mm blind-bore floor): printed PETG 10642.8 mm3 x 1.27 g/cm3 x infill 100 % (placeholder - not from source) = 13.5 g, plus 3 g hardware per side
+  #   (placeholder - not from source: pin, screws, pushrod, ball links) carried on the yoke. Bearings are separate components, 1 g each (placeholder - not from source).
+  # The old 35 g per-side figure (S12a A1 estimate of 25-45 g, a midpoint) is no longer used; the mass is built up from the parts.
+  # Block spans y 275.5..291.5 (right; mirrored on the left), x -22..8 (touches the wing leading edge at x 0), z -15..15. The yoke plate sits at the motor rear
+  # face (x -22..-17) and its lug on y 267.5..274.5 (motor plate 7 mm deep, x -22..-15). Pivot at x -22, y 275.5 (the pivot line is unchanged, only moved along its own axis from y 267.5).
   - id: pivot_block_r
     type: structure
-    geometry: {box: {size: [30, 24, 30]}}
-    position: [-7, 279.5, 0]
-    mass_g: 35
+    description: "fixed printed PETG pivot block holding two 693ZZ bearing seats on the tilt axis; mesh from cad/shapes.yaml"
+    geometry: {mesh: {file: meshes/pivot_block_r.stl}}
+    position: [0, 0, 0]
+    mass_g: 19.2
     material: petg
     manufacturing: {method: 3d-print-fdm, machine: jacobs-fdm-fortus}
   - id: pivot_block_l
     type: structure
-    geometry: {box: {size: [30, 24, 30]}}
-    position: [-7, -279.5, 0]
-    mass_g: 35
+    description: "fixed printed PETG pivot block holding two 693ZZ bearing seats on the tilt axis; mesh from cad/shapes.yaml"
+    geometry: {mesh: {file: meshes/pivot_block_l.stl}}
+    position: [0, 0, 0]
+    mass_g: 19.2
+    material: petg
+    manufacturing: {method: 3d-print-fdm, machine: jacobs-fdm-fortus}
+  - id: yoke_r
+    type: structure
+    description: "moving printed PETG yoke: motor plate behind the motor rear face plus a pin lug on the tilt axis; mesh from cad/shapes.yaml"
+    geometry: {mesh: {file: meshes/yoke_r.stl}}
+    position: [0, 0, 0]
+    mass_g: 16.5
+    material: petg
+    manufacturing: {method: 3d-print-fdm, machine: jacobs-fdm-fortus}
+  - id: bearing_near_r
+    type: structure
+    description: "693ZZ bearing (OD 8, ID 3, 4 mm wide; size from S12a A1 build list), near seat; mesh from cad/shapes.yaml"
+    geometry: {mesh: {file: meshes/bearing_near_r.stl}}
+    position: [0, 0, 0]
+    mass_g: 1
+    material: steel
+    manufacturing: {method: purchased, part_number: "693ZZ"}
+  - id: bearing_far_r
+    type: structure
+    description: "693ZZ bearing (OD 8, ID 3, 4 mm wide; size from S12a A1 build list), far seat; mesh from cad/shapes.yaml"
+    geometry: {mesh: {file: meshes/bearing_far_r.stl}}
+    position: [0, 0, 0]
+    mass_g: 1
+    material: steel
+    manufacturing: {method: purchased, part_number: "693ZZ"}
+  - id: yoke_l
+    type: structure
+    description: "moving printed PETG yoke: motor plate behind the motor rear face plus a pin lug on the tilt axis; mesh from cad/shapes.yaml"
+    geometry: {mesh: {file: meshes/yoke_l.stl}}
+    position: [0, 0, 0]
+    mass_g: 16.5
     material: petg
     manufacturing: {method: 3d-print-fdm, machine: jacobs-fdm-fortus}
 
+  - id: bearing_near_l
+    type: structure
+    description: "693ZZ bearing (OD 8, ID 3, 4 mm wide; size from S12a A1 build list), near seat; mesh from cad/shapes.yaml"
+    geometry: {mesh: {file: meshes/bearing_near_l.stl}}
+    position: [0, 0, 0]
+    mass_g: 1
+    material: steel
+    manufacturing: {method: purchased, part_number: "693ZZ"}
+  - id: bearing_far_l
+    type: structure
+    description: "693ZZ bearing (OD 8, ID 3, 4 mm wide; size from S12a A1 build list), far seat; mesh from cad/shapes.yaml"
+    geometry: {mesh: {file: meshes/bearing_far_l.stl}}
+    position: [0, 0, 0]
+    mass_g: 1
+    material: steel
+    manufacturing: {method: purchased, part_number: "693ZZ"}
   # Motors: Cobra C-3510/20 Kv1000, 141 g each, 32 A max continuous (S12c C5, Cobra chart).
   # max_thrust_n 13.34 = 1360 g x 9.81 / 1000 with APC 10x4.7-SF on 3S at 23.21 A (S12c C7, Cobra chart).
   # Body cylinder radius 17.5 x length 40: placeholder - not from source. Motors at y = +-250 (B20 brief), at the leading edge.
@@ -281,26 +333,32 @@ attachments:
   - {id: wing-spar, parent: wing, child: wing_spar, method: glued, location: [105, 0, 0], embed_ok: true, rated_load_n: 60, rating_basis: placeholder, description: "carbon tube epoxied into a slot in the XPS wing; rating placeholder"}
   - {id: block-r, parent: wing, child: pivot_block_r, method: glued, location: [3, 279.5, 0], embed_ok: true, rated_load_n: 60, rating_basis: placeholder, description: "printed PETG pivot block epoxied to the carbon spar and XPS wing; rating placeholder"}
   - {id: block-l, parent: wing, child: pivot_block_l, method: glued, location: [3, -279.5, 0], embed_ok: true, rated_load_n: 60, rating_basis: placeholder, description: "printed PETG pivot block epoxied to the carbon spar and XPS wing; rating placeholder"}
+  - {id: bearing-near-r, parent: pivot_block_r, child: bearing_near_r, method: press-fit, location: [-22, 276.5, 4], rated_load_n: 40, rating_basis: placeholder, description: "693ZZ pressed into the printed seat; rating placeholder"}
+  - {id: bearing-far-r, parent: pivot_block_r, child: bearing_far_r, method: press-fit, location: [-22, 289.5, 4], rated_load_n: 40, rating_basis: placeholder, description: "693ZZ pressed into the printed seat; rating placeholder"}
+  - {id: bearing-near-l, parent: pivot_block_l, child: bearing_near_l, method: press-fit, location: [-22, -276.5, 4], rated_load_n: 40, rating_basis: placeholder, description: "693ZZ pressed into the printed seat; rating placeholder"}
+  - {id: bearing-far-l, parent: pivot_block_l, child: bearing_far_l, method: press-fit, location: [-22, -289.5, 4], rated_load_n: 40, rating_basis: placeholder, description: "693ZZ pressed into the printed seat; rating placeholder"}
   # Hinge rating placeholder (floor 40 N; method in description); needs FEA or bench test.
   - id: tilt-r
     description: "steel pin in 693ZZ bearings seated in printed PETG; rating placeholder (needs FEA or test)"
-    parent: pivot_block_r
-    child: motor_r
+    parent: bearing_near_r
+    child: yoke_r
     method: hinge
-    location: [-22, 267.5, 0]
+    location: [-22, 275.5, 0]
     rated_load_n: 40
     rating_basis: placeholder
-    articulation: {type: revolute, pivot: [-22, 267.5, 0], axis: [0, 1, 0], range_deg: [-60, 60], poses: {cruise: 0}}
+    articulation: {type: revolute, pivot: [-22, 275.5, 0], axis: [0, 1, 0], range_deg: [-60, 60], poses: {cruise: 0}}
   # Hinge rating placeholder (floor 40 N; method in description); needs FEA or bench test.
+  - {id: motor-mount-r, parent: yoke_r, child: motor_r, method: bolted, location: [-22, 250, 0], rated_load_n: 40, rating_basis: placeholder, description: "motor bolted to the printed yoke plate at its rear face; rating placeholder (floor: 13.3 N thrust, see the tilt-joint comment)"}
   - id: tilt-l
     description: "steel pin in 693ZZ bearings seated in printed PETG; rating placeholder (needs FEA or test)"
-    parent: pivot_block_l
-    child: motor_l
+    parent: bearing_near_l
+    child: yoke_l
     method: hinge
-    location: [-22, -267.5, 0]
+    location: [-22, -275.5, 0]
     rated_load_n: 40
     rating_basis: placeholder
-    articulation: {type: revolute, pivot: [-22, -267.5, 0], axis: [0, 1, 0], range_deg: [-60, 60], poses: {cruise: 0}}
+    articulation: {type: revolute, pivot: [-22, -275.5, 0], axis: [0, 1, 0], range_deg: [-60, 60], poses: {cruise: 0}}
+  - {id: motor-mount-l, parent: yoke_l, child: motor_l, method: bolted, location: [-22, -250, 0], rated_load_n: 40, rating_basis: placeholder, description: "motor bolted to the printed yoke plate at its rear face; rating placeholder (floor: 13.3 N thrust, see the tilt-joint comment)"}
   - {id: prop-r, parent: motor_r, child: prop_r, method: press-fit, location: [-62, 250, 0], rated_load_n: 30, rating_basis: placeholder, description: "prop press-fit on the motor's manufacturer-supplied prop adapter; rating placeholder"}
   - {id: prop-l, parent: motor_l, child: prop_l, method: press-fit, location: [-62, -250, 0], rated_load_n: 30, rating_basis: placeholder, description: "prop press-fit on the motor's manufacturer-supplied prop adapter; rating placeholder"}
   - {id: tilt-servo-r, parent: wing, child: tilt_servo_r, method: glued, location: [50, 300, 0], embed_ok: true, rated_load_n: 20, rating_basis: placeholder, description: "servo glued (epoxy) into a foam pocket in the wing next to the pivot block; drives the motor tilt via a ball-link pushrod (S12 a); crash path: the pushrod plastic ball link is the intended first weak point (pops off, snaps back on), the foam pocket is second; rating placeholder"}

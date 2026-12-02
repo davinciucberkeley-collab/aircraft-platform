@@ -2,29 +2,29 @@
 
 ## What it is
 
-A tilt-rotor tailsitter flying wing for the DBF requirements: current design mass 1115 g (MTOW requirement 1470 g), cruise 17 m/s, stall at or below 13.08 m/s. It is modelled on the TU Delft TRE tailsitter (arXiv 2503.02158). It uses no concept A parts (user decision D4). Two motors sit at the leading edge on tilting pivot blocks, two elevons give roll and pitch, and two trailing-edge fins double as landing feet.
+A tilt-rotor tailsitter flying wing for the DBF requirements: current design mass 1121 g (MTOW requirement 1470 g), cruise 17 m/s, stall at or below 13.08 m/s. It is modelled on the TU Delft TRE tailsitter (arXiv 2503.02158). It uses no concept A parts (user decision D4). Two motors sit at the leading edge on tilting pivot blocks, two elevons give roll and pitch, and two trailing-edge fins double as landing feet.
 
 Sources: [plan](../../plans/2026-11-30-new-plane.md), [winged VTOL concept](../../knowledge/approaches/winged-vtol-concept.md), [tiltrotor tailsitter mechanism](../../knowledge/approaches/tiltrotor-tailsitter-mechanism.md).
 
 ## Status
 
-Fresh run: `plane validate designs/concept-b --tier all --format json` (2026-12-01). Result: 107 PASS, 34 SKIP, 0 FAIL. `accepted` is false, so `plane validate` exits 1.
+Fresh run: `plane validate designs/concept-b --tier all --format json` (B54, 2026-12-02, after the AD2 yoke fix and the 7 mm motor-plate fallback). Result: 123 PASS, 46 SKIP, 0 FAIL. `accepted` is false, so `plane validate` exits 1.
 
 | Item | Result |
 |---|---|
-| Counts | 107 PASS / 34 SKIP / 0 FAIL |
-| Mass (T3.mass) | 1115 g vs MTOW 1470 g: PASS |
+| Counts | 123 PASS / 46 SKIP / 0 FAIL |
+| Mass (T3.mass) | 1121 g vs MTOW 1470 g: PASS |
 | Hover T/W (T3.hover_tw) | 2.44 (minimum 1.5): PASS |
 | Stall (T3.stall) | 10.5 m/s (requirement at most 13.08 m/s): PASS |
-| Static margin (T3.static_margin) | 8.3% MAC (target 5% to 15%): PASS |
+| Static margin (T3.static_margin) | 8.7% MAC (target 5% to 15%): PASS |
 | Lateral CG (T3.lateral_cg) | 0.2% of span offset (limit 2%): PASS (was 0.0% before the GPS moved to y -120, B44) |
 | Hover moment (T2.hover_moment) | 0.07 N m: PASS |
-| Drop test (T2.sim_drop_loads) | 6 PASS (ESCs, flight controller, receiver, GPS and airspeed mounts). 17 SKIP, one per joint, because the joint rating is a placeholder. |
-| Joint loads (T2.joint_load) | 6 PASS (the same six mounts). 17 SKIP, one per joint, because the joint rating is a placeholder. |
-| FEA, pivot blocks (T2.fea_strength) | 4 PASS, safety factors 28.44 to 42.77 |
-| Part 107 mass (T5.part107_mass) | 1115 g vs 24947 g: PASS |
+| Drop test (T2.sim_drop_loads) | 6 PASS (ESCs, flight controller, receiver, GPS and airspeed mounts). 23 SKIP, one per joint, because the joint rating is a placeholder. |
+| Joint loads (T2.joint_load) | 6 PASS (the same six mounts). 23 SKIP, one per joint, because the joint rating is a placeholder. |
+| FEA, pivot blocks and yokes (T2.fea_strength) | 8 PASS. Pivot blocks: landing SF 20.61 to 23.95, thrust SF 4.0 to 5.77. Yokes (7 mm motor plate): landing SF 3.42 (left) and 3.52 (right), thrust SF 5.71 and 6.2. The yoke landing SF was 0.85 and 0.88 at 5 mm, so the plate was made 7 mm deep (fallback in AD2). |
+| Part 107 mass (T5.part107_mass) | 1121 g vs 24947 g: PASS |
 
-The 34 SKIPs are the 17 joint-load and 17 drop-load checks above (the new one is the pitot mount). `designs/concept-b/baseline.json` records these 34 known SKIPs for CI.
+The 46 SKIPs are the 23 joint-load and 23 drop-load checks above (the B54 additions are the two 693ZZ press-fits and the motor-mount bolts on each side). `designs/concept-b/baseline.json` records these 46 known SKIPs for CI.
 
 Not accepted until the bench tests in [test-list.md](test-list.md) are entered as sourced ratings.
 
@@ -68,7 +68,7 @@ Every value still marked "placeholder - not from source" (or `rating_basis: plac
 - **Motors and props:** motor body cylinder (radius 17.5, length 40) and prop disc thickness (10 mm). Replace by measuring the Cobra C-3510/20. Prop mass is sourced (11.9 g).
 - **ESCs:** none. Mass, model and box size (64 x 26 x 13) are sourced from the Cobra 40 A page.
 - **Fins:** size (110 x 240) and mass (20 g). Replace with a design decision, then weigh the laser-cut part.
-- **Joint ratings (17 joints):** `rated_load_n` with `rating_basis: placeholder`. Replace with bench tests in [test-list.md](test-list.md) and enter the results as sourced ratings.
+- **Joint ratings (23 joints):** `rated_load_n` with `rating_basis: placeholder`. Replace with bench tests in [test-list.md](test-list.md) and enter the results as sourced ratings.
 
 The flight controller has no placeholder left (Kakute H7 Wing, sourced above).
 
@@ -80,7 +80,7 @@ grep -n -i placeholder designs/concept-b/plane.yaml
 
 ## Open items
 
-**(a) Bench tests.** The 17 joints with placeholder ratings (plus two ball-link pop-off tests) are listed in [test-list.md](test-list.md), with a test method and pass target for each. Also one tape confirmation test on XPS (12.5 N). These are physical tests and need the user.
+**(a) Bench tests.** The 23 joints with placeholder ratings (plus two ball-link pop-off tests) are listed in [test-list.md](test-list.md), with a test method and pass target for each. Also one tape confirmation test on XPS (12.5 N). These are physical tests and need the user.
 
 **(b) Placeholder groups:** see the Placeholders section above.
 
