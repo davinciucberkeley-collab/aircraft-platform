@@ -54,3 +54,4 @@ The main session (conductor) may not edit core/, tests/, designs/, schema/ or .g
 | 2026-12-02 | designs/concept-b/plane.yaml, test-list.md | Commit only: B55 text fixes (R15); row added before the commit. |
 | 2026-12-02 | designs/concept-b/meshes/wing.stl | Commit only: B50 (MH 78 wing, written by plane mesh); row added before the commit. |
 | 2026-12-02 | designs/concept-b/cad/shapes.yaml, plane.yaml, test-list.md, fea/*.json | Commit only: B50; row added before the commit. |
+| 2026-12-02 | designs/concept-b (B56 wing cut fixes: shapes.yaml, plane.yaml comment, test-list.md, meshes/wing.stl, fea/) | Commit only: B56 (R16); row added before its commit. |

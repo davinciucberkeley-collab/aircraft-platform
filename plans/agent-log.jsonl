@@ -277,3 +277,7 @@
 {"ts": "2026-12-02T02:32:28+00:00", "event": "subagent_stop", "agent_id": "a59cc41ec794dee83", "agent_type": "auditor"}
 {"ts": "2026-12-02T02:32:48+00:00", "event": "agent_done", "step": "B50", "subagent_type": "builder", "model": "sonnet", "description": "B50 MH 78 wing loft and cut-outs", "plan": "plans/2026-12-01-concept-b-detailed.md", "usage": {}, "caller": "main"}
 {"ts": "2026-12-02T02:35:41+00:00", "event": "subagent_stop", "agent_id": "a22b85d709e625c19", "agent_type": "builder"}
+{"ts": "2026-12-02T02:36:08+00:00", "event": "agent_done", "step": "AU6", "subagent_type": "auditor", "model": "haiku", "description": "AU6 end of wave 3 audit", "plan": "plans/2026-12-01-concept-b-detailed.md", "usage": {}, "caller": "main"}
+{"ts": "2026-12-02T02:36:08+00:00", "event": "agent_done", "step": "R16", "subagent_type": "reviewer", "model": "opus", "description": "R16 review wave 3 wing", "plan": "plans/2026-12-01-concept-b-detailed.md", "usage": {}, "caller": "main"}
+{"ts": "2026-12-02T02:36:40+00:00", "event": "subagent_stop", "agent_id": "a49f0e2865e7927ff", "agent_type": "auditor"}
+{"ts": "2026-12-02T02:43:24+00:00", "event": "subagent_stop", "agent_id": "a65bbabc23a556e0a", "agent_type": "reviewer"}
