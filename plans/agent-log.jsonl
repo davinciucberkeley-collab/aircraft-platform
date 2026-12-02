@@ -301,3 +301,9 @@
 {"ts": "2026-12-02T03:03:53+00:00", "event": "agent_done", "step": "B57", "subagent_type": "builder", "model": "haiku", "description": "B57 motor size and stale text", "plan": "plans/2026-12-01-concept-b-detailed.md", "usage": {}, "caller": "main"}
 {"ts": "2026-12-02T03:04:14+00:00", "event": "subagent_stop", "agent_id": "af2f538e0d372038c", "agent_type": "builder"}
 {"ts": "2026-12-02T03:06:56+00:00", "event": "subagent_stop", "agent_id": "af2f538e0d372038c", "agent_type": "builder"}
+{"ts": "2026-12-02T18:31:03+00:00", "event": "agent_done", "step": "S21", "subagent_type": "scout", "model": "haiku", "description": "S21 fin and foot joint approaches", "plan": "plans/2026-12-02-concept-b-gaps.md", "usage": {}, "caller": "main"}
+{"ts": "2026-12-02T18:31:03+00:00", "event": "agent_done", "step": "S22", "subagent_type": "scout", "model": "haiku", "description": "S22 foam and fin material densities", "plan": "plans/2026-12-02-concept-b-gaps.md", "usage": {}, "caller": "main"}
+{"ts": "2026-12-02T18:31:14+00:00", "event": "subagent_stop", "agent_id": "a82fdb4df948b9719", "agent_type": ""}
+{"ts": "2026-12-02T18:32:55+00:00", "event": "subagent_stop", "agent_id": "a927fb3d7a4586e5e", "agent_type": "scout"}
+{"ts": "2026-12-02T18:33:03+00:00", "event": "subagent_stop", "agent_id": "ab3b186f284bbe604", "agent_type": ""}
+{"ts": "2026-12-02T18:33:31+00:00", "event": "subagent_stop", "agent_id": "af9b913448d86adb9", "agent_type": "scout"}

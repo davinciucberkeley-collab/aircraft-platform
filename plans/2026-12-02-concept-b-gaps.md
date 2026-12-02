@@ -32,7 +32,8 @@ Wave 1: S21 and S22 in parallel → conductor decision → wave 2: B58 (wing fin
 |---|---|---|---|---|---|---|
 | S21 | Scout | easy | Haiku | brief `plans/2026-12-02-concept-b-gaps/briefs/S21.md` | `knowledge/approaches/foam-wing-fin-foot-joints.md` | 3+ approaches for attaching fins/landing feet to foam flying wings or tailsitters so they survive landings, each with an opened source, evidence, mass/part cost; or none found |
 | S22 | Scout | easy | Haiku | brief `.../briefs/S22.md` | `knowledge/approaches/foam-and-fin-material-densities.md` | sourced densities (kg/m³) for XPS foam boards used in RC wings, and for 2-4 laser-cut fin materials (plywood, coroplast, depron, acrylic, G10); every URL opened |
-| B58 | Builder | hard | Sonnet | brief by the conductor after D1 | shapes.yaml (wing fin slots, fin shape), plane.yaml (joints, masses from sourced densities), test-list, README; mesh + fea rerun | 0 FAIL; SM 5-15 %; FEA PASS; baseline check exit 0; masses cite S22 |
+| B58 | Builder | easy | Haiku | brief `.../briefs/B58.md`: wing mass from S22 density | plane.yaml wing mass + comment, README; fea rerun | 0 FAIL; SM 5-15 % (stop if not); baseline check exit 0; mass cites S22 |
+| B59 | Builder | hard | Sonnet | brief after the user's fin-material answer: fin root tab to the spar | shapes.yaml (fin, wing slot), plane.yaml (fin joint, mass), test-list, README; mesh + fea | 0 FAIL; SM 5-15 %; FEA PASS; baseline check exit 0 |
 | R18 | Reviewer | hard | Opus | wave diff | `reviews/2026-12-02-gaps-r18.md` | validators pasted; scorecard |
 | AU7 | Auditor | easy | Haiku | this plan, agent log | report to conductor | end of wave 2 |
 
@@ -42,3 +43,6 @@ Wave 1: S21 and S22 in parallel → conductor decision → wave 2: B58 (wing fin
 ## Results
 - Report page updated (version 3) before this plan.
 - S21 and S22 launched in parallel (knowledge/ only, separate files).
+- S21 (haiku): only 2 relevant opened sources: Flite Test plate-sandwich clamp for wire undercarriage (claimed months of hard landings, no numbers) and the ArduPilot box-kite tailsitter's butt-glued foamboard with doubler (hover hops, no landing data). No source gives a foam fin-root load or mass: the fin joint is an engineering call, not something to copy.
+- S22 (haiku): sourced only Depron extruded polystyrene sheet 40 kg/m³ (3 mm) / 33 kg/m³ (6 mm) (datasheet PDF via RCGroups) and a claimed 28-45 kg/m³ for XPS; the 233 g wing placeholder implies 58 kg/m³ (high); no fin material density found (manufacturer sites 403).
+- D1 (conductor): (a) wing mass from the sourced Depron density as the XPS proxy, 40 kg/m³ (the higher, conservative value) × wing volume → B58 now; (b) fin joint: tie the fin root into the carbon spar instead of the thin trailing-edge foam (extend the fin root as a tab through a slot to the spar, epoxied) → needs the fin material: asked the user what sheet their laser cutter uses (no sourced density found); B59 after the answer.
