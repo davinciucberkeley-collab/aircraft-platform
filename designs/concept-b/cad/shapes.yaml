@@ -113,15 +113,15 @@ parts:
       - {kind: prism, axis: Y, offset: -3.3, depth: 6.6, loops: [[[190, -120], [300, -120], [300, 120], [190, 120]]]}
   # Bought-part shapes (B52, shape only; masses stay in plane.yaml). Placement lives here; plane.yaml gives these components position [0, 0, 0].
   # Battery, FC, ESCs, airspeed and pitot keep their plane.yaml boxes (sourced sizes are those boxes).
-  motor_r:                       # Cobra C-3510/20; can r 17.5 x 40 (placeholder), shaft r 2.5 x 11 (placeholder)
+  motor_r:                       # Cobra C-3510/20; OD 43, body 36 mm from the Cobra page (R17); aft face fixed at global x -22; shaft r 2.5 x 11 (placeholder)
     position: [-42, 250, 0]
     bodies:
-      - {kind: revolve, axis: X, center: [0, 0, 0], profile: [[-20, 0], [-20, 17.5], [20, 17.5], [20, 0]]}
+      - {kind: revolve, axis: X, center: [0, 0, 0], profile: [[-16, 0], [-16, 21.5], [20, 21.5], [20, 0]]}
       - {kind: revolve, axis: X, center: [0, 0, 0], profile: [[-30, 0], [-30, 2.5], [-19, 2.5], [-19, 0]]}
-  motor_l:                       # mirror of motor_r (y negated); dimensions placeholder - not from source
+  motor_l:                       # mirror of motor_r (y negated); OD 43, body 36 mm from the Cobra page (R17); aft face fixed at global x -22; shaft is placeholder
     position: [-42, -250, 0]
     bodies:
-      - {kind: revolve, axis: X, center: [0, 0, 0], profile: [[-20, 0], [-20, 17.5], [20, 17.5], [20, 0]]}
+      - {kind: revolve, axis: X, center: [0, 0, 0], profile: [[-16, 0], [-16, 21.5], [20, 21.5], [20, 0]]}
       - {kind: revolve, axis: X, center: [0, 0, 0], profile: [[-30, 0], [-30, 2.5], [-19, 2.5], [-19, 0]]}
   tilt_servo_r:                  # upright, body 23 x 12 x 24 (placeholder); tabs 4.5 x 12 x 2 at 4 mm below the top
     position: [50, 300, 5.5]

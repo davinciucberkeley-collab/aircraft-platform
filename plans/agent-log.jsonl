@@ -298,3 +298,6 @@
 {"ts": "2026-12-02T02:58:18+00:00", "event": "subagent_stop", "agent_id": "a96a70299121207c6", "agent_type": "builder"}
 {"ts": "2026-12-02T02:58:37+00:00", "event": "agent_done", "step": "R17", "subagent_type": "reviewer", "model": "opus", "description": "R17 review wave 4 parts", "plan": "plans/2026-12-01-concept-b-detailed.md", "usage": {}, "caller": "main"}
 {"ts": "2026-12-02T03:03:24+00:00", "event": "subagent_stop", "agent_id": "a40e17acd761cd04b", "agent_type": "reviewer"}
+{"ts": "2026-12-02T03:03:53+00:00", "event": "agent_done", "step": "B57", "subagent_type": "builder", "model": "haiku", "description": "B57 motor size and stale text", "plan": "plans/2026-12-01-concept-b-detailed.md", "usage": {}, "caller": "main"}
+{"ts": "2026-12-02T03:04:14+00:00", "event": "subagent_stop", "agent_id": "af2f538e0d372038c", "agent_type": "builder"}
+{"ts": "2026-12-02T03:06:56+00:00", "event": "subagent_stop", "agent_id": "af2f538e0d372038c", "agent_type": "builder"}

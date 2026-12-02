@@ -1,11 +1,11 @@
 # Plan: concept B detailed design (2026-12-01)
 
 Conductor: Opus (main session). Follows `standards/agents.md` v0.2 and `skills/agent-roles/SKILL.md`. Builds on `plans/2026-11-30-new-plane.md` and `plans/2026-12-01-overnight.md`.
-Status: **approved by the user 2026-12-01 ("I approve"); waves 1-3 done (airfoil + plane mesh, tilt mechanism, MH 78 wing); wave 4 (fins/feet, bought-part shapes) next.**
+Status: **complete (2026-12-02). All four waves done; R17 accepted; B57 fixes applied. Open gaps listed in the Handoff.**
 
 ## Request (user's words), task checklist
 - [x] (answered 2026-12-01: yes, concept level; the plan below makes it detailed) "okay, I see the 3D model, but this looks like a concept model, not an actual design with actual parts. There is no airfoil, the propellors are disks. Is this not a fully fledged concept?"
-- [ ] (in progress: wave 1 and wave 2 done; wave 3 wing next) "yes lets do that, make a detailed design"
+- [x] (done 2026-12-02 at the level R17 accepted; open gaps below) "yes lets do that, make a detailed design"
 
 ## Goal
 Turn `designs/concept-b` from boxes and cylinders into real part geometry (one mesh per part, like concept A's 104 STLs), keeping every number sourced or marked and `plane validate` at 0 FAIL throughout:
@@ -115,3 +115,21 @@ AU5 auditor every 30-60 min of active running.
 - R17 (wave 4 review) launched.
 - R17 (opus): **accept with fixes** (`reviews/2026-12-02-detailed-r17.md`). mesh 19 parts watertight; validate 124/46/0; baseline 0 regressions; pytest 289; citations 0. **Believable, buildable aircraft at this level.** Fixes → B57: motor mesh undersized (Cobra page: OD 43, body 36; mesh 35 × 40; R17's scratch copy at the sourced size passes 124/46/0, SM 12.0 %); stale README text (skin 1.37 not 1.04; servo/airfoil/skin notes) and test-list header. Top remaining gaps: fin/foot joint (70 N drop peaks into thin trailing-edge foam, placeholder rating; no fin slot cut in the wing); weak mass basis (wing 233 g without a foam density source, fin 20 g with no named material); yoke FEA not converged (1-2 elements through walls), pin load share not modelled; bench tests open. Elevon tab trim legitimate but moving the servo 2 mm aft would be cleaner (not done). Process PASS; minor: B56 row combined (gate didn't flag), B52 rows duplicated, B56's three runs show as one log entry.
 - B57: launched.
+- B57 (haiku): stopped once (conductor brief didn't say which motor face mounts; answer: the aft face at x -22 against the yoke plate). **Pass:** motors at the sourced size (OD 43, body 36, Cobra page confirmed); README skin 1.37 mm, servo/airfoil notes current; test-list header; validate 124 / 46 / 0 (conductor verified); FEA all PASS (yoke min 3.43, blocks 19.9-23.3 landing, 4.0-5.8 thrust); SM 12.0 %; mass 1121 g; baseline unchanged, check exit 0.
+
+## Cost check (detailed design)
+| Role | Model | Launches |
+|---|---|---|
+| Scout | Sonnet | 1 (S20, +1 rework) |
+| Builder | Sonnet | 3 (B48 +1 rework, B49 +1 rework, B50) |
+| Builder | Haiku | 7 (B51, B52, B53, B54, B55, B56, B57; several resumed after stops) |
+| Tactician | Opus | 1 (T11, briefing mode) |
+| Advisor | Opus | 1 (AD2, loop rule) |
+| Reviewer | Opus | 4 (R14-R17) |
+| Auditor | Haiku | 2 (AU5, AU6) |
+- 19 launches, none outside the table. One loop (B49) → advisor before a third fix, as agents.md requires. Disputed tier call: B50 on Sonnet (R16 says builder-ready; conductor classed the wing as "a part the rest depends on").
+- Conductor misses (logged): audit schedule missed early (AU5); combined conductor-edits row for the fin meshes; several briefs not builder-ready (B55 filter, B56 values, B57 motor face), each caught by the builder's stop rule before any wrong edit.
+
+## Handoff (2026-12-02)
+**Done:** concept-b is a detailed design: 19 part meshes from `designs/concept-b/cad/shapes.yaml` via the new `plane mesh` command; MH 78 wing (UIUC coordinates; polars computed with NeuralFoil and labelled); tilt yokes, pivot blocks and 693ZZ bearings with FEA on the real shapes (yoke min SF 3.4, a pass with margin at this mesh); fins; motors (sourced size), servos, GPS. 1121 g, hover T/W 2.43, stall 9.8 m/s, SM 12.0 %, validate 124 / 46 / 0, baseline check clean.
+**Open (R17's top gaps):** fin/foot joint (≈ 70 N drop peaks into thin trailing-edge foam; placeholder rating; no fin slot cut); mass basis (wing 233 g without a sourced foam density; fin 20 g with no named material); yoke FEA not converged (1-2 elements through walls) and pin load share not modelled; bench tests (`designs/concept-b/test-list.md`); many part-shape dimensions are placeholders (`grep -n -i placeholder designs/concept-b/cad/shapes.yaml`). NeuralFoil lives only in this container's scratchpad.
