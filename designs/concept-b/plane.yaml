@@ -52,13 +52,14 @@ components:
   # span 1000 from B20 brief. Chord 220 mm (B20 brief mean chord 220; conductor decision B21-3). Trailing edge thickened to 1.0 mm (conductor decision, B50). The elevons (chord 50) are
   # separate components aft of the wing, hinged at x = 220. Chord is 220 across the full span.
   # Planform: the equal-area rectangle of the wing plus the elevons, as the planform check measures it (leading edge to elevon trailing edge, about 220 x 1000 + 2 x 50 x 380 = 258000 mm2),
-  # so root_chord = tip_chord = 258 (258 x 1000 = 258000 mm2).
+  # so root_chord = tip_chord = 258 (258 x 1000 = 258000 mm2) before B56.
+  # B56: root_chord = tip_chord = 255.3 (255300 mm2) to match the measured wing outline (255320 mm2); the pivot-block pockets remove ~676 mm2 of leading edge, B56.
   # mass 233 g: placeholder - not from source (hot-wired XPS plus skin); 180 g x 220/170 = 233 g, scaled with area, B21-3. No XPS density source in knowledge/, so the mass is not recomputed from the mesh.
   - id: wing
     type: wing
     description: Hot-wired XPS foam flying wing, MH 78 airfoil, carbon tube spar
     geometry: {mesh: {file: meshes/wing.stl}}
-    planform: {lifting_surface: {span: 1000, root_chord: 258, tip_chord: 258, sweep_le_deg: 0, dihedral_deg: 0, mirrored: true, airfoil: "MH 78"}, origin: [0, 0, 0]}
+    planform: {lifting_surface: {span: 1000, root_chord: 255.3, tip_chord: 255.3, sweep_le_deg: 0, dihedral_deg: 0, mirrored: true, airfoil: "MH 78"}, origin: [0, 0, 0]}
     position: [0, 0, 0]
     mass_g: 233
     material: xps-foam
@@ -333,8 +334,9 @@ attachments:
   # Floor for the tilt joints: thrust 1.36 kg x 9.81 = 13.3 N (S12c C7), and 3 g x 1.5 x carried mass (motor 141 + prop 15 g = 156 g -> 6.9 N).
   # Fins: static hand load at MTOW is 32.4 N each (static only). The drop simulation governs: see the fin rows in test-list.md (targets regenerated from validate at the current mass).
   - {id: wing-spar, parent: wing, child: wing_spar, method: glued, location: [105, 0, -5], embed_ok: true, rated_load_n: 60, rating_basis: placeholder, description: "carbon tube epoxied into a slot in the XPS wing; rating placeholder"}
-  - {id: block-r, parent: wing, child: pivot_block_r, method: glued, location: [3, 279.5, 0], embed_ok: true, rated_load_n: 60, rating_basis: placeholder, description: "printed PETG pivot block epoxied to the carbon spar and XPS wing; rating placeholder"}
-  - {id: block-l, parent: wing, child: pivot_block_l, method: glued, location: [3, -279.5, 0], embed_ok: true, rated_load_n: 60, rating_basis: placeholder, description: "printed PETG pivot block epoxied to the carbon spar and XPS wing; rating placeholder"}
+  # B56: block joints moved from x 3 to x 8, the pocket wall where the block meets the wing (the pivot-block pocket removes wing at x 0..8).
+  - {id: block-r, parent: wing, child: pivot_block_r, method: glued, location: [8, 279.5, 0], embed_ok: true, rated_load_n: 60, rating_basis: placeholder, description: "printed PETG pivot block epoxied to the carbon spar and XPS wing; rating placeholder"}
+  - {id: block-l, parent: wing, child: pivot_block_l, method: glued, location: [8, -279.5, 0], embed_ok: true, rated_load_n: 60, rating_basis: placeholder, description: "printed PETG pivot block epoxied to the carbon spar and XPS wing; rating placeholder"}
   - {id: bearing-near-r, parent: pivot_block_r, child: bearing_near_r, method: press-fit, location: [-22, 276.5, 4], rated_load_n: 40, rating_basis: placeholder, description: "693ZZ pressed into the printed seat; rating placeholder"}
   - {id: bearing-far-r, parent: pivot_block_r, child: bearing_far_r, method: press-fit, location: [-22, 289.5, 4], rated_load_n: 40, rating_basis: placeholder, description: "693ZZ pressed into the printed seat; rating placeholder"}
   - {id: bearing-near-l, parent: pivot_block_l, child: bearing_near_l, method: press-fit, location: [-22, -276.5, 4], rated_load_n: 40, rating_basis: placeholder, description: "693ZZ pressed into the printed seat; rating placeholder"}

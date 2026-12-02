@@ -72,6 +72,8 @@ parts:
   # Wing (B50): MH 78 (UIUC Selig coordinates, knowledge/data/airfoils/mh78.dat, https://m-selig.ae.illinois.edu/ads/coord/mh78.dat), 14.45 % thick, chord 220, span 1000 (y -500..500),
   # chord line z = 0, leading edge x = 0, no twist/sweep/dihedral. Trailing edge thickened to 1.0 mm with a linear ramp (conductor decision). Loft sections: 67 points each, same loop at both ends.
   # Cuts are each part's own box with no clearance (1 mm skin kept on both sides except the GPS, which sticks out above the top skin); the spar slot is r 5 along y.
+  # B56 (R16): the GPS and pitot cuts are open through the top skin (top z 25); the pitot, bridge and pivot pockets are open at the leading edge. Bridge joins pitot and airspeed recesses (no 1.7 mm web).
+  # Thinnest web (R16): 1.5 mm at z 0 between the spar slot (x 110 at z 0) and the GPS recess (x 111.5) over 51 mm of y (1.9 mm at z -2, 2.5 mm at z 3). Kept as is, pending a sourced minimum-web criterion (none in knowledge/).
   wing:
     position: [0, 0, 0]
     bodies:
@@ -93,5 +95,8 @@ parts:
       - {kind: prism, axis: Z, offset: -3, depth: 13, loops: [[[8, 107], [72, 107], [72, 133], [8, 133]]]}  # ESC r
       - {kind: prism, axis: Z, offset: -3, depth: 13, loops: [[[8, -133], [72, -133], [72, -107], [8, -107]]]}  # ESC l
       - {kind: prism, axis: Z, offset: -6.5, depth: 13, loops: [[[27.5, 76.5], [52.5, 76.5], [52.5, 93.5], [27.5, 93.5]]]}  # airspeed
-      - {kind: prism, axis: Z, offset: -15, depth: 30, loops: [[[-65.75, 71], [25.75, 71], [25.75, 99], [-65.75, 99]]]}  # pitot channel
-      - {kind: prism, axis: Z, offset: -6, depth: 18.5, loops: [[[111.5, -145.5], [162.5, -145.5], [162.5, -94.5], [111.5, -94.5]]]}  # GPS
+      - {kind: prism, axis: Z, offset: -15, depth: 40, loops: [[[-65.75, 71], [25.75, 71], [25.75, 99], [-65.75, 99]]]}  # pitot channel, open top (B56: top z 25, above the wing max 21.78) and bottom (leading-edge notch)
+      - {kind: prism, axis: Z, offset: -6.5, depth: 13, loops: [[[24, 76.5], [28.5, 76.5], [28.5, 93.5], [24, 93.5]]]}  # bridge: joins pitot channel and airspeed recess into one pocket (B56; removes the 1.7 mm web)
+      - {kind: prism, axis: Y, offset: 275.5, depth: 16, loops: [[[-22, -15], [8, -15], [8, 15], [-22, 15]]]}  # pivot pocket r: footprint of pivot_block_r where it overlaps the wing (B56); open top and bottom in the leading-edge notch
+      - {kind: prism, axis: Y, offset: -291.5, depth: 16, loops: [[[-22, -15], [8, -15], [8, 15], [-22, 15]]]}  # pivot pocket l: mirror of the r pocket (B56)
+      - {kind: prism, axis: Z, offset: -6, depth: 31, loops: [[[111.5, -145.5], [162.5, -145.5], [162.5, -94.5], [111.5, -94.5]]]}  # GPS, open top (B56: top z 25); the GPS protrudes above the skin

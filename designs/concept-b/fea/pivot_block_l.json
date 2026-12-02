@@ -163,7 +163,7 @@
   "status": "PASS",
   "worst_case": "thrust",
   "design": "concept-b",
-  "hash": "cf65fb935759952f",
-  "generated": "2026-12-02T02:34:27+00:00",
+  "hash": "800c3c22a4a24b68",
+  "generated": "2026-12-02T02:47:14+00:00",
   "opencae_version": "0.2.0"
 }
