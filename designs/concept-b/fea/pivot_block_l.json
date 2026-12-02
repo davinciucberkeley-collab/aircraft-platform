@@ -32,9 +32,9 @@
     {
       "name": "landing",
       "status": "PASS",
-      "max_von_mises_away_mpa": 0.611,
-      "max_von_mises_mpa": 0.611,
-      "safety_factor_at_ultimate": 20.61,
+      "max_von_mises_away_mpa": 0.613,
+      "max_von_mises_mpa": 0.613,
+      "safety_factor_at_ultimate": 20.57,
       "max_displacement_mm": 0.0008,
       "nodes": 7296,
       "mesh_size_max_mm": 4.0,
@@ -82,14 +82,14 @@
         {
           "name": "bearing-near-l from bearing_near_l",
           "force_n": [
-            24.291,
-            3.107,
-            0.0
+            24.285,
+            3.108,
+            -0.211
           ],
           "moment_nmm": [
             3.64,
-            0.75,
-            -0.0
+            0.73,
+            -0.03
           ],
           "at_mm": [
             -22.0,
@@ -100,9 +100,9 @@
         {
           "name": "bearing-far-l from bearing_far_l",
           "force_n": [
-            0.317,
+            0.316,
             -0.005,
-            -0.0
+            -0.007
           ],
           "moment_nmm": [
             -0.0,
@@ -163,7 +163,7 @@
   "status": "PASS",
   "worst_case": "thrust",
   "design": "concept-b",
-  "hash": "34a034ecfc85fb33",
-  "generated": "2026-12-02T02:19:39+00:00",
+  "hash": "cf65fb935759952f",
+  "generated": "2026-12-02T02:34:27+00:00",
   "opencae_version": "0.2.0"
 }

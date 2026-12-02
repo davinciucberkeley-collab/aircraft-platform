@@ -275,3 +275,5 @@
 {"ts": "2026-12-02T02:31:38+00:00", "event": "agent_done", "step": "B55", "subagent_type": "builder", "model": "haiku", "description": "B55 R15 stale text fixes", "plan": "plans/2026-12-01-concept-b-detailed.md", "usage": {}, "caller": "main"}
 {"ts": "2026-12-02T02:32:14+00:00", "event": "subagent_stop", "agent_id": "a8373515218e0b14d", "agent_type": "builder"}
 {"ts": "2026-12-02T02:32:28+00:00", "event": "subagent_stop", "agent_id": "a59cc41ec794dee83", "agent_type": "auditor"}
+{"ts": "2026-12-02T02:32:48+00:00", "event": "agent_done", "step": "B50", "subagent_type": "builder", "model": "sonnet", "description": "B50 MH 78 wing loft and cut-outs", "plan": "plans/2026-12-01-concept-b-detailed.md", "usage": {}, "caller": "main"}
+{"ts": "2026-12-02T02:35:41+00:00", "event": "subagent_stop", "agent_id": "a22b85d709e625c19", "agent_type": "builder"}

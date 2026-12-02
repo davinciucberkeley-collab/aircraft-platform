@@ -47,17 +47,18 @@ materials:
   petg:
     notes: "Printed PETG pivot blocks (B20 brief; allowable 12.6 MPa is in standards/design-standards.yaml)"
 components:
-  # Main wing centre section and outboard panels: reflexed flying-wing airfoil, rectangular planform, no sweep.
-  # span 1000 from B20 brief. Wing slab chord 220 mm (B20 brief mean chord 220; conductor decision B21-3). The elevons (chord 50) are
-  # separate components aft of the slab, hinged at x = 220 (the new trailing edge). Chord is 220 across the full span.
-  # thickness_ratio 0.15 (-> 33 mm at the 220 mm chord) and the airfoil name: placeholder - not from source (sized so a 22 mm battery fits).
-  # No planform block: the schema only allows `planform` on non-lifting_surface geometry, and this wing is a lifting_surface.
-  # mass 233 g: placeholder - not from source (hot-wired XPS plus skin); 180 g x 220/170 = 233 g, scaled with area, B21-3.
+  # Main wing: MH 78 airfoil (UIUC Selig coordinates, https://m-selig.ae.illinois.edu/ads/coord/mh78.dat, 14.45 % thick at 20.4 % chord), rectangular planform, no sweep.
+  # Mesh from cad/shapes.yaml (loft of the airfoil with every pocket cut in it; placement is there, so position here is [0, 0, 0]).
+  # span 1000 from B20 brief. Chord 220 mm (B20 brief mean chord 220; conductor decision B21-3). Trailing edge thickened to 1.0 mm (conductor decision, B50). The elevons (chord 50) are
+  # separate components aft of the wing, hinged at x = 220. Chord is 220 across the full span.
+  # Planform: the equal-area rectangle of the wing plus the elevons, as the planform check measures it (leading edge to elevon trailing edge, about 220 x 1000 + 2 x 50 x 380 = 258000 mm2),
+  # so root_chord = tip_chord = 258 (258 x 1000 = 258000 mm2).
+  # mass 233 g: placeholder - not from source (hot-wired XPS plus skin); 180 g x 220/170 = 233 g, scaled with area, B21-3. No XPS density source in knowledge/, so the mass is not recomputed from the mesh.
   - id: wing
     type: wing
-    description: Hot-wired XPS foam flying wing, reflexed airfoil, carbon tube spar
-    geometry:
-      lifting_surface: {span: 1000, root_chord: 220, tip_chord: 220, sweep_le_deg: 0, dihedral_deg: 0, thickness_ratio: 0.15, airfoil: "reflexed flying-wing airfoil (name placeholder - not from source)", mirrored: true, lifting: true}
+    description: Hot-wired XPS foam flying wing, MH 78 airfoil, carbon tube spar
+    geometry: {mesh: {file: meshes/wing.stl}}
+    planform: {lifting_surface: {span: 1000, root_chord: 258, tip_chord: 258, sweep_le_deg: 0, dihedral_deg: 0, mirrored: true, airfoil: "MH 78"}, origin: [0, 0, 0]}
     position: [0, 0, 0]
     mass_g: 233
     material: xps-foam
@@ -94,16 +95,16 @@ components:
     manufacturing: {method: hotwire-foam}
 
   # Elevon servos: EMAX ES08MD II, 12 g each (ELV: retailer listing racedayquads.com, 12 g). NEEDS SERVO RAIL <= 6.0 V (ES08MD II rated 4.8-6.0 V; ELV).
-  # Box size 23 x 12 x 24: placeholder - not from source. Position in wing bay at y = +-200: placeholder.
+  # Box 23 x 24 x 12: laid flat, 12 mm vertical (D2, user 2026-12-02); box placeholder - not from source. Position in wing bay at y = +-200: placeholder.
   - id: elevon_servo_r
     type: servo
-    geometry: {box: {size: [23, 12, 24]}}
+    geometry: {box: {size: [23, 24, 12]}}
     position: [125, 200, 0]
     mass_g: 12
     manufacturing: {method: purchased, part_number: "EMAX ES08MD II 12 g digital metal-gear servo (needs servo rail <= 6.0 V)"}
   - id: elevon_servo_l
     type: servo
-    geometry: {box: {size: [23, 12, 24]}}
+    geometry: {box: {size: [23, 24, 12]}}
     position: [125, -200, 0]
     mass_g: 12
     manufacturing: {method: purchased, part_number: "EMAX ES08MD II 12 g digital metal-gear servo (needs servo rail <= 6.0 V)"}
@@ -220,13 +221,13 @@ components:
   - id: tilt_servo_r
     type: servo
     geometry: {box: {size: [23, 12, 24]}}
-    position: [50, 300, 0]
+    position: [50, 300, 5.5]
     mass_g: 12
     manufacturing: {method: purchased, part_number: "EMAX ES3059MD 12 g metal-gear digital servo"}
   - id: tilt_servo_l
     type: servo
     geometry: {box: {size: [23, 12, 24]}}
-    position: [50, -300, 0]
+    position: [50, -300, 5.5]
     mass_g: 12
     manufacturing: {method: purchased, part_number: "EMAX ES3059MD 12 g metal-gear digital servo"}
 
@@ -236,23 +237,23 @@ components:
   - id: esc_r
     type: esc
     geometry: {box: {size: [64, 26, 13]}}
-    position: [40, 120, 0]
+    position: [40, 120, 3.5]
     mass_g: 48.4
     manufacturing: {method: purchased, part_number: "Cobra 40A ESC"}
   - id: esc_l
     type: esc
     geometry: {box: {size: [64, 26, 13]}}
-    position: [40, -120, 0]
+    position: [40, -120, 3.5]
     mass_g: 48.4
     manufacturing: {method: purchased, part_number: "Cobra 40A ESC"}
 
   # Battery: Gens Ace 2200 mAh 3S 25C (Deans), 166 g (+-20 g), 106 x 34 x 22 mm (https://www.genstattu.com/gens-ace-2200mah-3s-25c-11-1v-g-tech-lipo-battery-pack-with-deans-plug/, S16).
   # 25C x 2.2 Ah = 55 A continuous >= about 46 A combined hover draw (2 x 23.21 A, S12c C7). Turned 90 deg in plan (34 along x, 106 along y), x 28..62, ahead of wing_spar (x 100..110).
-  # Airfoil check: a 15 % section is 28.0 mm thick at x = 28, so the 22 mm height fits. The ESC side needs a Deans-to-ESC lead or adapter.
+  # Airfoil check (MH 78): allowed z -8.09..19.50 (27.6 mm room with 1 mm skin) over x 28..62, so the 22 mm height fits at z 5.5. The ESC side needs a Deans-to-ESC lead or adapter.
   - id: battery
     type: battery
     geometry: {box: {size: [34, 106, 22]}}
-    position: [45, 0, 0]
+    position: [45, 0, 5.5]
     mass_g: 166
     manufacturing: {method: purchased, part_number: "Gens Ace 2200 mAh 3S 25C Deans"}
 
@@ -278,11 +279,11 @@ components:
   # GPS: Holybro M9N & M10 GPS V2, 36.8 g, phi51 x 18.5 mm modelled as a 51 x 51 x 18.5 box (https://holybro.com/products/m9n-m10-gps-v2, S15).
   # Moved from y -60 to y -120 (B44): the Kakute H7 Wing FC sits at y -22.5..22.5 and the GPS at y -60 was only about 12 mm from its edge. S18 (https://ardupilot.org/plane/docs/common-kakuteh7wing.html) says "Integrated 6S, 120A battery monitor" and "Separate stacked power supply and power monitor board for isolation", so battery current is sensed right under the FC. At y -120 the GPS inner edge is about 72 mm from the FC edge.
   # ArduPilot compass rules (S17, https://ardupilot.org/plane/docs/common-magnetic-interference.html): mount on a mast up and away from magnetic sources, away from the power distribution board; keep power wires short and twisted; field "decreases as a function of the cube of the distance"; at setup check compass offsets < 600.
-  # Position x 111.5..162.5, y -145.5..-94.5: behind the spar (x 100..110), clear of esc_l (x 8..72) and elevon_servo_l (y -206..-194).  # Airfoil check: a 15 % section is 28.9 mm thick at x 111.5, 24.0 mm at x 137 and 18.0 mm at x 162.5, so the 18.5 mm unit fits except the last few mm aft; it should sit on the top skin for sky view and may protrude through the skin there (noted).
+  # Position x 111.5..162.5, y -145.5..-94.5: behind the spar (x 100..110), clear of esc_l (x 8..72) and elevon_servo_l (y -206..-194).  # Airfoil check (MH 78): bottom of the unit at z -6.0 (centre z 3.25), so it sits in a recess and protrudes above the top skin for sky view (allowed).
   - id: gps
     type: other
     geometry: {box: {size: [51, 51, 18.5]}}
-    position: [137, -120, 0]
+    position: [137, -120, 3.25]
     mass_g: 36.8
     manufacturing: {method: purchased, part_number: "Holybro M10 GPS V2"}
   # Airspeed: Holybro I2C digital airspeed sensor, MS5525DSO variant, on an I2C port of the Kakute H7 Wing (S17; https://holybro.com/products/digital-air-speed-sensor-standard, via S15).
@@ -325,12 +326,13 @@ components:
     manufacturing: {method: laser-cut, machine: jacobs-laser}
 
 attachments:
+  # Pocketed parts (B50): each joint location is the centre of the part's bottom face, on the pocket floor, because the part centre is now inside a void and more than 2 mm from any foam (pitot: on the channel's inboard side wall, since the channel runs through the leading edge in z).
   # Construction method per joint: see each attachment's description (schema 0.5).
   # Derived tape ratings: tesa 4952 adhesion to PS (polystyrene, closest to XPS), initial 5 N/cm, https://www.tesa.com/en/industry/tesa-4952-4.html (opened by R5, 2026-12-01). The same 5 N/cm applies on both substrates.
   #   Rating = 5 N/cm x shorter in-plane side of the child box (pad width). XPS skin tear is not covered; see test-list.md.
   # Floor for the tilt joints: thrust 1.36 kg x 9.81 = 13.3 N (S12c C7), and 3 g x 1.5 x carried mass (motor 141 + prop 15 g = 156 g -> 6.9 N).
   # Fins: static hand load at MTOW is 32.4 N each (static only). The drop simulation governs: see the fin rows in test-list.md (targets regenerated from validate at the current mass).
-  - {id: wing-spar, parent: wing, child: wing_spar, method: glued, location: [105, 0, 0], embed_ok: true, rated_load_n: 60, rating_basis: placeholder, description: "carbon tube epoxied into a slot in the XPS wing; rating placeholder"}
+  - {id: wing-spar, parent: wing, child: wing_spar, method: glued, location: [105, 0, -5], embed_ok: true, rated_load_n: 60, rating_basis: placeholder, description: "carbon tube epoxied into a slot in the XPS wing; rating placeholder"}
   - {id: block-r, parent: wing, child: pivot_block_r, method: glued, location: [3, 279.5, 0], embed_ok: true, rated_load_n: 60, rating_basis: placeholder, description: "printed PETG pivot block epoxied to the carbon spar and XPS wing; rating placeholder"}
   - {id: block-l, parent: wing, child: pivot_block_l, method: glued, location: [3, -279.5, 0], embed_ok: true, rated_load_n: 60, rating_basis: placeholder, description: "printed PETG pivot block epoxied to the carbon spar and XPS wing; rating placeholder"}
   - {id: bearing-near-r, parent: pivot_block_r, child: bearing_near_r, method: press-fit, location: [-22, 276.5, 4], rated_load_n: 40, rating_basis: placeholder, description: "693ZZ pressed into the printed seat; rating placeholder"}
@@ -361,8 +363,8 @@ attachments:
   - {id: motor-mount-l, parent: yoke_l, child: motor_l, method: bolted, location: [-22, -250, 0], rated_load_n: 40, rating_basis: placeholder, description: "motor bolted to the printed yoke plate at its rear face; rating placeholder (floor: 13.3 N thrust, see the tilt-joint comment)"}
   - {id: prop-r, parent: motor_r, child: prop_r, method: press-fit, location: [-62, 250, 0], rated_load_n: 30, rating_basis: placeholder, description: "prop press-fit on the motor's manufacturer-supplied prop adapter; rating placeholder"}
   - {id: prop-l, parent: motor_l, child: prop_l, method: press-fit, location: [-62, -250, 0], rated_load_n: 30, rating_basis: placeholder, description: "prop press-fit on the motor's manufacturer-supplied prop adapter; rating placeholder"}
-  - {id: tilt-servo-r, parent: wing, child: tilt_servo_r, method: glued, location: [50, 300, 0], embed_ok: true, rated_load_n: 20, rating_basis: placeholder, description: "servo glued (epoxy) into a foam pocket in the wing next to the pivot block; drives the motor tilt via a ball-link pushrod (S12 a); crash path: the pushrod plastic ball link is the intended first weak point (pops off, snaps back on), the foam pocket is second; rating placeholder"}
-  - {id: tilt-servo-l, parent: wing, child: tilt_servo_l, method: glued, location: [50, -300, 0], embed_ok: true, rated_load_n: 20, rating_basis: placeholder, description: "servo glued (epoxy) into a foam pocket in the wing next to the pivot block; drives the motor tilt via a ball-link pushrod (S12 a); crash path: the pushrod plastic ball link is the intended first weak point (pops off, snaps back on), the foam pocket is second; rating placeholder"}
+  - {id: tilt-servo-r, parent: wing, child: tilt_servo_r, method: glued, location: [50, 300, -6.5], embed_ok: true, rated_load_n: 20, rating_basis: placeholder, description: "servo glued (epoxy) into a foam pocket in the wing next to the pivot block; drives the motor tilt via a ball-link pushrod (S12 a); crash path: the pushrod plastic ball link is the intended first weak point (pops off, snaps back on), the foam pocket is second; rating placeholder"}
+  - {id: tilt-servo-l, parent: wing, child: tilt_servo_l, method: glued, location: [50, -300, -6.5], embed_ok: true, rated_load_n: 20, rating_basis: placeholder, description: "servo glued (epoxy) into a foam pocket in the wing next to the pivot block; drives the motor tilt via a ball-link pushrod (S12 a); crash path: the pushrod plastic ball link is the intended first weak point (pops off, snaps back on), the foam pocket is second; rating placeholder"}
   - id: elevon-r
     description: "full-span tape hinge on the upper surface; rating placeholder"
     parent: wing
@@ -381,23 +383,23 @@ attachments:
     rated_load_n: 15
     rating_basis: placeholder
     articulation: {type: revolute, pivot: [220, -200, 0], axis: [0, 1, 0], range_deg: [-30, 30]}
-  - {id: elevon-servo-r, parent: wing, child: elevon_servo_r, method: glued, location: [125, 200, 0], embed_ok: true, rated_load_n: 20, rating_basis: placeholder, description: "servo glued (epoxy) into a foam pocket at x = 125; pushrod to the elevon horn; rating placeholder"}
-  - {id: elevon-servo-l, parent: wing, child: elevon_servo_l, method: glued, location: [125, -200, 0], embed_ok: true, rated_load_n: 20, rating_basis: placeholder, description: "servo glued (epoxy) into a foam pocket at x = 125; pushrod to the elevon horn; rating placeholder"}
+  - {id: elevon-servo-r, parent: wing, child: elevon_servo_r, method: glued, location: [125, 200, -6], embed_ok: true, rated_load_n: 20, rating_basis: placeholder, description: "servo glued (epoxy) into a foam pocket at x = 125; pushrod to the elevon horn; rating placeholder"}
+  - {id: elevon-servo-l, parent: wing, child: elevon_servo_l, method: glued, location: [125, -200, -6], embed_ok: true, rated_load_n: 20, rating_basis: placeholder, description: "servo glued (epoxy) into a foam pocket at x = 125; pushrod to the elevon horn; rating placeholder"}
   # esc-r: 5 N/cm PS x 26 mm pad (short side of esc_r 64 x 26 x 13 mm box) = 13 N, derived
-  - {id: esc-r, parent: wing, child: esc_r, method: tape, location: [40, 120, 0], embed_ok: true, rated_load_n: 13, rating_basis: derived, description: "tesa 4952 foam tape plus cable tie (tie not rated); rated from adhesion to PS 5 N/cm x 26 mm pad"}
+  - {id: esc-r, parent: wing, child: esc_r, method: tape, location: [40, 120, -3], embed_ok: true, rated_load_n: 13, rating_basis: derived, description: "tesa 4952 foam tape plus cable tie (tie not rated); rated from adhesion to PS 5 N/cm x 26 mm pad"}
   # esc-l: 5 N/cm PS x 26 mm pad (short side of esc_l 64 x 26 x 13 mm box) = 13 N, derived
-  - {id: esc-l, parent: wing, child: esc_l, method: tape, location: [40, -120, 0], embed_ok: true, rated_load_n: 13, rating_basis: derived, description: "tesa 4952 foam tape plus cable tie (tie not rated); rated from adhesion to PS 5 N/cm x 26 mm pad"}
-  - {id: battery-bay, parent: wing, child: battery, method: clamp, location: [45, 0, 0], embed_ok: true, rated_load_n: 80, rating_basis: placeholder, description: "2 x 20 mm hook-and-loop strap around the pack plus hook-and-loop pad; rating placeholder"}
+  - {id: esc-l, parent: wing, child: esc_l, method: tape, location: [40, -120, -3], embed_ok: true, rated_load_n: 13, rating_basis: derived, description: "tesa 4952 foam tape plus cable tie (tie not rated); rated from adhesion to PS 5 N/cm x 26 mm pad"}
+  - {id: battery-bay, parent: wing, child: battery, method: clamp, location: [45, 0, -5.5], embed_ok: true, rated_load_n: 80, rating_basis: placeholder, description: "2 x 20 mm hook-and-loop strap around the pack plus hook-and-loop pad; rating placeholder"}
   # fc-mount: 5 N/cm PS x 30 mm pad (shorter in-plane side of flight_controller box 30 x 45 x 13.5 mm; board mounted turned 90 deg to clear wing_spar) = 15 N, derived
-  - {id: fc-mount, parent: wing, child: flight_controller, method: tape, location: [130, 0, 0], embed_ok: true, rated_load_n: 15, rating_basis: derived, description: "tesa 4952 foam tape; rated from adhesion to PS 5 N/cm x 30 mm pad"}
+  - {id: fc-mount, parent: wing, child: flight_controller, method: tape, location: [130, 0, -6.75], embed_ok: true, rated_load_n: 15, rating_basis: derived, description: "tesa 4952 foam tape; rated from adhesion to PS 5 N/cm x 30 mm pad"}
   # receiver-mount: 5 N/cm PS x 15 mm pad (short side of receiver 25 x 15 x 6 mm box) = 7.5 N, derived
-  - {id: receiver-mount, parent: wing, child: receiver, method: tape, location: [30, -85, 0], embed_ok: true, rated_load_n: 7.5, rating_basis: derived, description: "tesa 4952 foam tape; rated from adhesion to PS 5 N/cm x 15 mm pad"}
+  - {id: receiver-mount, parent: wing, child: receiver, method: tape, location: [30, -85, -3], embed_ok: true, rated_load_n: 7.5, rating_basis: derived, description: "tesa 4952 foam tape; rated from adhesion to PS 5 N/cm x 15 mm pad"}
   # gps-mount: 5 N/cm PS x 51 mm pad (shorter in-plane side of gps 51 x 51 x 18.5 box) = 25.5 N, derived
-  - {id: gps-mount, parent: wing, child: gps, method: tape, location: [137, -120, 0], embed_ok: true, rated_load_n: 25.5, rating_basis: derived, description: "tesa 4952 foam tape; rated from adhesion to PS 5 N/cm x 51 mm pad"}
+  - {id: gps-mount, parent: wing, child: gps, method: tape, location: [137, -120, -6], embed_ok: true, rated_load_n: 25.5, rating_basis: derived, description: "tesa 4952 foam tape; rated from adhesion to PS 5 N/cm x 51 mm pad"}
   # airspeed-mount: 5 N/cm PS x 17 mm pad (shorter in-plane side of airspeed 25 x 17 x 13 mm box, S17) = 8.5 N, derived
-  - {id: airspeed-mount, parent: wing, child: airspeed, method: tape, location: [40, 85, 0], embed_ok: true, rated_load_n: 8.5, rating_basis: derived, description: "tesa 4952 foam tape; rated from adhesion to PS 5 N/cm x 17 mm pad"}
+  - {id: airspeed-mount, parent: wing, child: airspeed, method: tape, location: [40, 85, -6.5], embed_ok: true, rated_load_n: 8.5, rating_basis: derived, description: "tesa 4952 foam tape; rated from adhesion to PS 5 N/cm x 17 mm pad"}
   # Pitot: rear end in a foam channel cut into the leading edge (B45); embed_ok true, overlap about 28 % of its length inside the wing (about 18 % of its volume by R13's estimate; limit 35 %); rating placeholder, bench test on test-list.md.
-  - {id: pitot-mount, parent: wing, child: pitot, method: glued, location: [10, 85, 0], embed_ok: true, rated_load_n: 10, rating_basis: placeholder, description: "pitot tube glued into a foam channel cut into the leading edge; rating placeholder"}
+  - {id: pitot-mount, parent: wing, child: pitot, method: glued, location: [10, 71, 0], embed_ok: true, rated_load_n: 10, rating_basis: placeholder, description: "pitot tube glued into a foam channel cut into the leading edge; rating placeholder"}
   # Rating placeholder 80 N: not from source, below the drop peak (see the fin rows in test-list.md, targets regenerated from validate at the current mass), not checked. Bench test on test-list.md.
   - {id: fin-r, parent: wing, child: fin_r, method: slot-tab, location: [205, 400, 0], embed_ok: true, rated_load_n: 80, rating_basis: placeholder, description: "fin epoxied into a slot in the trailing edge; rating placeholder 80 N"}
   # Rating placeholder 80 N: not from source, below the drop peak (see the fin rows in test-list.md, targets regenerated from validate at the current mass), not checked. Bench test on test-list.md.
