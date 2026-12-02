@@ -4,8 +4,8 @@ Conductor: Opus (main session). Follows `standards/agents.md` v0.2 and `skills/a
 Status: **approved by the user 2026-12-01 ("I approve"); wave 1 running.**
 
 ## Request (user's words), task checklist
-- [ ] "okay, I see the 3D model, but this looks like a concept model, not an actual design with actual parts. There is no airfoil, the propellors are disks. Is this not a fully fledged concept?"
-- [ ] "yes lets do that, make a detailed design"
+- [x] (answered 2026-12-01: yes, concept level; the plan below makes it detailed) "okay, I see the 3D model, but this looks like a concept model, not an actual design with actual parts. There is no airfoil, the propellors are disks. Is this not a fully fledged concept?"
+- [ ] (in progress: wave 1 and wave 2 done; wave 3 wing next) "yes lets do that, make a detailed design"
 
 ## Goal
 Turn `designs/concept-b` from boxes and cylinders into real part geometry (one mesh per part, like concept A's 104 STLs), keeping every number sourced or marked and `plane validate` at 0 FAIL throughout:
@@ -63,6 +63,7 @@ AU5 auditor every 30-60 min of active running.
 | R16 | Reviewer | hard | Opus | wave 3 diff | `reviews/<date>-detailed-r16.md` | validators pasted; wing and fit judged |
 | R17 | Reviewer | hard | Opus | wave 4 diff | `reviews/<date>-detailed-r17.md` | validators pasted; scorecard |
 | AD2 | Advisor | hard | Opus | B49's two stopped runs (loop rule: two failed fixes) | report to conductor | names the fix (remove/modify/consolidate/add) for the yoke lug overlap and the yoke landing stress, and which role does it |
+| AU6 | Auditor | easy | Haiku | this plan, agent log | report to conductor | end of wave 3 and mid-wave if long |
 | AU5 | Auditor | easy | Haiku | this plan, agent log | report to conductor | stalls, loops, broken rules, dropped requests |
 
 ## Overrides
@@ -92,3 +93,6 @@ AU5 auditor every 30-60 min of active running.
 - R15: launched (wave 2 review).
 - R15 (opus): **accept with fixes**, nothing blocking (`reviews/2026-12-02-detailed-r15.md`). mesh/validate/baseline/pytest/citations pass; 8 STLs watertight; walls: yoke bore 4.5 mm, plate 7 mm, bore floor 1 mm, block seat 3 mm; yoke clears the block through ±60°; FEA loads representative and conservative but 1-2 elements through the walls, so SF 3.4 is "a pass with margin, not a value"; masses recomputed and match; loop rule handled correctly. Fixes: three stale text lines → B55. Later (not now): seat the near bearing + washer/stepped boss so the yoke doesn't rub the outer race; motor shaft/bolt holes; flared-lug fillet on a 5 mm plate after a finer-mesh check (~3 g/side); pin component only if a test disagrees; bearing-far carries 0 N in the model. Proposed criteria (need sources): min FEA elements through a wall; min printed wall. AU5 before wave 3.
 - B55 (text fixes) and AU5 (audit) launched in parallel (B55 edits designs/ text; AU5 is read-only).
+- B55 (haiku): **pass** (text only). Its diff filter flagged the `description:` block's continuation lines: a conductor brief error (the filter didn't allow for multi-line descriptions); conductor checked the diff: comments and description only. Validate 0 FAIL, FEA current.
+- AU5 (haiku): no stalls, no loops (B49 loop handled via AD2), all launches in the table with matching models, no overrides. **Process miss (conductor): audit schedule missed:** first audit about 4 h into active running against 30-60 min. From now: an audit at the end of each wave and mid-wave on long waves (AU6+). Checklist items now carry a status. agent_done rows are stamped at launch (known hook behaviour).
+- Wave 3: B50 (wing) launched.

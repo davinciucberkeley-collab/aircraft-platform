@@ -15,8 +15,8 @@ description: >
   Two-motor tailsitter flying wing, no tail. The motors tilt for thrust vectoring: each sits on a printed PETG pivot
   block (693ZZ bearings, ball-link pushrod, metal-gear servo) at the wing leading edge, and the two elevons cover
   roll and forward-flight pitch. Two fins at the trailing edge double as landing feet (sits nose-up).
-  Wing is hot-wired XPS foam on a carbon tube spar. The pushrod, bearings and bolts are not modelled; their mass is
-  a 3 g placeholder per side carried on the yoke (bearings are 1 g components). ArduPilot: Q_TAILSIT_ENABLE=1, Q_FRAME_CLASS=10, tilt servos SERVO functions 75 (left)
+  Wing is hot-wired XPS foam on a carbon tube spar. The pushrod and bolts are not modelled; the bearings are modelled
+  as components (693ZZ, placeholder size); their mass is a 3 g placeholder per side carried on the yoke (bearings are 1 g components). ArduPilot: Q_TAILSIT_ENABLE=1, Q_FRAME_CLASS=10, tilt servos SERVO functions 75 (left)
   and 76 (right), throttle 73/74 (S12 section b).
 lineage:
   derived_from: []
@@ -114,7 +114,7 @@ components:
   #   (placeholder - not from source: pin, screws, pushrod, ball links) carried on the yoke. Bearings are separate components, 1 g each (placeholder - not from source).
   # The old 35 g per-side figure (S12a A1 estimate of 25-45 g, a midpoint) is no longer used; the mass is built up from the parts.
   # Block spans y 275.5..291.5 (right; mirrored on the left), x -22..8 (touches the wing leading edge at x 0), z -15..15. The yoke plate sits at the motor rear
-  # face (x -22..-17) and its lug on y 267.5..274.5 (motor plate 7 mm deep, x -22..-15). Pivot at x -22, y 275.5 (the pivot line is unchanged, only moved along its own axis from y 267.5).
+  # face (x -22..-15 (7 mm plate, B54 fallback)) and its lug on y 267.5..274.5 (motor plate 7 mm deep, x -22..-15). Pivot at x -22, y 275.5 (the pivot line is unchanged, only moved along its own axis from y 267.5).
   - id: pivot_block_r
     type: structure
     description: "fixed printed PETG pivot block holding two 693ZZ bearing seats on the tilt axis; mesh from cad/shapes.yaml"

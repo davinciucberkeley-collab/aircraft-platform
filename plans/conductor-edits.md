@@ -51,3 +51,4 @@ The main session (conductor) may not edit core/, tests/, designs/, schema/ or .g
 | 2026-12-02 | designs/concept-b/baseline.json | Commit only: B49/B54; row added before the commit. |
 | 2026-12-02 | designs/concept-b/fea/pivot_block_r.json | Commit only: B49/B54; row added before the commit. |
 | 2026-12-02 | designs/concept-b/fea/pivot_block_l.json | Commit only: B49/B54; row added before the commit. |
+| 2026-12-02 | designs/concept-b/plane.yaml, test-list.md | Commit only: B55 text fixes (R15); row added before the commit. |

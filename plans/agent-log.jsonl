@@ -271,3 +271,7 @@
 {"ts": "2026-12-02T02:23:04+00:00", "event": "subagent_stop", "agent_id": "ae16105bad8be880a", "agent_type": "builder"}
 {"ts": "2026-12-02T02:23:29+00:00", "event": "agent_done", "step": "R15", "subagent_type": "reviewer", "model": "opus", "description": "R15 review wave 2 tilt mechanism", "plan": "plans/2026-12-01-concept-b-detailed.md", "usage": {}, "caller": "main"}
 {"ts": "2026-12-02T02:31:13+00:00", "event": "subagent_stop", "agent_id": "a9db8505d07dfeeeb", "agent_type": "reviewer"}
+{"ts": "2026-12-02T02:31:38+00:00", "event": "agent_done", "step": "AU5", "subagent_type": "auditor", "model": "haiku", "description": "AU5 audit detailed design run", "plan": "plans/2026-12-01-concept-b-detailed.md", "usage": {}, "caller": "main"}
+{"ts": "2026-12-02T02:31:38+00:00", "event": "agent_done", "step": "B55", "subagent_type": "builder", "model": "haiku", "description": "B55 R15 stale text fixes", "plan": "plans/2026-12-01-concept-b-detailed.md", "usage": {}, "caller": "main"}
+{"ts": "2026-12-02T02:32:14+00:00", "event": "subagent_stop", "agent_id": "a8373515218e0b14d", "agent_type": "builder"}
+{"ts": "2026-12-02T02:32:28+00:00", "event": "subagent_stop", "agent_id": "a59cc41ec794dee83", "agent_type": "auditor"}
