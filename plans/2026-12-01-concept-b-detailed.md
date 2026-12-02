@@ -61,6 +61,7 @@ AU5 auditor every 30-60 min of active running.
 | R15 | Reviewer | hard | Opus | wave 2 diff | `reviews/<date>-detailed-r15.md` | validators pasted; mechanism and FEA judged |
 | R16 | Reviewer | hard | Opus | wave 3 diff | `reviews/<date>-detailed-r16.md` | validators pasted; wing and fit judged |
 | R17 | Reviewer | hard | Opus | wave 4 diff | `reviews/<date>-detailed-r17.md` | validators pasted; scorecard |
+| AD2 | Advisor | hard | Opus | B49's two stopped runs (loop rule: two failed fixes) | report to conductor | names the fix (remove/modify/consolidate/add) for the yoke lug overlap and the yoke landing stress, and which role does it |
 | AU5 | Auditor | easy | Haiku | this plan, agent log | report to conductor | stalls, loops, broken rules, dropped requests |
 
 ## Overrides
@@ -81,3 +82,6 @@ AU5 auditor every 30-60 min of active running.
 - T11 (opus, briefing mode: no Agent tool): briefs B49 (yokes, pivot blocks, bearing seats, pin; new yoke_r/l + motor-mount-r/l joints), B50 (MH 78 wing loft + cut-outs; joint points moved to pocket floors; parts raised to keep 1 mm skin), B51 (fins/feet), B52 (motors, servos, GPS puck meshes; other bought parts keep boxes). Risks: B50 measured planform includes the elevons (≈ 258000 vs 220000 mm²), so the NP and static margin move; 693ZZ size unsourced (placeholder); yoke lug FEA unproven.
 - Conductor answers: Q1 new placeholder joints → baseline + test-list (legitimate, as for pitot-mount); Q2 no "remainder" mass: printed parts from volume × 1.27 g/cm³ (infill placeholder 100 %), hardware one explicit 5 g/side placeholder, total mass may change; Q3 fins stay laser-cut (conductor's brief error); Q4, Q5 agreed. Appended to B49 and B51.
 - B49: launched.
+- B49 run 1 (sonnet): yokes and pivot blocks built and meshed; FEA all PASS (yoke SF 29/56, block 7-15) but 4 FAIL: the tilt pivot sat in the empty bearing seat (block 4 mm from the pivot point). Conductor: model the 693ZZ bearings (not a shallower seat, which would half-seat them); bearings take 1 g each from the hardware placeholder.
+- B49 run 2 (sonnet): bearings added; placement FAILs fixed; 3 FAIL remain: T1.attachment_overlap tilt-r/l (yoke lug overlaps the near bearing by 1 mm) and T2.fea_strength yoke_r landing 13.78 MPa vs 12.6 (SF 0.91; yoke_l SF 1.06): supported through the bearing, the lug carries far more stress than as a box. **Loop rule (two failed fixes): conductor stops and calls an advisor (AD2) before a third fix** (R11's lesson). B49's own proposal: end the lug at y -1, thicker lug (r 6 → 7.5) and thicker motor plate (5 → 7 mm).
+- AD2: launched (read-only).
