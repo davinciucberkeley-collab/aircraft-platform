@@ -99,14 +99,14 @@ components:
   # Box 23 x 24 x 12: laid flat, 12 mm vertical (D2, user 2026-12-02); box placeholder - not from source. Position in wing bay at y = +-200: placeholder.
   - id: elevon_servo_r
     type: servo
-    geometry: {box: {size: [23, 24, 12]}}
-    position: [125, 200, 0]
+    geometry: {mesh: {file: meshes/elevon_servo_r.stl}}
+    position: [0, 0, 0]
     mass_g: 12
     manufacturing: {method: purchased, part_number: "EMAX ES08MD II 12 g digital metal-gear servo (needs servo rail <= 6.0 V)"}
   - id: elevon_servo_l
     type: servo
-    geometry: {box: {size: [23, 24, 12]}}
-    position: [125, -200, 0]
+    geometry: {mesh: {file: meshes/elevon_servo_l.stl}}
+    position: [0, 0, 0]
     mass_g: 12
     manufacturing: {method: purchased, part_number: "EMAX ES08MD II 12 g digital metal-gear servo (needs servo rail <= 6.0 V)"}
 
@@ -187,15 +187,15 @@ components:
   # Body cylinder radius 17.5 x length 40: placeholder - not from source. Motors at y = +-250 (B20 brief), at the leading edge.
   - id: motor_r
     type: motor
-    geometry: {cylinder: {radius: 17.5, length: 40, axis: x}}
-    position: [-42, 250, 0]
+    geometry: {mesh: {file: meshes/motor_r.stl}}
+    position: [0, 0, 0]
     mass_g: 141
     manufacturing: {method: purchased, part_number: "Cobra C-3510/20 Kv1000"}
     propulsion: {max_thrust_n: 13.34, axis: [-1, 0, 0], role: both}
   - id: motor_l
     type: motor
-    geometry: {cylinder: {radius: 17.5, length: 40, axis: x}}
-    position: [-42, -250, 0]
+    geometry: {mesh: {file: meshes/motor_l.stl}}
+    position: [0, 0, 0]
     mass_g: 141
     manufacturing: {method: purchased, part_number: "Cobra C-3510/20 Kv1000"}
     propulsion: {max_thrust_n: 13.34, axis: [-1, 0, 0], role: both}
@@ -221,14 +221,14 @@ components:
   # Torque at 6 V is not published on the page, so the tilt torque is unverified (bench test in test-list.md). Box 23 x 12 x 24: placeholder - not from source (page gives no dimensions).
   - id: tilt_servo_r
     type: servo
-    geometry: {box: {size: [23, 12, 24]}}
-    position: [50, 300, 5.5]
+    geometry: {mesh: {file: meshes/tilt_servo_r.stl}}
+    position: [0, 0, 0]
     mass_g: 12
     manufacturing: {method: purchased, part_number: "EMAX ES3059MD 12 g metal-gear digital servo"}
   - id: tilt_servo_l
     type: servo
-    geometry: {box: {size: [23, 12, 24]}}
-    position: [50, -300, 5.5]
+    geometry: {mesh: {file: meshes/tilt_servo_l.stl}}
+    position: [0, 0, 0]
     mass_g: 12
     manufacturing: {method: purchased, part_number: "EMAX ES3059MD 12 g metal-gear digital servo"}
 
@@ -283,8 +283,8 @@ components:
   # Position x 111.5..162.5, y -145.5..-94.5: behind the spar (x 100..110), clear of esc_l (x 8..72) and elevon_servo_l (y -206..-194).  # Airfoil check (MH 78): bottom of the unit at z -6.0 (centre z 3.25), so it sits in a recess and protrudes above the top skin for sky view (allowed).
   - id: gps
     type: other
-    geometry: {box: {size: [51, 51, 18.5]}}
-    position: [137, -120, 3.25]
+    geometry: {mesh: {file: meshes/gps.stl}}
+    position: [0, 0, 0]
     mass_g: 36.8
     manufacturing: {method: purchased, part_number: "Holybro M10 GPS V2"}
   # Airspeed: Holybro I2C digital airspeed sensor, MS5525DSO variant, on an I2C port of the Kakute H7 Wing (S17; https://holybro.com/products/digital-air-speed-sensor-standard, via S15).

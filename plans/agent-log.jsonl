@@ -288,3 +288,7 @@
 {"ts": "2026-12-02T02:48:39+00:00", "event": "agent_done", "step": "B51", "subagent_type": "builder", "model": "haiku", "description": "B51 fins and feet meshes", "plan": "plans/2026-12-01-concept-b-detailed.md", "usage": {}, "caller": "main"}
 {"ts": "2026-12-02T02:50:46+00:00", "event": "subagent_stop", "agent_id": "aea98b80295bd5a5e", "agent_type": "builder"}
 {"ts": "2026-12-02T02:52:19+00:00", "event": "subagent_stop", "agent_id": "aea98b80295bd5a5e", "agent_type": "builder"}
+{"ts": "2026-12-02T02:52:33+00:00", "event": "bash_write_violation", "caller": "main session", "files": ["designs/concept-b/meshes/fin_l.stl", "designs/concept-b/meshes/fin_r.stl"]}
+{"ts": "2026-12-02T02:52:33+00:00", "event": "agent_done", "step": "B52", "subagent_type": "builder", "model": "haiku", "description": "B52 bought-part shapes", "plan": "plans/2026-12-01-concept-b-detailed.md", "usage": {}, "caller": "main"}
+{"ts": "2026-12-02T02:53:48+00:00", "event": "subagent_stop", "agent_id": "a658877dca7f71497", "agent_type": "builder"}
+{"ts": "2026-12-02T02:55:50+00:00", "event": "subagent_stop", "agent_id": "a658877dca7f71497", "agent_type": "builder"}

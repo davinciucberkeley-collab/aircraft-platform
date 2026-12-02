@@ -57,3 +57,26 @@ The main session (conductor) may not edit core/, tests/, designs/, schema/ or .g
 | 2026-12-02 | designs/concept-b (B56 wing cut fixes: shapes.yaml, plane.yaml comment, test-list.md, meshes/wing.stl, fea/) | Commit only: B56 (R16); row added before its commit. |
 | 2026-12-02 | designs/concept-b/meshes/fin_r.stl, fin_l.stl (+ shapes.yaml, plane.yaml, test-list.md, fea/) | Commit only: B51 (laser-cut fins as meshes); row added before the commit. |
 | 2026-12-02 | designs/concept-b (B52: shapes.yaml, plane.yaml, meshes/ for motors, servos, GPS; fea/, test-list.md, README.md) | Commit only: B52; row added before its commit. |
+| 2026-12-02 | designs/concept-b/meshes/fin_r.stl | Commit only: B51 (fins). Per-file row added after commit aba94a1, where a combined row didn't match the gate (conductor process miss, logged in the plan). |
+| 2026-12-02 | designs/concept-b/meshes/fin_l.stl | Commit only: B51 (fins). Per-file row added after commit aba94a1, where a combined row didn't match the gate (conductor process miss, logged in the plan). |
+| 2026-12-02 | designs/concept-b/cad/shapes.yaml | Commit only: B52 (bought-part shapes); row added before the commit. |
+| 2026-12-02 | designs/concept-b/fea/pivot_block_l.json | Commit only: B52 (bought-part shapes); row added before the commit. |
+| 2026-12-02 | designs/concept-b/fea/pivot_block_r.json | Commit only: B52 (bought-part shapes); row added before the commit. |
+| 2026-12-02 | designs/concept-b/fea/yoke_l.json | Commit only: B52 (bought-part shapes); row added before the commit. |
+| 2026-12-02 | designs/concept-b/fea/yoke_r.json | Commit only: B52 (bought-part shapes); row added before the commit. |
+| 2026-12-02 | designs/concept-b/plane.yaml | Commit only: B52 (bought-part shapes); row added before the commit. |
+| 2026-12-02 | designs/concept-b/test-list.md | Commit only: B52 (bought-part shapes); row added before the commit. |
+| 2026-12-02 | designs/concept-b/meshes/elevon_servo_l.stl | Commit only: B52 (bought-part shapes); row added before the commit. |
+| 2026-12-02 | designs/concept-b/meshes/elevon_servo_r.stl | Commit only: B52 (bought-part shapes); row added before the commit. |
+| 2026-12-02 | designs/concept-b/meshes/gps.stl | Commit only: B52 (bought-part shapes); row added before the commit. |
+| 2026-12-02 | designs/concept-b/meshes/motor_l.stl | Commit only: B52 (bought-part shapes); row added before the commit. |
+| 2026-12-02 | designs/concept-b/meshes/motor_r.stl | Commit only: B52 (bought-part shapes); row added before the commit. |
+| 2026-12-02 | designs/concept-b/meshes/tilt_servo_l.stl | Commit only: B52 (bought-part shapes); row added before the commit. |
+| 2026-12-02 | designs/concept-b/meshes/tilt_servo_r.stl | Commit only: B52 (bought-part shapes); row added before the commit. |
+| 2026-12-02 | designs/concept-b/meshes/elevon_servo_l.stl | Commit only: B52 (new mesh); row added before the commit. |
+| 2026-12-02 | designs/concept-b/meshes/elevon_servo_r.stl | Commit only: B52 (new mesh); row added before the commit. |
+| 2026-12-02 | designs/concept-b/meshes/gps.stl | Commit only: B52 (new mesh); row added before the commit. |
+| 2026-12-02 | designs/concept-b/meshes/motor_l.stl | Commit only: B52 (new mesh); row added before the commit. |
+| 2026-12-02 | designs/concept-b/meshes/motor_r.stl | Commit only: B52 (new mesh); row added before the commit. |
+| 2026-12-02 | designs/concept-b/meshes/tilt_servo_l.stl | Commit only: B52 (new mesh); row added before the commit. |
+| 2026-12-02 | designs/concept-b/meshes/tilt_servo_r.stl | Commit only: B52 (new mesh); row added before the commit. |

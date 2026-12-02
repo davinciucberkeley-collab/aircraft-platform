@@ -111,3 +111,39 @@ parts:
     bodies:
       # mirror of fin_r about y = 0; size placeholder - not from source
       - {kind: prism, axis: Y, offset: -3.3, depth: 6.6, loops: [[[190, -120], [300, -120], [300, 120], [190, 120]]]}
+  # Bought-part shapes (B52, shape only; masses stay in plane.yaml). Placement lives here; plane.yaml gives these components position [0, 0, 0].
+  # Battery, FC, ESCs, airspeed and pitot keep their plane.yaml boxes (sourced sizes are those boxes).
+  motor_r:                       # Cobra C-3510/20; can r 17.5 x 40 (placeholder), shaft r 2.5 x 11 (placeholder)
+    position: [-42, 250, 0]
+    bodies:
+      - {kind: revolve, axis: X, center: [0, 0, 0], profile: [[-20, 0], [-20, 17.5], [20, 17.5], [20, 0]]}
+      - {kind: revolve, axis: X, center: [0, 0, 0], profile: [[-30, 0], [-30, 2.5], [-19, 2.5], [-19, 0]]}
+  motor_l:                       # mirror of motor_r (y negated); dimensions placeholder - not from source
+    position: [-42, -250, 0]
+    bodies:
+      - {kind: revolve, axis: X, center: [0, 0, 0], profile: [[-20, 0], [-20, 17.5], [20, 17.5], [20, 0]]}
+      - {kind: revolve, axis: X, center: [0, 0, 0], profile: [[-30, 0], [-30, 2.5], [-19, 2.5], [-19, 0]]}
+  tilt_servo_r:                  # upright, body 23 x 12 x 24 (placeholder); tabs 4.5 x 12 x 2 at 4 mm below the top
+    position: [50, 300, 5.5]
+    bodies:
+      - {kind: prism, axis: Z, offset: -12, depth: 24, loops: [[[-11.5, -6], [11.5, -6], [11.5, 6], [-11.5, 6]]]}
+      - {kind: prism, axis: Z, offset: 6, depth: 2, loops: [[[-16, -6], [16, -6], [16, 6], [-16, 6]]]}
+  tilt_servo_l:                  # mirror of tilt_servo_r (y negated); dimensions placeholder - not from source
+    position: [50, -300, 5.5]
+    bodies:
+      - {kind: prism, axis: Z, offset: -12, depth: 24, loops: [[[-11.5, -6], [11.5, -6], [11.5, 6], [-11.5, 6]]]}
+      - {kind: prism, axis: Z, offset: 6, depth: 2, loops: [[[-16, -6], [16, -6], [16, 6], [-16, 6]]]}
+  elevon_servo_r:                # flat (D2): body 23 x 24 x 12 (placeholder); tabs 2 x 12 at 4 mm from the outboard end, tab span x +-14 (B52 fix: was +-16, clipped wing_spar r5 at x 105; placeholder - not from source)
+    position: [125, 200, 0]
+    bodies:
+      - {kind: prism, axis: Z, offset: -6, depth: 12, loops: [[[-11.5, -12], [11.5, -12], [11.5, 12], [-11.5, 12]]]}
+      - {kind: prism, axis: Z, offset: -6, depth: 12, loops: [[[-14, 6], [14, 6], [14, 8], [-14, 8]]]}
+  elevon_servo_l:                # flat (D2), mirror of elevon_servo_r; tabs at the outboard end (y -8..-6); dimensions placeholder - not from source; tab span x +-14 (placeholder - not from source)
+    position: [125, -200, 0]
+    bodies:
+      - {kind: prism, axis: Z, offset: -6, depth: 12, loops: [[[-11.5, -12], [11.5, -12], [11.5, 12], [-11.5, 12]]]}
+      - {kind: prism, axis: Z, offset: -6, depth: 12, loops: [[[-14, -8], [14, -8], [14, -6], [-14, -6]]]}
+  gps:                           # Holybro M10 GPS V2 puck, phi 51 x 18.5 (sourced)
+    position: [137, -120, 3.25]
+    bodies:
+      - {kind: revolve, axis: Z, center: [0, 0, 0], profile: [[-9.25, 0], [-9.25, 25.5], [9.25, 25.5], [9.25, 0]]}
