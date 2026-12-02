@@ -80,3 +80,4 @@ The main session (conductor) may not edit core/, tests/, designs/, schema/ or .g
 | 2026-12-02 | designs/concept-b/meshes/motor_r.stl | Commit only: B52 (new mesh); row added before the commit. |
 | 2026-12-02 | designs/concept-b/meshes/tilt_servo_l.stl | Commit only: B52 (new mesh); row added before the commit. |
 | 2026-12-02 | designs/concept-b/meshes/tilt_servo_r.stl | Commit only: B52 (new mesh); row added before the commit. |
+| 2026-12-02 | designs/concept-b/README.md | Commit only: B53 (detailed-design README); row added before its commit. |

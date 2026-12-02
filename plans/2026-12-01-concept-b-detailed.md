@@ -109,3 +109,4 @@ AU5 auditor every 30-60 min of active running.
 - **Process miss (conductor):** the B51 commit used one combined conductor-edits row for two mesh files; the gate matches per path, so the hook flagged the commit. Per-file rows added afterwards; from now one row per file.
 - B52 (haiku): motors, tilt and elevon servos, GPS as real shapes (masses unchanged). Stopped once: elevon-servo tabs (x ±16) clipped the spar by 8 mm³ each; the tab span is a placeholder (no opened page gives servo dimensions), so conductor allowed the trim to ±14 (marked placeholder). **Pass:** 124 PASS / 46 SKIP / 0 FAIL; FEA all PASS; baseline check exit 0 (unchanged); test-list regenerated; 1121 g, SM 12.2 %, stall 9.8 m/s.
 - B53 (final consolidation: README for the detailed design) and R17 next.
+- B53: brief written (README only; fresh mesh/validate/baseline); launched.
