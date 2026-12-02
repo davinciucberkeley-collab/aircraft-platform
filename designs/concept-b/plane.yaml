@@ -54,14 +54,14 @@ components:
   # Planform: the equal-area rectangle of the wing plus the elevons, as the planform check measures it (leading edge to elevon trailing edge, about 220 x 1000 + 2 x 50 x 380 = 258000 mm2),
   # so root_chord = tip_chord = 258 (258 x 1000 = 258000 mm2) before B56.
   # B56: root_chord = tip_chord = 255.3 (255300 mm2) to match the measured wing outline (255320 mm2); the pivot-block pockets remove ~676 mm2 of leading edge, B56.
-  # mass 233 g: placeholder - not from source (hot-wired XPS plus skin); 180 g x 220/170 = 233 g, scaled with area, B21-3. No XPS density source in knowledge/, so the mass is not recomputed from the mesh.
+  # foam core mass = mesh volume 4059812 mm³ × 40 kg/m³ = 162 g (Depron extruded polystyrene datasheet via S22, used as the XPS proxy, conservative end); covering/tape/glue not included (placeholder: none modelled).
   - id: wing
     type: wing
     description: Hot-wired XPS foam flying wing, MH 78 airfoil, carbon tube spar
     geometry: {mesh: {file: meshes/wing.stl}}
     planform: {lifting_surface: {span: 1000, root_chord: 255.3, tip_chord: 255.3, sweep_le_deg: 0, dihedral_deg: 0, mirrored: true, airfoil: "MH 78"}, origin: [0, 0, 0]}
     position: [0, 0, 0]
-    mass_g: 233
+    mass_g: 162
     material: xps-foam
     manufacturing: {method: hotwire-foam}
 

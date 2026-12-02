@@ -307,3 +307,6 @@
 {"ts": "2026-12-02T18:32:55+00:00", "event": "subagent_stop", "agent_id": "a927fb3d7a4586e5e", "agent_type": "scout"}
 {"ts": "2026-12-02T18:33:03+00:00", "event": "subagent_stop", "agent_id": "ab3b186f284bbe604", "agent_type": ""}
 {"ts": "2026-12-02T18:33:31+00:00", "event": "subagent_stop", "agent_id": "af9b913448d86adb9", "agent_type": "scout"}
+{"ts": "2026-12-02T18:34:08+00:00", "event": "agent_done", "step": "B58", "subagent_type": "builder", "model": "haiku", "description": "B58 wing mass from foam density", "plan": "plans/2026-12-02-concept-b-gaps.md", "usage": {}, "caller": "main"}
+{"ts": "2026-12-02T18:34:21+00:00", "event": "subagent_stop", "agent_id": "a46a654ee9e9cdb4f", "agent_type": ""}
+{"ts": "2026-12-02T18:37:35+00:00", "event": "subagent_stop", "agent_id": "a61681f40aa984d9b", "agent_type": "builder"}

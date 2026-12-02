@@ -2,28 +2,28 @@
 
 ## What it is
 
-A tilt-rotor tailsitter flying wing for the DBF requirements: current design mass 1121 g (MTOW requirement 1470 g), cruise 17 m/s, stall at or below 13.08 m/s. It is modelled on the TU Delft TRE tailsitter (arXiv 2503.02158). It uses no concept A parts (user decision D4). Two motors sit at the leading edge on tilting pivot blocks, two elevons give roll and pitch, and two trailing-edge fins double as landing feet.
+A tilt-rotor tailsitter flying wing for the DBF requirements: current design mass 1050 g (MTOW requirement 1470 g), cruise 17 m/s, stall at or below 13.08 m/s. It is modelled on the TU Delft TRE tailsitter (arXiv 2503.02158). It uses no concept A parts (user decision D4). Two motors sit at the leading edge on tilting pivot blocks, two elevons give roll and pitch, and two trailing-edge fins double as landing feet.
 
 Sources: [plan](../../plans/2026-11-30-new-plane.md), [winged VTOL concept](../../knowledge/approaches/winged-vtol-concept.md), [tiltrotor tailsitter mechanism](../../knowledge/approaches/tiltrotor-tailsitter-mechanism.md).
 
 ## Status
 
-Fresh run (B57, 2026-12-02): `plane validate designs/concept-b --tier all --format json`. Result: 124 PASS, 46 SKIP, 0 FAIL. `accepted` is false, so `plane validate` exits 1. The 46 SKIPs are the known ones in `designs/concept-b/baseline.json`.
+Fresh run (B58, 2026-12-02): `plane validate designs/concept-b --tier all --format json`. Result: 124 PASS, 46 SKIP, 0 FAIL. `accepted` is false, so `plane validate` exits 1. The 46 SKIPs are the known ones in `designs/concept-b/baseline.json`.
 
 | Item | Result |
 |---|---|
 | Counts | 124 PASS / 46 SKIP / 0 FAIL |
-| Mass (T3.mass) | 1121 g vs MTOW 1470 g: PASS |
-| Hover T/W (T3.hover_tw) | 2.43 (minimum 1.5): PASS |
-| Stall (T3.stall) | 9.8 m/s at 43.9 g/dm^2 (requirement at most 13.08 m/s): PASS |
-| Static margin (T3.static_margin) | 12.0% MAC (target 5% to 15%): PASS |
+| Mass (T3.mass) | 1050 g vs MTOW 1470 g: PASS |
+| Hover T/W (T3.hover_tw) | 2.59 (minimum 1.5): PASS |
+| Stall (T3.stall) | 9.5 m/s at 41.1 g/dm^2 (requirement at most 13.08 m/s): PASS |
+| Static margin (T3.static_margin) | 13.1% MAC, CG x 43 mm (target 5% to 15%): PASS |
 | Lateral CG (T3.lateral_cg) | 0.2% of span offset (limit 2%): PASS |
 | Hover moment (T2.hover_moment) | 0.08 N m: PASS |
 | Drop test (T2.sim_drop_loads) | 6 PASS (ESCs, flight controller, receiver, GPS and airspeed mounts). 23 SKIP, one per joint, because the joint rating is a placeholder. |
 | Joint loads (T2.joint_load) | 6 PASS (the same six mounts). 23 SKIP, one per joint, because the joint rating is a placeholder. |
 | FEA, pivot blocks (T2.fea_strength) | Landing SF 19.9 to 23.3; thrust SF 4.0 (right) and 5.8 (left): PASS. Minimum SF for the printed pivot block: 4.0 (thrust). |
 | FEA, yokes (T2.fea_strength) | 7 mm motor plate. Landing SF 3.5 (right) and 3.4 (left); thrust SF 5.7 and 6.2: PASS. Minimum SF for the printed yoke: 3.4 (landing, left). The yoke landing SF was 0.85 and 0.88 at 5 mm, so the plate was made 7 mm deep (fallback in AD2). |
-| Part 107 mass (T5.part107_mass) | 1121 g vs 24947 g: PASS |
+| Part 107 mass (T5.part107_mass) | 1050 g vs 24947 g: PASS |
 
 Not accepted until the bench tests in [test-list.md](test-list.md) are entered as sourced ratings.
 
@@ -48,7 +48,7 @@ Not accepted until the bench tests in [test-list.md](test-list.md) are entered a
 | Elevon servos, 2 x EMAX ES08MD II | 12 each | Sourced: ELV retailer listing |
 | Flight controller, Holybro Kakute H7 Wing | 28 | Sourced: [ArduPilot](https://ardupilot.org/plane/docs/common-kakuteh7wing.html) |
 | ESCs, 2 x Cobra 40 A | 48.4 each | Sourced: [Cobra 40 A](https://www.cobramotorsusa.com/esc-40amp.html) |
-| Wing, hot-wired XPS | 233 | Placeholder |
+| Wing, hot-wired XPS (foam core = mesh volume x 40 kg/m^3, Depron/XPS proxy via S22) | 162 | Sourced density, mesh volume (4059812 mm^3) |
 | Carbon tube spar | 25 | Placeholder |
 | Pivot blocks, 2 x printed PETG | 35 each | Placeholder |
 | Elevons, 2 x XPS | 18 each | Placeholder |
@@ -65,7 +65,7 @@ Sources, sizes and placement reasons: see the comments in plane.yaml and knowled
 Every value still marked "placeholder - not from source" (or `rating_basis: placeholder`) in `plane.yaml` falls in one of the groups below. Each line says what is still a placeholder and what would replace it. The receiver mass still needs a maker site, so it is weighed by hand.
 
 - **Part shapes:** dimensions in `cad/shapes.yaml` are placeholders unless noted: motor can and shaft, motor shaft, servo bodies and tabs (elevon tab span trimmed to ±14 mm to clear the spar, B52), fins, yoke and pivot-block shapes, pin, 693ZZ bearing and seat dimensions. The motor can is sourced (OD 43, body 36 mm, R17). List them with `grep -n -i placeholder designs/concept-b/cad/shapes.yaml`.
-- **Materials:** XPS density and carbon tube diameter and density. Wing mass 233 g has no sourced XPS density, so it is scaled from area and not recomputed from the mesh. Replace with a supplier datasheet or a weighed offcut.
+- **Materials:** XPS density and carbon tube diameter and density. Wing mass 162 g is the mesh volume times 40 kg/m^3 (Depron XPS datasheet via S22, the conservative end). It is a proxy, not a weighed part. Replace with a supplier datasheet or a weighed offcut.
 - **Printed parts:** infill is 100 % placeholder (pivot blocks and yokes; PETG density 1.27 g/cm^3 is sourced). Replace with a print setting from the printer.
 - **Bearings:** 693ZZ dimensions (OD 8, ID 3, 4 mm wide) are from the S12a build list, not a datasheet; each bearing is 1 g. Replace by weighing and measuring the purchased bearings.
 - **Hardware:** 3 g per side on the yoke (pin, screws, pushrod, ball links). Replace by weighing the built parts.
@@ -75,7 +75,7 @@ Every value still marked "placeholder - not from source" (or `rating_basis: plac
 - **Airspeed and pitot:** airspeed box is real size (25 x 17 x 13 mm, S17); pitot rating and derived mass (20.9 g). Weigh them.
 - **Tilt servos:** box (23 x 12 x 24). Mass and model are sourced (ES3059MD); torque at 6 V is not published, so test it.
 - **Elevon servos:** box (23 x 24 x 12) laid flat at x = 125 and y = +-200, 12 mm vertical (glued into a foam pocket; pushrod to the elevon horn). Replace by measuring the purchased servo; position follows the wing bay layout.
-- **Wing and spar:** wing mass (233 g), spar geometry, spar position (x = 105), spar mass (25 g) and tube part number. The airfoil is MH 78 (UIUC Selig coordinates, 14.45 % thick), so it is not a placeholder. Replace the wing mass by weighing the hot-wired wing; weigh the purchased tube, and fix the position from the spar bay.
+- **Wing and spar:** wing mass (162 g), spar geometry, spar position (x = 105), spar mass (25 g) and tube part number. The airfoil is MH 78 (UIUC Selig coordinates, 14.45 % thick), so it is not a placeholder. Replace the wing mass by weighing the hot-wired wing; weigh the purchased tube, and fix the position from the spar bay.
 - **Elevons:** chord, span, thickness ratio (0.2), flat airfoil and mass (18 g, includes balance). Replace with a design decision, then weigh the hot-wired parts.
 - **Pivot blocks:** mass (35 g) and box (30 x 24 x 30). Replace by weighing the printed block; the print size is a decision.
 - **Motors and props:** motor shaft (radius 2.5, length 11) and prop disc thickness (10 mm) are placeholders. The motor can (OD 43, body 36 mm) is from the Cobra page (R17). Replace the shaft and prop disc by measuring the Cobra C-3510/20. Prop mass is sourced (11.9 g).

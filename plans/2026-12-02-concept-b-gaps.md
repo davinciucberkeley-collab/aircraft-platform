@@ -6,7 +6,7 @@ Conductor: Opus (main session). Follows `standards/agents.md` v0.2. Continues `p
 - [ ] "yes do both, first update the report then keep working" (after: "update your shared report page … or start on the fin-joint gap next?")
   - [x] Report page updated (same link, version 3).
   - [ ] Fin-joint gap (R17 gap 1)
-  - [ ] Mass basis: wing and fin material densities (R17 gap 2)
+  - [ ] Mass basis: wing and fin material densities (R17 gap 2): wing done (B58); fins wait on the user's material
   - [ ] Finer yoke FEA mesh / convergence (R17 gap 3): later unit, after 1-2
 
 ## Problem
@@ -46,3 +46,5 @@ Wave 1: S21 and S22 in parallel → conductor decision → wave 2: B58 (wing fin
 - S21 (haiku): only 2 relevant opened sources: Flite Test plate-sandwich clamp for wire undercarriage (claimed months of hard landings, no numbers) and the ArduPilot box-kite tailsitter's butt-glued foamboard with doubler (hover hops, no landing data). No source gives a foam fin-root load or mass: the fin joint is an engineering call, not something to copy.
 - S22 (haiku): sourced only Depron extruded polystyrene sheet 40 kg/m³ (3 mm) / 33 kg/m³ (6 mm) (datasheet PDF via RCGroups) and a claimed 28-45 kg/m³ for XPS; the 233 g wing placeholder implies 58 kg/m³ (high); no fin material density found (manufacturer sites 403).
 - D1 (conductor): (a) wing mass from the sourced Depron density as the XPS proxy, 40 kg/m³ (the higher, conservative value) × wing volume → B58 now; (b) fin joint: tie the fin root into the carbon spar instead of the thin trailing-edge foam (extend the fin root as a tab through a slot to the spar, epoxied) → needs the fin material: asked the user what sheet their laser cutter uses (no sourced density found); B59 after the answer.
+- B58 (haiku): **pass.** Wing mass 233 → 162 g (mesh volume 4.06e6 mm³ × 40 kg/m³, Depron datasheet as the XPS proxy; covering/tape not included); total 1121 → 1050 g; CG x 46 → 43; SM 12.0 → 13.1 %; stall 9.8 → 9.5 m/s; hover T/W 2.43 → 2.59; FEA all PASS; validate 124 / 46 / 0 (conductor verified); baseline unchanged; test-list regenerated at 1050 g; README updated.
+- Waiting on the user's fin material answer for B59.
