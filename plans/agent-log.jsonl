@@ -259,3 +259,5 @@
 {"ts": "2026-12-01T23:15:01+00:00", "event": "subagent_stop", "agent_id": "a2451720486e21e8b", "agent_type": ""}
 {"ts": "2026-12-01T23:18:45+00:00", "event": "subagent_stop", "agent_id": "ad9a9d4f7297e2dc2", "agent_type": "builder"}
 {"ts": "2026-12-01T23:19:04+00:00", "event": "subagent_stop", "agent_id": "a4deaa420bbdafc43", "agent_type": ""}
+{"ts": "2026-12-02T02:02:23+00:00", "event": "agent_done", "step": "T11", "subagent_type": "tactician", "model": "opus", "description": "T11 detailed part shape briefs", "plan": "plans/2026-12-01-concept-b-detailed.md", "usage": {}, "caller": "main"}
+{"ts": "2026-12-02T02:11:50+00:00", "event": "subagent_stop", "agent_id": "a544e975727d99141", "agent_type": "tactician"}
