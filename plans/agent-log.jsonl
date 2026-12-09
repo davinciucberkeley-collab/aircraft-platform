@@ -353,3 +353,6 @@
 {"ts": "2026-12-09T19:51:26+00:00", "event": "agent_done", "step": "B64", "subagent_type": "builder", "model": "sonnet", "description": "B64 convergence maths fix", "plan": "plans/2026-12-02-concept-b-gaps.md", "usage": {}, "caller": "main"}
 {"ts": "2026-12-09T19:51:35+00:00", "event": "subagent_stop", "agent_id": "a311317a4d7cc016b", "agent_type": ""}
 {"ts": "2026-12-09T20:13:23+00:00", "event": "subagent_stop", "agent_id": "aed1e9a4a6e57d026", "agent_type": "builder"}
+{"ts": "2026-12-09T20:19:16+00:00", "event": "agent_done", "step": "B65", "subagent_type": "builder", "model": "sonnet", "description": "B65 yoke pin through-bore", "plan": "plans/2026-12-02-concept-b-gaps.md", "usage": {}, "caller": "main"}
+{"ts": "2026-12-09T20:19:28+00:00", "event": "subagent_stop", "agent_id": "a8a14cf93d9c03501", "agent_type": ""}
+{"ts": "2026-12-09T20:22:39+00:00", "event": "subagent_stop", "agent_id": "a2e5850c7c048b7e0", "agent_type": "builder"}

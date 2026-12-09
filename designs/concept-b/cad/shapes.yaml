@@ -18,8 +18,8 @@ parts:
       # pin lug on the pivot line, outboard of the motor (motor y <= 267.5): r 6, body y 267.5..275.5
       - {kind: revolve, axis: Y, center: [0, 0, 0], profile: [[-8, 0], [-8, 6], [-1, 6], [-1, 0]]}
     cuts:
-      # 3 mm steel pin pressed into the lug
-      - {kind: revolve, axis: Y, center: [0, 0, 0], profile: [[-7, 0], [-7, 1.5], [1, 1.5], [1, 0]]}
+      # 3 mm steel pin pressed through the lug (through-bore, B65: removes the blind-bore floor singularity, R19)
+      - {kind: revolve, axis: Y, center: [0, 0, 0], profile: [[-9, 0], [-9, 1.5], [1, 1.5], [1, 0]]}
   yoke_l:
     position: [-22, -275.5, 0]
     rotation_deg: [180, 0, 0]
@@ -27,7 +27,7 @@ parts:
       - {kind: prism, axis: X, offset: 0, depth: 7, loops: [[[-43, -17.5], [-1, -17.5], [-1, 17.5], [-43, 17.5]]]}
       - {kind: revolve, axis: Y, center: [0, 0, 0], profile: [[-8, 0], [-8, 6], [-1, 6], [-1, 0]]}
     cuts:
-      - {kind: revolve, axis: Y, center: [0, 0, 0], profile: [[-7, 0], [-7, 1.5], [1, 1.5], [1, 0]]}
+      - {kind: revolve, axis: Y, center: [0, 0, 0], profile: [[-9, 0], [-9, 1.5], [1, 1.5], [1, 0]]}
   pivot_block_r:
     position: [-22, 275.5, 0]
     bodies:

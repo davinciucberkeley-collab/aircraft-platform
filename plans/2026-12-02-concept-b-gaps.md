@@ -43,6 +43,7 @@ Wave 1: S21 and S22 in parallel → conductor decision → wave 2: B58 (wing fin
 | B63 | Builder | hard | Sonnet (stopped: cause found, fix deferred, D4) | brief `.../briefs/B63.md`: FEA meshing reproducible (R19 high) | opencae_runner.py/fea.py fix + test; FEA reruns if meshes change | repeat runs identical; suite green; FEA all PASS; baseline exit 0 |
 | B64 | Builder | hard | Sonnet | brief `.../briefs/B64.md`: convergence maths per sources, NOT CONVERGED verdict (R19 blocking) | fea.py, cli.py, tests, README; study rerun | suite green; study rerun; README honest; 0 FAIL; baseline exit 0 |
 | B65 | Builder | hard | Sonnet | brief `.../briefs/B65.md`: yoke pin bore through (subtract first; fillets only by a later decision) | shapes.yaml; mesh, fea, convergence | 0 FAIL; FEA PASS; convergence result reported |
+| A3 | Advisor | hard | Opus | B61-B65 results, R19, the study files: why the yoke peak won't converge and what to do instead (2 fixes failed: loop rule) | recommendation to the conductor | names the approach and the role to do it |
 | AU7 | Auditor | easy | Haiku | this plan, agent log | report to conductor | end of wave 2 |
 
 ## AU7 follow-ups (conductor)
@@ -75,6 +76,8 @@ Wave 1: S21 and S22 in parallel → conductor decision → wave 2: B58 (wing fin
 - D4 (conductor): for this plan, detect and record (reproducible: false and the route in each record; NOT CONVERGED for a fallback study; the fallback runs in its work folder), folded into B64 as amendment 1, plus a check that the yoke meshes reproduce at the finest scale. **Follow-up outside this plan:** repair or clean the STL so Gmsh meshes cge-003 (and any other fallback part), then rerun concept-a FEA. That was B63's fix attempt 1 for this problem; a second attempt goes to the advisor first.
 
 - B64 (sonnet): **pass.** Yoke finest mesh reproduces (21006 nodes twice, Gmsh route). Study (effective r 1.22-1.31): yoke_r landing p 15.3 and thrust oscillatory → **NOT CONVERGED** (SF_fine 2.35 / 3.88); yoke_l landing p 1.08, band 51 %, SF 2.46 → 1.63 PASS; thrust p 1.17, band 62 %, SF 3.91 → 2.41 PASS. Mirror yokes' peaks differ by 19 %/28 % at the middle mesh and 5 %/1 % at the finest. README (h) rewritten. Records now carry route_detail and reproducible; fTetWild runs in a temp cwd. FEA reruns: only the 4 fallback cge-003 records moved (now flagged not reproducible; all PASS); yoke SFs unchanged. Tests 299 passed (conductor ran the full suite); baseline exit 0 (conductor verified); validate 0 FAIL.
+
+- B65 (sonnet): through-bore done; FEA --all PASS (default-mesh yoke SF landing 2.72 r / 2.63 l, thrust 4.44 / 4.45; was 3.47/3.37 and 5.7/6.2); validate 0 FAIL; baseline exit 0. Study: **all four cases NOT CONVERGED (oscillatory)**; finest-mesh SF yoke_r landing 1.61, thrust 2.67; yoke_l 2.46 / 3.94. Peak now at the lug/plate root, not the bore floor. Second failed fix on 'yoke peak not converged' (B61/B64 method, B65 geometry) → loop rule: advisor A3 before any fillet.
 
 ## Overrides
 - None.

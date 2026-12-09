@@ -14,7 +14,7 @@
         "allowable_mpa": 12.6,
         "ultimate_factor": 1.5,
         "wall_mm": {
-          "p5": 7.0,
+          "p5": 6.02,
           "median": 7.0
         },
         "part_size_mm": 56.2,
@@ -36,18 +36,18 @@
           {
             "name": "landing",
             "status": "PASS",
-            "max_von_mises_away_mpa": 3.631,
-            "max_von_mises_mpa": 3.631,
-            "safety_factor_at_ultimate": 3.47,
-            "max_displacement_mm": 0.1603,
-            "nodes": 5143,
+            "max_von_mises_away_mpa": 4.625,
+            "max_von_mises_mpa": 4.625,
+            "safety_factor_at_ultimate": 2.72,
+            "max_displacement_mm": 0.1585,
+            "nodes": 5913,
             "mesh_size_max_mm": 4.0,
             "equilibrium_ok": true,
             "load_share_on_clamped_faces": 0.015,
             "location_mm": [
-              -22.39,
-              267.5,
-              -5.97
+              -20.63,
+              266.5,
+              -0.03
             ],
             "project": null,
             "report": null,
@@ -58,18 +58,18 @@
           {
             "name": "thrust",
             "status": "PASS",
-            "max_von_mises_away_mpa": 2.211,
-            "max_von_mises_mpa": 2.211,
-            "safety_factor_at_ultimate": 5.7,
-            "max_displacement_mm": 0.0825,
-            "nodes": 5143,
+            "max_von_mises_away_mpa": 2.839,
+            "max_von_mises_mpa": 2.839,
+            "safety_factor_at_ultimate": 4.44,
+            "max_displacement_mm": 0.0814,
+            "nodes": 5913,
             "mesh_size_max_mm": 4.0,
             "equilibrium_ok": true,
             "load_share_on_clamped_faces": 0.009,
             "location_mm": [
-              -21.44,
-              268.5,
-              1.19
+              -20.63,
+              266.5,
+              -0.03
             ],
             "project": null,
             "report": null,
@@ -88,13 +88,13 @@
               {
                 "name": "motor-mount-r from motor_r",
                 "force_n": [
-                  18.935,
-                  -10.121,
+                  18.94,
+                  -10.122,
                   -0.212
                 ],
                 "moment_nmm": [
-                  250.91,
-                  -145.84,
+                  250.8,
+                  -145.69,
                   -2.92
                 ],
                 "at_mm": [
@@ -114,10 +114,10 @@
                 "force_n": [
                   -17.76,
                   -0.0,
-                  0.0
+                  -0.0
                 ],
                 "moment_nmm": [
-                  -0.0,
+                  0.0,
                   -0.0,
                   0.0
                 ],
@@ -133,8 +133,8 @@
         "status": "PASS",
         "worst_case": "landing",
         "design": "concept-b",
-        "hash": "6ebad28808cfb054",
-        "generated": "2026-12-09T19:56:34+00:00",
+        "hash": "b1a6dc824b83181c",
+        "generated": "2026-12-09T20:20:16+00:00",
         "opencae_version": "0.2.0"
       }
     },
@@ -147,7 +147,7 @@
         "allowable_mpa": 12.6,
         "ultimate_factor": 1.5,
         "wall_mm": {
-          "p5": 7.0,
+          "p5": 6.02,
           "median": 7.0
         },
         "part_size_mm": 56.2,
@@ -169,18 +169,18 @@
           {
             "name": "landing",
             "status": "PASS",
-            "max_von_mises_away_mpa": 5.278,
-            "max_von_mises_mpa": 5.278,
-            "safety_factor_at_ultimate": 2.39,
-            "max_displacement_mm": 0.1628,
-            "nodes": 9368,
+            "max_von_mises_away_mpa": 7.843,
+            "max_von_mises_mpa": 7.843,
+            "safety_factor_at_ultimate": 1.61,
+            "max_displacement_mm": 0.1616,
+            "nodes": 10156,
             "mesh_size_max_mm": 2.67,
             "equilibrium_ok": true,
-            "load_share_on_clamped_faces": 0.01,
+            "load_share_on_clamped_faces": 0.009,
             "location_mm": [
-              -21.09,
-              268.5,
-              1.18
+              -20.53,
+              266.5,
+              0.19
             ],
             "project": null,
             "report": null,
@@ -191,18 +191,18 @@
           {
             "name": "thrust",
             "status": "PASS",
-            "max_von_mises_away_mpa": 3.355,
-            "max_von_mises_mpa": 3.355,
-            "safety_factor_at_ultimate": 3.76,
-            "max_displacement_mm": 0.0839,
-            "nodes": 9368,
+            "max_von_mises_away_mpa": 4.873,
+            "max_von_mises_mpa": 4.873,
+            "safety_factor_at_ultimate": 2.59,
+            "max_displacement_mm": 0.0832,
+            "nodes": 10156,
             "mesh_size_max_mm": 2.67,
             "equilibrium_ok": true,
             "load_share_on_clamped_faces": 0.006,
             "location_mm": [
-              -21.09,
-              268.5,
-              1.18
+              -20.53,
+              266.5,
+              0.19
             ],
             "project": null,
             "report": null,
@@ -221,13 +221,13 @@
               {
                 "name": "motor-mount-r from motor_r",
                 "force_n": [
-                  18.935,
-                  -10.121,
+                  18.94,
+                  -10.122,
                   -0.212
                 ],
                 "moment_nmm": [
-                  250.91,
-                  -145.84,
+                  250.8,
+                  -145.69,
                   -2.92
                 ],
                 "at_mm": [
@@ -247,10 +247,10 @@
                 "force_n": [
                   -17.76,
                   -0.0,
-                  0.0
+                  -0.0
                 ],
                 "moment_nmm": [
-                  -0.0,
+                  0.0,
                   -0.0,
                   0.0
                 ],
@@ -266,8 +266,8 @@
         "status": "PASS",
         "worst_case": "landing",
         "design": "concept-b",
-        "hash": "6ebad28808cfb054",
-        "generated": "2026-12-09T19:56:45+00:00",
+        "hash": "b1a6dc824b83181c",
+        "generated": "2026-12-09T20:20:26+00:00",
         "opencae_version": "0.2.0"
       }
     },
@@ -280,7 +280,7 @@
         "allowable_mpa": 12.6,
         "ultimate_factor": 1.5,
         "wall_mm": {
-          "p5": 7.0,
+          "p5": 6.02,
           "median": 7.0
         },
         "part_size_mm": 56.2,
@@ -302,18 +302,18 @@
           {
             "name": "landing",
             "status": "PASS",
-            "max_von_mises_away_mpa": 5.358,
-            "max_von_mises_mpa": 5.358,
-            "safety_factor_at_ultimate": 2.35,
-            "max_displacement_mm": 0.1638,
-            "nodes": 20905,
+            "max_von_mises_away_mpa": 7.827,
+            "max_von_mises_mpa": 7.827,
+            "safety_factor_at_ultimate": 1.61,
+            "max_displacement_mm": 0.163,
+            "nodes": 21769,
             "mesh_size_max_mm": 1.78,
             "equilibrium_ok": true,
             "load_share_on_clamped_faces": 0.006,
             "location_mm": [
-              -20.82,
-              268.5,
-              -0.91
+              -20.63,
+              266.5,
+              -0.57
             ],
             "project": null,
             "report": null,
@@ -324,18 +324,18 @@
           {
             "name": "thrust",
             "status": "PASS",
-            "max_von_mises_away_mpa": 3.25,
-            "max_von_mises_mpa": 3.25,
-            "safety_factor_at_ultimate": 3.88,
-            "max_displacement_mm": 0.0846,
-            "nodes": 20905,
+            "max_von_mises_away_mpa": 4.714,
+            "max_von_mises_mpa": 4.714,
+            "safety_factor_at_ultimate": 2.67,
+            "max_displacement_mm": 0.084,
+            "nodes": 21769,
             "mesh_size_max_mm": 1.78,
             "equilibrium_ok": true,
             "load_share_on_clamped_faces": 0.004,
             "location_mm": [
-              -20.82,
-              268.5,
-              -0.91
+              -20.71,
+              266.5,
+              -0.39
             ],
             "project": null,
             "report": null,
@@ -354,13 +354,13 @@
               {
                 "name": "motor-mount-r from motor_r",
                 "force_n": [
-                  18.935,
-                  -10.121,
+                  18.94,
+                  -10.122,
                   -0.212
                 ],
                 "moment_nmm": [
-                  250.91,
-                  -145.84,
+                  250.8,
+                  -145.69,
                   -2.92
                 ],
                 "at_mm": [
@@ -380,10 +380,10 @@
                 "force_n": [
                   -17.76,
                   -0.0,
-                  0.0
+                  -0.0
                 ],
                 "moment_nmm": [
-                  -0.0,
+                  0.0,
                   -0.0,
                   0.0
                 ],
@@ -399,8 +399,8 @@
         "status": "PASS",
         "worst_case": "landing",
         "design": "concept-b",
-        "hash": "6ebad28808cfb054",
-        "generated": "2026-12-09T19:57:07+00:00",
+        "hash": "b1a6dc824b83181c",
+        "generated": "2026-12-09T20:20:46+00:00",
         "opencae_version": "0.2.0"
       }
     }
@@ -414,50 +414,16 @@
         4.0
       ],
       "nodes": [
-        20905,
-        9368,
-        5143
+        21769,
+        10156,
+        5913
       ],
-      "r21": 1.3067758402263683,
-      "r32": 1.2212655858458603,
+      "r21": 1.2893532789617876,
+      "r32": 1.197581111854801,
       "f_mpa": [
-        5.358,
-        5.278,
-        3.631
-      ],
-      "route_detail": [
-        "gmsh (opencae-cad)",
-        "gmsh (opencae-cad)",
-        "gmsh (opencae-cad)"
-      ],
-      "reproducible": true,
-      "p": 15.28875181019484,
-      "band": null,
-      "ra": null,
-      "method": "none (p not usable)",
-      "sf_fine": 2.3516237402015676,
-      "sf_banded": null,
-      "verdict": "NOT CONVERGED",
-      "reason": "p 15.29 above p_max 6"
-    },
-    {
-      "name": "thrust",
-      "sizes_mm": [
-        1.78,
-        2.67,
-        4.0
-      ],
-      "nodes": [
-        20905,
-        9368,
-        5143
-      ],
-      "r21": 1.3067758402263683,
-      "r32": 1.2212655858458603,
-      "f_mpa": [
-        3.25,
-        3.355,
-        2.211
+        7.827,
+        7.843,
+        4.625
       ],
       "route_detail": [
         "gmsh (opencae-cad)",
@@ -469,7 +435,41 @@
       "band": null,
       "ra": null,
       "method": "none (p not usable)",
-      "sf_fine": 3.876923076923077,
+      "sf_fine": 1.6098121885779992,
+      "sf_banded": null,
+      "verdict": "NOT CONVERGED",
+      "reason": "oscillatory, flat or diverging series"
+    },
+    {
+      "name": "thrust",
+      "sizes_mm": [
+        1.78,
+        2.67,
+        4.0
+      ],
+      "nodes": [
+        21769,
+        10156,
+        5913
+      ],
+      "r21": 1.2893532789617876,
+      "r32": 1.197581111854801,
+      "f_mpa": [
+        4.714,
+        4.873,
+        2.839
+      ],
+      "route_detail": [
+        "gmsh (opencae-cad)",
+        "gmsh (opencae-cad)",
+        "gmsh (opencae-cad)"
+      ],
+      "reproducible": true,
+      "p": null,
+      "band": null,
+      "ra": null,
+      "method": "none (p not usable)",
+      "sf_fine": 2.672889266016122,
       "sf_banded": null,
       "verdict": "NOT CONVERGED",
       "reason": "oscillatory, flat or diverging series"
