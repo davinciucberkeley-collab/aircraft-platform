@@ -328,3 +328,8 @@
 {"ts": "2026-12-09T18:44:35+00:00", "event": "subagent_stop", "agent_id": "a2a8409320431e5c5", "agent_type": "builder"}
 {"ts": "2026-12-09T18:45:00+00:00", "event": "subagent_stop", "agent_id": "a3678d58360952b3e", "agent_type": ""}
 {"ts": "2026-12-09T18:46:51+00:00", "event": "subagent_stop", "agent_id": "a2a8409320431e5c5", "agent_type": "builder"}
+{"ts": "2026-12-09T18:48:36+00:00", "event": "agent_done", "step": "S23", "subagent_type": "scout", "model": "haiku", "description": "S23 FEA convergence scout", "plan": "plans/2026-12-02-concept-b-gaps.md", "usage": {}, "caller": "main"}
+{"ts": "2026-12-09T18:48:44+00:00", "event": "subagent_stop", "agent_id": "a4cb716bcd62e0cca", "agent_type": ""}
+{"ts": "2026-12-09T18:48:56+00:00", "event": "subagent_stop", "agent_id": "adee41a5bd85f01ef", "agent_type": "scout"}
+{"ts": "2026-12-09T18:49:27+00:00", "event": "subagent_stop", "agent_id": "ae555ef29fbdf37de", "agent_type": ""}
+{"ts": "2026-12-09T18:50:45+00:00", "event": "subagent_stop", "agent_id": "adee41a5bd85f01ef", "agent_type": "scout"}

@@ -37,7 +37,7 @@ Wave 1: S21 and S22 in parallel → conductor decision → wave 2: B58 (wing fin
 | R18 | Reviewer | hard | Opus | wave diff | `reviews/2026-12-02-gaps-r18.md` | validators pasted; scorecard |
 | B60 | Builder | easy | Haiku | brief `.../briefs/B60.md`: R18 fixes (spar saddle, bench-test direction, text) | shapes.yaml, plane.yaml, README, test-list; mesh + fea | 0 FAIL; FEA PASS; watertight; SM 5-15 %; baseline exit 0 |
 | S23 | Scout | easy | Haiku | brief `.../briefs/S23.md` | `knowledge/approaches/fea-mesh-convergence.md` | 2+ convergence methods (refinement ratio, acceptance criterion, elements through thickness, singularity handling), each from an opened source; or none found |
-| B61 | Builder | hard | Sonnet | brief after S23 + conductor decision D2: a mesh-refinement option for `plane fea` (core/ + tests) and a yoke convergence study | core/aircraft_platform/fea.py, cli, tests; study results in designs/concept-b/fea/ or a study file | tests pass; existing fea results unchanged at default; study meets the chosen criterion or reports it doesn't |
+| B61 | Builder | hard | Sonnet | brief `.../briefs/B61.md` (D2): `plane fea --convergence` (core/ + tests + standards entry) and the yoke convergence study | core/aircraft_platform/fea.py, cli, tests; study results in designs/concept-b/fea/ or a study file | tests pass; existing fea results unchanged at default; study meets the chosen criterion or reports it doesn't |
 | AU7 | Auditor | easy | Haiku | this plan, agent log | report to conductor | end of wave 2 |
 
 ## AU7 follow-ups (conductor)
@@ -51,6 +51,9 @@ Wave 1: S21 and S22 in parallel → conductor decision → wave 2: B58 (wing fin
 - AU7 (haiku): see follow-ups above.
 
 - Gap 3 (FEA convergence): `plane fea` has no mesh-size option (size is fixed in core/aircraft_platform/fea.py), so a study needs a platform change. Scout first (S23), then D2 picks the method and criterion, then B61. Subtract/modify check: no existing option to reuse; the change is a parameter on the existing command, not a new tool.
+
+- S23 (haiku): attempt 1 blocked (used WebFetch, which can't resolve hosts here; the brief said curl). Retry on arxiv.org (the only reachable reference host; nafems, NASA, OSTI, Code_Aster, CalculiX docs, MIT OCW blocked, mdpi 403): 3 papers opened. Roache Fs = 1.25 (three meshes) / 3 (two meshes); a brake-disc peak von Mises study on 3 nested meshes, floor 5.25-6.40 %; no fixed % threshold and no elements-through-thickness guidance found.
+- D2 (conductor): three meshes at r = 1.5 (method choice), GCI with Fs 1.25, two-mesh Fs 3 fallback when p isn't usable; verdict = SF still ≥ 1 after adding the error band to the finest peak (avoids inventing a % threshold). New standards entry `fea_convergence` with the arXiv sources. → B61.
 
 ## Overrides
 - None.
