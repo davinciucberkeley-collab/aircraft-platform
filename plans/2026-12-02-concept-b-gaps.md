@@ -39,6 +39,7 @@ Wave 1: S21 and S22 in parallel → conductor decision → wave 2: B58 (wing fin
 | S23 | Scout | easy | Haiku | brief `.../briefs/S23.md` | `knowledge/approaches/fea-mesh-convergence.md` | 2+ convergence methods (refinement ratio, acceptance criterion, elements through thickness, singularity handling), each from an opened source; or none found |
 | B61 | Builder | hard | Sonnet | brief `.../briefs/B61.md` (D2): `plane fea --convergence` (core/ + tests + standards entry) and the yoke convergence study | core/aircraft_platform/fea.py, cli, tests; study results in designs/concept-b/fea/ or a study file | tests pass; existing fea results unchanged at default; study meets the chosen criterion or reports it doesn't |
 | B62 | Builder | easy | Haiku | rerun `plane fea designs/concept-a --all` (its 28 stored results hash the standards file, staled by the fea_convergence entry) | designs/concept-a/fea/*.json | same verdicts and SFs as before; baseline check --all exit 0 |
+| R19 | Reviewer | hard | Opus | diff c5af43c..df0637c (B60, B61, B62, standards entry) | `reviews/2026-12-09-gaps-r19.md` | validators and tests pasted; scorecard; verdict on the convergence method and the yoke corner |
 | AU7 | Auditor | easy | Haiku | this plan, agent log | report to conductor | end of wave 2 |
 
 ## AU7 follow-ups (conductor)
