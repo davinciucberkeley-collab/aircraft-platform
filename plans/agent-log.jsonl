@@ -333,3 +333,10 @@
 {"ts": "2026-12-09T18:48:56+00:00", "event": "subagent_stop", "agent_id": "adee41a5bd85f01ef", "agent_type": "scout"}
 {"ts": "2026-12-09T18:49:27+00:00", "event": "subagent_stop", "agent_id": "ae555ef29fbdf37de", "agent_type": ""}
 {"ts": "2026-12-09T18:50:45+00:00", "event": "subagent_stop", "agent_id": "adee41a5bd85f01ef", "agent_type": "scout"}
+{"ts": "2026-12-09T18:51:31+00:00", "event": "agent_done", "step": "B61", "subagent_type": "builder", "model": "sonnet", "description": "B61 FEA convergence option", "plan": "plans/2026-12-02-concept-b-gaps.md", "usage": {}, "caller": "main"}
+{"ts": "2026-12-09T18:51:42+00:00", "event": "subagent_stop", "agent_id": "aba6284d5c1994d14", "agent_type": ""}
+{"ts": "2026-12-09T18:51:58+00:00", "event": "bash_write_violation", "caller": "builder", "files": ["standards/design-standards.yaml"]}
+{"ts": "2026-12-09T18:52:04+00:00", "event": "bash_write_violation", "caller": "builder", "files": ["standards/design-standards.yaml"]}
+{"ts": "2026-12-09T18:57:27+00:00", "event": "subagent_stop", "agent_id": "a2a849e65ff35d8d4", "agent_type": "builder"}
+{"ts": "2026-12-09T18:57:54+00:00", "event": "subagent_stop", "agent_id": "a9c3f3df759be61cb", "agent_type": ""}
+{"ts": "2026-12-09T19:04:34+00:00", "event": "subagent_stop", "agent_id": "a2a849e65ff35d8d4", "agent_type": "builder"}

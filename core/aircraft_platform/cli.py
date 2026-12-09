@@ -219,10 +219,11 @@ def build_index_cmd(out_dir):
 @click.option("--part", "parts", multiple=True, help="Component id to check (repeatable).")
 @click.option("--all", "all_parts", is_flag=True, help="Every printed structural part.")
 @click.option("--plan", "plan_only", is_flag=True, help="Show supports and loads without running OpenCAE.")
+@click.option("--convergence", is_flag=True, help="Mesh-convergence study (three nested meshes) instead of the check.")
 @click.option("--setup", is_flag=True, help="Save the OpenCAE location (with --opencae-python / --opencae-root).")
 @click.option("--opencae-python", default=None, help="Python of the environment that has OpenCAE's libraries.")
 @click.option("--opencae-root", default=None, help="OpenCAE Studio folder (the one containing opencae/).")
-def fea_cmd(path, parts, all_parts, plan_only, setup, opencae_python, opencae_root):
+def fea_cmd(path, parts, all_parts, plan_only, convergence, setup, opencae_python, opencae_root):
     """Stress-check printed parts in OpenCAE Studio (finite elements, CalculiX)."""
     from . import fea
     oc = fea.find_opencae(opencae_python, opencae_root)
@@ -251,6 +252,20 @@ def fea_cmd(path, parts, all_parts, plan_only, setup, opencae_python, opencae_ro
         _fail("OpenCAE not found: run plane fea --setup --opencae-python <python> --opencae-root <folder> once")
     worst = 0
     for pid in todo:
+        if convergence:
+            try:
+                r = fea.convergence(design, pid, oc, drop=drop, log=lambda m: click.echo(m, err=True))
+            except Exception as e:  # noqa: BLE001
+                click.echo(f"{pid}: ERROR {e}")
+                worst = max(worst, 2)
+                continue
+            for c in r["cases"]:
+                p = "n/a" if c["p"] is None else f"{c['p']:.2f}"
+                click.echo(f"{pid} {c['name']}: sizes {c['sizes_mm']} mm; f1/f2/f3 {c['f_mpa'][0]:.2f}/{c['f_mpa'][1]:.2f}/"
+                           f"{c['f_mpa'][2]:.2f} MPa; p {p}; band {c['band'] * 100:.1f} % ({c['method']}); "
+                           f"SF {c['sf_fine']:.2f} -> {c['sf_banded']:.2f}; {c['verdict']}")
+            worst = max(worst, 1 if r["status"] == "FAIL" else 0)
+            continue
         try:
             r = fea.run(design, pid, oc, drop=drop, log=lambda m: click.echo(m, err=True))
         except Exception as e:  # noqa: BLE001

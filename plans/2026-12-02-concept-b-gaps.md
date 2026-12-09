@@ -7,7 +7,7 @@ Conductor: Opus (main session). Follows `standards/agents.md` v0.2. Continues `p
   - [x] Report page updated (same link, version 3).
   - [x] Fin-joint gap (R17 gap 1): B59 + B60 (R18 fixes)
   - [x] Mass basis (R17 gap 2): wing sourced (B58); fins 3 mm plywood per the user, density still a placeholder (B59)
-  - [ ] Finer yoke FEA mesh / convergence (R17 gap 3): S23 scout → D2 → B61
+  - [x] Finer yoke FEA mesh / convergence (R17 gap 3): B61 study done (passes with band; yoke_l corner not converged → fillet follow-up)
 
 ## Problem
 - **Fin joint:** each laser-cut fin (also the landing foot) is glued/slot-tab into the wing trailing edge, where MH 78 foam is 1-6.6 mm thick; the drop test puts about 70 N peak on each fin joint (92-94 N target at MTOW), rating a placeholder; no fin slot is cut in the wing mesh (the fin overlaps the wing by 681 mm³).
@@ -38,6 +38,7 @@ Wave 1: S21 and S22 in parallel → conductor decision → wave 2: B58 (wing fin
 | B60 | Builder | easy | Haiku | brief `.../briefs/B60.md`: R18 fixes (spar saddle, bench-test direction, text) | shapes.yaml, plane.yaml, README, test-list; mesh + fea | 0 FAIL; FEA PASS; watertight; SM 5-15 %; baseline exit 0 |
 | S23 | Scout | easy | Haiku | brief `.../briefs/S23.md` | `knowledge/approaches/fea-mesh-convergence.md` | 2+ convergence methods (refinement ratio, acceptance criterion, elements through thickness, singularity handling), each from an opened source; or none found |
 | B61 | Builder | hard | Sonnet | brief `.../briefs/B61.md` (D2): `plane fea --convergence` (core/ + tests + standards entry) and the yoke convergence study | core/aircraft_platform/fea.py, cli, tests; study results in designs/concept-b/fea/ or a study file | tests pass; existing fea results unchanged at default; study meets the chosen criterion or reports it doesn't |
+| B62 | Builder | easy | Haiku | rerun `plane fea designs/concept-a --all` (its 28 stored results hash the standards file, staled by the fea_convergence entry) | designs/concept-a/fea/*.json | same verdicts and SFs as before; baseline check --all exit 0 |
 | AU7 | Auditor | easy | Haiku | this plan, agent log | report to conductor | end of wave 2 |
 
 ## AU7 follow-ups (conductor)
@@ -54,6 +55,12 @@ Wave 1: S21 and S22 in parallel → conductor decision → wave 2: B58 (wing fin
 
 - S23 (haiku): attempt 1 blocked (used WebFetch, which can't resolve hosts here; the brief said curl). Retry on arxiv.org (the only reachable reference host; nafems, NASA, OSTI, Code_Aster, CalculiX docs, MIT OCW blocked, mdpi 403): 3 papers opened. Roache Fs = 1.25 (three meshes) / 3 (two meshes); a brake-disc peak von Mises study on 3 nested meshes, floor 5.25-6.40 %; no fixed % threshold and no elements-through-thickness guidance found.
 - D2 (conductor): three meshes at r = 1.5 (method choice), GCI with Fs 1.25, two-mesh Fs 3 fallback when p isn't usable; verdict = SF still ≥ 1 after adding the error band to the finest peak (avoids inventing a % threshold). New standards entry `fea_convergence` with the arXiv sources. → B61.
+
+- B61 attempt 1 (sonnet): code + 5 tests done (suite 294 passed); **stopped** correctly: the brief told a builder to edit standards/, which builders may not (conductor brief error, process miss). Conductor added `structure.fea_convergence` itself (conductor-edits row). Resumed B61 for the study.
+
+- B61 attempt 2 (sonnet): **study done.** Sizes 4.0/2.67/1.78 mm; no case gave a usable p, so all used the two-mesh band (Fs 3). yoke_r landing SF 2.35 → banded 2.25, thrust 3.88 → 3.53; yoke_l landing 2.46 → 1.74, thrust 3.91 → 2.52. All PASS the D2 verdict, but yoke_l peak keeps rising with every refinement (not converged): the peak sits at the inner corner where the pin lug meets the yoke plate (x -22.4, y -267.5, z -6), a sharp re-entrant corner, which is a stress singularity. Default-mesh SF 3.4 overstated the margin by about 30 %. `--all` results unchanged; tests 294 passed (conductor re-ran after B61's last edit); validate 0 FAIL.
+- Side effect: the FEA record hash includes the standards file, so the new entry staled concept-a's 28 stored results (baseline check exit 1, concept-a only) → B62 rerun. Follow-up for review: hash only the standards keys FEA uses, so unrelated standards entries don't stale every result.
+- Design follow-up (not started): a fillet at the yoke lug/plate corner would remove the singularity; needs a conductor decision on radius and a re-run of the study.
 
 ## Overrides
 - None.

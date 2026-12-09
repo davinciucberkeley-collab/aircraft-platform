@@ -66,6 +66,11 @@ structure:
     value: 2.0
     rule: Stresses within this distance of a clamped face are left out of the pass/fail value (a rigid clamp is a stress singularity); the peak including them is reported alongside.
     source: "method choice, not a standard: Saint-Venant's principle (local idealisation effects decay within about one section size); 2 mm is a few element sizes on concept A's printed parts."
+  fea_convergence:
+    value: {refinement_ratio: 1.5, meshes: 3, fs_three_mesh: 1.25, fs_two_mesh: 3.0, p_max: 6}
+    rule: "plane fea --convergence runs a printed part on three nested meshes (default element size, /1.5, /2.25) and takes the peak von Mises away from the clamps per case. Error band = Grid Convergence Index on the finest mesh (Fs = fs_three_mesh, observed order p); if p is unusable (oscillatory, p <= 0 or p > p_max) the band is fs_two_mesh x the relative change between the two finest meshes. A case passes when peak_fine x (1 + band) <= fea_allowable_printed_petg_mpa (safety factor still >= 1 with the band added). Reported study; not a validate tier."
+    source: "Roache safety factors Fs = 1.25 for three or more meshes and 3 for two meshes, as stated in arXiv 2506.04028 (TPMS lattice FEM GCI study) and arXiv 2309.05509 (aorta CFD GCI study); three nested meshes for peak von Mises as in arXiv 2607.16447 (brake disc). See knowledge/approaches/fea-mesh-convergence.md (S23)."
+    note: "refinement_ratio 1.5 and p_max 6 are method choices, not a standard (conductor decision D2, plans/2026-12-02-concept-b-gaps.md). No opened source gives a fixed % threshold, so the verdict uses the error band against the existing allowable instead. Primary references (NAFEMS, NASA GRC GCI tutorial) were unreachable from this environment."
 
 aero:
   static_margin:

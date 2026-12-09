@@ -1,0 +1,455 @@
+{
+  "part": "yoke_r",
+  "design": "concept-b",
+  "standards_key": "design-standards.yaml#fea_convergence",
+  "allowable_mpa": 12.6,
+  "refinement_ratio": 1.5,
+  "meshes": [
+    {
+      "scale": 1.0,
+      "record": {
+        "part": "yoke_r",
+        "material_id": "db_petg_um",
+        "allowable_key": "fea_allowable_printed_petg_mpa",
+        "allowable_mpa": 12.6,
+        "ultimate_factor": 1.5,
+        "wall_mm": {
+          "p5": 7.0,
+          "median": 7.0
+        },
+        "part_size_mm": 56.2,
+        "supports": [
+          {
+            "joint": "tilt-r",
+            "other": "bearing_near_r",
+            "how": "contact within 0.5 mm"
+          }
+        ],
+        "load_joints": [
+          {
+            "joint": "motor-mount-r",
+            "other": "motor_r",
+            "how": "contact within 0.5 mm"
+          }
+        ],
+        "cases": [
+          {
+            "name": "landing",
+            "status": "PASS",
+            "max_von_mises_away_mpa": 3.631,
+            "max_von_mises_mpa": 3.631,
+            "safety_factor_at_ultimate": 3.47,
+            "max_displacement_mm": 0.1603,
+            "nodes": 5143,
+            "mesh_size_max_mm": 4.0,
+            "equilibrium_ok": true,
+            "load_share_on_clamped_faces": 0.015,
+            "location_mm": [
+              -22.39,
+              267.5,
+              -5.97
+            ],
+            "project": null,
+            "report": null,
+            "route": "opencae-cad",
+            "material_from": "OpenCAE material database"
+          },
+          {
+            "name": "thrust",
+            "status": "PASS",
+            "max_von_mises_away_mpa": 2.211,
+            "max_von_mises_mpa": 2.211,
+            "safety_factor_at_ultimate": 5.7,
+            "max_displacement_mm": 0.0825,
+            "nodes": 5143,
+            "mesh_size_max_mm": 4.0,
+            "equilibrium_ok": true,
+            "load_share_on_clamped_faces": 0.009,
+            "location_mm": [
+              -21.44,
+              268.5,
+              1.19
+            ],
+            "project": null,
+            "report": null,
+            "route": "opencae-cad",
+            "material_from": "OpenCAE material database"
+          }
+        ],
+        "notes": [],
+        "error": null,
+        "load_cases": [
+          {
+            "name": "landing",
+            "about": "tier-2 drop test, each joint at the instant of its largest force (an envelope), force and moment, x 1.5 ultimate factor",
+            "loads": [
+              {
+                "name": "motor-mount-r from motor_r",
+                "force_n": [
+                  18.935,
+                  -10.121,
+                  -0.212
+                ],
+                "moment_nmm": [
+                  250.91,
+                  -145.84,
+                  -2.92
+                ],
+                "at_mm": [
+                  -40.108,
+                  250.0,
+                  0.0
+                ]
+              }
+            ]
+          },
+          {
+            "name": "thrust",
+            "about": "hover at full thrust held at the root: every motor at max_thrust_n plus gravity, joint forces and moments from a static solve, x 1.5 ultimate factor",
+            "loads": [
+              {
+                "name": "motor-mount-r from motor_r",
+                "force_n": [
+                  -17.76,
+                  -0.0,
+                  0.0
+                ],
+                "moment_nmm": [
+                  -0.0,
+                  -0.0,
+                  0.0
+                ],
+                "at_mm": [
+                  -40.108,
+                  250.0,
+                  0.0
+                ]
+              }
+            ]
+          }
+        ],
+        "status": "PASS",
+        "worst_case": "landing",
+        "design": "concept-b",
+        "hash": "49697f363667631a",
+        "generated": "2026-12-09T18:59:17+00:00",
+        "opencae_version": "0.2.0"
+      }
+    },
+    {
+      "scale": 0.6667,
+      "record": {
+        "part": "yoke_r",
+        "material_id": "db_petg_um",
+        "allowable_key": "fea_allowable_printed_petg_mpa",
+        "allowable_mpa": 12.6,
+        "ultimate_factor": 1.5,
+        "wall_mm": {
+          "p5": 7.0,
+          "median": 7.0
+        },
+        "part_size_mm": 56.2,
+        "supports": [
+          {
+            "joint": "tilt-r",
+            "other": "bearing_near_r",
+            "how": "contact within 0.5 mm"
+          }
+        ],
+        "load_joints": [
+          {
+            "joint": "motor-mount-r",
+            "other": "motor_r",
+            "how": "contact within 0.5 mm"
+          }
+        ],
+        "cases": [
+          {
+            "name": "landing",
+            "status": "PASS",
+            "max_von_mises_away_mpa": 5.278,
+            "max_von_mises_mpa": 5.278,
+            "safety_factor_at_ultimate": 2.39,
+            "max_displacement_mm": 0.1628,
+            "nodes": 9368,
+            "mesh_size_max_mm": 2.67,
+            "equilibrium_ok": true,
+            "load_share_on_clamped_faces": 0.01,
+            "location_mm": [
+              -21.09,
+              268.5,
+              1.18
+            ],
+            "project": null,
+            "report": null,
+            "route": "opencae-cad",
+            "material_from": "OpenCAE material database"
+          },
+          {
+            "name": "thrust",
+            "status": "PASS",
+            "max_von_mises_away_mpa": 3.355,
+            "max_von_mises_mpa": 3.355,
+            "safety_factor_at_ultimate": 3.76,
+            "max_displacement_mm": 0.0839,
+            "nodes": 9368,
+            "mesh_size_max_mm": 2.67,
+            "equilibrium_ok": true,
+            "load_share_on_clamped_faces": 0.006,
+            "location_mm": [
+              -21.09,
+              268.5,
+              1.18
+            ],
+            "project": null,
+            "report": null,
+            "route": "opencae-cad",
+            "material_from": "OpenCAE material database"
+          }
+        ],
+        "notes": [],
+        "error": null,
+        "load_cases": [
+          {
+            "name": "landing",
+            "about": "tier-2 drop test, each joint at the instant of its largest force (an envelope), force and moment, x 1.5 ultimate factor",
+            "loads": [
+              {
+                "name": "motor-mount-r from motor_r",
+                "force_n": [
+                  18.935,
+                  -10.121,
+                  -0.212
+                ],
+                "moment_nmm": [
+                  250.91,
+                  -145.84,
+                  -2.92
+                ],
+                "at_mm": [
+                  -40.108,
+                  250.0,
+                  0.0
+                ]
+              }
+            ]
+          },
+          {
+            "name": "thrust",
+            "about": "hover at full thrust held at the root: every motor at max_thrust_n plus gravity, joint forces and moments from a static solve, x 1.5 ultimate factor",
+            "loads": [
+              {
+                "name": "motor-mount-r from motor_r",
+                "force_n": [
+                  -17.76,
+                  -0.0,
+                  0.0
+                ],
+                "moment_nmm": [
+                  -0.0,
+                  -0.0,
+                  0.0
+                ],
+                "at_mm": [
+                  -40.108,
+                  250.0,
+                  0.0
+                ]
+              }
+            ]
+          }
+        ],
+        "status": "PASS",
+        "worst_case": "landing",
+        "design": "concept-b",
+        "hash": "49697f363667631a",
+        "generated": "2026-12-09T18:59:27+00:00",
+        "opencae_version": "0.2.0"
+      }
+    },
+    {
+      "scale": 0.4444,
+      "record": {
+        "part": "yoke_r",
+        "material_id": "db_petg_um",
+        "allowable_key": "fea_allowable_printed_petg_mpa",
+        "allowable_mpa": 12.6,
+        "ultimate_factor": 1.5,
+        "wall_mm": {
+          "p5": 7.0,
+          "median": 7.0
+        },
+        "part_size_mm": 56.2,
+        "supports": [
+          {
+            "joint": "tilt-r",
+            "other": "bearing_near_r",
+            "how": "contact within 0.5 mm"
+          }
+        ],
+        "load_joints": [
+          {
+            "joint": "motor-mount-r",
+            "other": "motor_r",
+            "how": "contact within 0.5 mm"
+          }
+        ],
+        "cases": [
+          {
+            "name": "landing",
+            "status": "PASS",
+            "max_von_mises_away_mpa": 5.358,
+            "max_von_mises_mpa": 5.358,
+            "safety_factor_at_ultimate": 2.35,
+            "max_displacement_mm": 0.1638,
+            "nodes": 20905,
+            "mesh_size_max_mm": 1.78,
+            "equilibrium_ok": true,
+            "load_share_on_clamped_faces": 0.006,
+            "location_mm": [
+              -20.82,
+              268.5,
+              -0.91
+            ],
+            "project": null,
+            "report": null,
+            "route": "opencae-cad",
+            "material_from": "OpenCAE material database"
+          },
+          {
+            "name": "thrust",
+            "status": "PASS",
+            "max_von_mises_away_mpa": 3.25,
+            "max_von_mises_mpa": 3.25,
+            "safety_factor_at_ultimate": 3.88,
+            "max_displacement_mm": 0.0846,
+            "nodes": 20905,
+            "mesh_size_max_mm": 1.78,
+            "equilibrium_ok": true,
+            "load_share_on_clamped_faces": 0.004,
+            "location_mm": [
+              -20.82,
+              268.5,
+              -0.91
+            ],
+            "project": null,
+            "report": null,
+            "route": "opencae-cad",
+            "material_from": "OpenCAE material database"
+          }
+        ],
+        "notes": [],
+        "error": null,
+        "load_cases": [
+          {
+            "name": "landing",
+            "about": "tier-2 drop test, each joint at the instant of its largest force (an envelope), force and moment, x 1.5 ultimate factor",
+            "loads": [
+              {
+                "name": "motor-mount-r from motor_r",
+                "force_n": [
+                  18.935,
+                  -10.121,
+                  -0.212
+                ],
+                "moment_nmm": [
+                  250.91,
+                  -145.84,
+                  -2.92
+                ],
+                "at_mm": [
+                  -40.108,
+                  250.0,
+                  0.0
+                ]
+              }
+            ]
+          },
+          {
+            "name": "thrust",
+            "about": "hover at full thrust held at the root: every motor at max_thrust_n plus gravity, joint forces and moments from a static solve, x 1.5 ultimate factor",
+            "loads": [
+              {
+                "name": "motor-mount-r from motor_r",
+                "force_n": [
+                  -17.76,
+                  -0.0,
+                  0.0
+                ],
+                "moment_nmm": [
+                  -0.0,
+                  -0.0,
+                  0.0
+                ],
+                "at_mm": [
+                  -40.108,
+                  250.0,
+                  0.0
+                ]
+              }
+            ]
+          }
+        ],
+        "status": "PASS",
+        "worst_case": "landing",
+        "design": "concept-b",
+        "hash": "49697f363667631a",
+        "generated": "2026-12-09T18:59:46+00:00",
+        "opencae_version": "0.2.0"
+      }
+    }
+  ],
+  "cases": [
+    {
+      "name": "landing",
+      "sizes_mm": [
+        1.78,
+        2.67,
+        4.0
+      ],
+      "nodes": [
+        20905,
+        9368,
+        5143
+      ],
+      "f_mpa": [
+        5.358,
+        5.278,
+        3.631
+      ],
+      "p": 7.459788857335844,
+      "band": 0.04479283314669657,
+      "ra": null,
+      "method": "two-mesh band (p not usable)",
+      "sf_fine": 2.3516237402015676,
+      "sf_banded": 2.2508038585209005,
+      "verdict": "PASS"
+    },
+    {
+      "name": "thrust",
+      "sizes_mm": [
+        1.78,
+        2.67,
+        4.0
+      ],
+      "nodes": [
+        20905,
+        9368,
+        5143
+      ],
+      "f_mpa": [
+        3.25,
+        3.355,
+        2.211
+      ],
+      "p": null,
+      "band": 0.0969230769230769,
+      "ra": null,
+      "method": "two-mesh band (p not usable)",
+      "sf_fine": 3.876923076923077,
+      "sf_banded": 3.5343618513323984,
+      "verdict": "PASS"
+    }
+  ],
+  "status": "PASS"
+}

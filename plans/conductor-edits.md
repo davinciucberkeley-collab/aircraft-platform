@@ -121,3 +121,13 @@ The main session (conductor) may not edit core/, tests/, designs/, schema/ or .g
 | 2026-12-09 | designs/concept-b/meshes/wing.stl | Commit only: B60 (R18 fixes: spar saddle, bench-test direction, texts); row added before its commit. |
 | 2026-12-09 | designs/concept-b/plane.yaml | Commit only: B60 (R18 fixes: spar saddle, bench-test direction, texts); row added before its commit. |
 | 2026-12-09 | designs/concept-b/test-list.md | Commit only: B60 (R18 fixes: spar saddle, bench-test direction, texts); row added before its commit. |
+| 2026-12-09 | standards/design-standards.yaml | Conductor: add structure.fea_convergence (D2, sources arXiv 2506.04028, 2309.05509, 2607.16447 via S23); builders may not edit standards (B61 stopped correctly; conductor brief error). |
+| 2026-12-09 | core/aircraft_platform/cli.py | Commit only: B61 (plane fea --convergence, yoke study); row added before its commit. |
+| 2026-12-09 | core/aircraft_platform/fea.py | Commit only: B61 (plane fea --convergence, yoke study); row added before its commit. |
+| 2026-12-09 | designs/concept-b/README.md | Commit only: B61 (plane fea --convergence, yoke study); row added before its commit. |
+| 2026-12-09 | designs/concept-b/fea/pivot_block_l.json | Commit only: B61 (plane fea --convergence, yoke study); row added before its commit. |
+| 2026-12-09 | designs/concept-b/fea/pivot_block_r.json | Commit only: B61 (plane fea --convergence, yoke study); row added before its commit. |
+| 2026-12-09 | designs/concept-b/fea/yoke_l.json | Commit only: B61 (plane fea --convergence, yoke study); row added before its commit. |
+| 2026-12-09 | designs/concept-b/fea/yoke_r.json | Commit only: B61 (plane fea --convergence, yoke study); row added before its commit. |
+| 2026-12-09 | tests/test_fea.py | Commit only: B61 (plane fea --convergence, yoke study); row added before its commit. |
+| 2026-12-09 | designs/concept-b/fea/convergence/ | Commit only: B61 (plane fea --convergence, yoke study); row added before its commit. |

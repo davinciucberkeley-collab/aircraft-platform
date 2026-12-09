@@ -240,3 +240,45 @@ def test_cantilever_matches_beam_theory(tmp_path, mesher):
     assert c["max_displacement_mm"] == pytest.approx(1.0, rel=0.02)
     assert c["max_von_mises_away_mpa"] == pytest.approx(135.0, rel=0.03)
     assert c["equilibrium_ok"]
+
+
+# ---- mesh convergence maths (no OpenCAE)
+def _series(f_inf, c, p, r=1.5):
+    return [f_inf + c * (r ** -i) ** p for i in (2, 1, 0)]  # f1 (finest), f2, f3
+
+
+def test_convergence_recovers_known_order():
+    f1, f2, f3 = _series(10.0, 2.0, 2.0)
+    s = fea.convergence_stats(f1, f2, f3, allowable=12.6)
+    assert s["p"] == pytest.approx(2.0)
+    assert s["method"] == "three-mesh GCI"
+    assert s["ra"] == pytest.approx(1.0, abs=0.05)
+    assert s["band"] == pytest.approx(1.25 * abs((f2 - f1) / f1) / (1.5 ** 2 - 1))
+
+
+def test_oscillatory_series_falls_back_to_two_mesh_band():
+    s = fea.convergence_stats(10.0, 10.5, 10.2, allowable=20)
+    assert s["p"] is None and s["method"].startswith("two-mesh")
+    assert s["band"] == pytest.approx(3 * 0.05)
+
+
+def test_p_above_six_falls_back():
+    s = fea.convergence_stats(10.0, 10.01, 11.0, allowable=20)  # p = ln(99)/ln(1.5) ~ 11
+    assert s["method"].startswith("two-mesh")
+    assert s["band"] == pytest.approx(3 * 0.001)
+
+
+def test_convergence_verdict_boundary():
+    f1, f2, f3 = 10.0, 10.5, 10.2  # fallback band 0.15 -> 11.5 MPa
+    assert fea.convergence_stats(f1, f2, f3, allowable=11.5 + 1e-9)["verdict"] == "PASS"
+    assert fea.convergence_stats(f1, f2, f3, allowable=11.5 - 1e-3)["verdict"] == "FAIL"
+    s = fea.convergence_stats(f1, f2, f3, allowable=11.5)
+    assert s["sf_fine"] == pytest.approx(1.15) and s["sf_banded"] == pytest.approx(1.0)
+
+
+def test_mesh_scale_one_leaves_plan_unchanged(concept_a):
+    a = fea.plan(concept_a, "cge-001")["job"]
+    b = fea.plan(concept_a, "cge-001", mesh_scale=1.0)["job"]
+    assert a == b
+    c = fea.plan(concept_a, "cge-001", mesh_scale=1 / 1.5)["job"]
+    assert c["mesh"]["size_max"] < a["mesh"]["size_max"]

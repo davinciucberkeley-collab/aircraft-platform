@@ -110,3 +110,14 @@ grep -n -i placeholder designs/concept-b/plane.yaml
 **(f) Thinnest walls.** Thinnest foam web is 1.5 mm, at the spar and GPS. Thinnest closed-pocket skin is 1.37 mm, over the flight controller. Check both during the build.
 
 **(g) FEA mesh.** The yoke walls have 1-2 mesh elements through them. The yoke SF above is a pass with margin, not a converged value.
+
+**(h) FEA convergence.** `plane fea designs/concept-b --part yoke_r --part yoke_l --convergence` runs three nested meshes (4.0, 2.67 and 1.78 mm elements) and judges the peak von Mises away from the clamps with an error band (standards `fea_convergence`). Results (finest, middle, coarsest peak in MPa; SF at the finest mesh, then with the band added):
+
+| Part, case | f1 / f2 / f3 | p | Band | SF fine to banded | Verdict |
+|---|---|---|---|---|---|
+| yoke_r landing | 5.36 / 5.28 / 3.63 | 7.46 (over 6) | 4.5 %, two-mesh | 2.35 to 2.25 | PASS |
+| yoke_r thrust | 3.25 / 3.35 / 2.21 | oscillatory | 9.7 %, two-mesh | 3.88 to 3.53 | PASS |
+| yoke_l landing | 5.12 / 4.42 / 3.74 | -0.06 (not usable) | 41.2 %, two-mesh | 2.46 to 1.74 | PASS |
+| yoke_l thrust | 3.22 / 2.63 / 2.04 | -0.01 (not usable) | 55.2 %, two-mesh | 3.91 to 2.52 | PASS |
+
+No case has a usable observed order, so the two-mesh band is used. The left yoke is still rising on every refinement (the coarsest mesh under-predicts), so it is not shown to be converged; it only passes because the allowable is not reached even after adding the band. The finest-mesh SF (2.35 to 3.91) is lower than the default-mesh SF above (3.4 to 6.2). Study files: `fea/convergence/`.

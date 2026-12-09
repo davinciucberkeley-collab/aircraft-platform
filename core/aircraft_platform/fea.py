@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import os
 import shutil
 import subprocess
@@ -205,8 +206,9 @@ def eligible_parts(design: Design) -> list[str]:
     return out
 
 
-def plan(design: Design, part_id: str, drop: dict | None = None) -> dict:
-    """The job for opencae_runner plus what it means (supports, loads and where they came from)."""
+def plan(design: Design, part_id: str, drop: dict | None = None, mesh_scale: float = 1.0) -> dict:
+    """The job for opencae_runner plus what it means (supports, loads and where they came from).
+    mesh_scale multiplies the element size (1.0 = the default; a convergence study uses 1, 1/1.5, 1/2.25)."""
     std = load_standards()
     comp = design.component(part_id)
     method = (comp.get("manufacturing") or {}).get("method")
@@ -277,6 +279,8 @@ def plan(design: Design, part_id: str, drop: dict | None = None) -> dict:
     t_char = float(2 * mesh.volume / max(mesh.area, 1e-9))  # about half the wall thickness for thin walls
     walls = _wall_thickness(mesh)
     size = float(np.clip(min(1.5 * t_char, walls["median"]), 0.5, 4.0))
+    if mesh_scale != 1.0:
+        size *= mesh_scale
     job = {
         "name": f"{design.id}-{part_id}", "units": "mm-N-s", "material_id": material_id,
         "material": dict(std["structure"][mat_key]["value"], source=std["structure"][mat_key]["source"]),
@@ -314,13 +318,13 @@ def result_path(design: Design, part_id: str) -> Path:
 
 
 def run(design: Design, part_id: str, opencae: dict | None = None, keep_project: bool = True,
-        log=print, drop: dict | None = None) -> dict:
-    """Plan, run OpenCAE, judge, and write designs/<id>/fea/<part>.json. Returns that record."""
+        log=print, drop: dict | None = None, mesh_scale: float = 1.0, write: bool = True) -> dict:
+    """Plan, run OpenCAE, judge, and write designs/<id>/fea/<part>.json (unless write=False). Returns that record."""
     oc = opencae or find_opencae()
     if not oc["found"]:
         raise RuntimeError("OpenCAE not found. Set it once with: plane fea --setup --opencae-python <python of the "
                            "environment with OpenCAE's libraries> --opencae-root <OpenCAE folder>")
-    p = plan(design, part_id, drop=drop)
+    p = plan(design, part_id, drop=drop, mesh_scale=mesh_scale)
     job, meta = p["job"], p["meta"]
     work = Path(tempfile.mkdtemp(prefix=f"fea-{part_id}-"))
     try:
@@ -356,10 +360,66 @@ def run(design: Design, part_id: str, opencae: dict | None = None, keep_project:
     record.update({"design": design.id, "hash": part_hash(design, part_id),
                    "generated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                    "opencae_version": res.get("opencae_version")})
-    out = result_path(design, part_id)
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(record, indent=2) + "\n")
+    if write:
+        out = result_path(design, part_id)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps(record, indent=2) + "\n")
     return record
+
+
+# ------------------------------------------------------------------ mesh convergence
+CONV_KEY = "fea_convergence"
+
+
+def convergence_stats(f1: float, f2: float, f3: float, allowable: float, r: float = 1.5, fs3: float = 1.25,
+                      fs2: float = 3.0, p_max: float = 6.0) -> dict:
+    """Observed order, GCI band and verdict from three nested meshes (f1 finest, f3 coarsest). Pure maths."""
+    d12, d23 = f2 - f1, f3 - f2
+    p = None
+    if d12 != 0 and d23 != 0 and (d12 > 0) == (d23 > 0):
+        p = math.log(d23 / d12) / math.log(r)
+    ok = p is not None and 0 < p <= p_max and f1 != 0 and f2 != 0
+    if ok:
+        rp = r ** p
+        gci12 = fs3 * abs(d12 / f1) / (rp - 1)
+        gci23 = fs3 * abs(d23 / f2) / (rp - 1)
+        band, ra, method = gci12, gci23 / (rp * gci12), "three-mesh GCI"
+    else:
+        band, ra, method = fs2 * abs(d12 / f1) if f1 else float("inf"), None, "two-mesh band (p not usable)"
+    top = f1 * (1 + band)
+    return {"p": p, "band": band, "ra": ra, "method": method,
+            "sf_fine": allowable / f1 if f1 > 0 else 999.0,
+            "sf_banded": allowable / top if top > 0 else 999.0,
+            "verdict": "PASS" if top <= allowable else "FAIL"}
+
+
+def convergence(design: Design, part_id: str, opencae: dict | None = None, log=print, drop: dict | None = None,
+                ratio: float = 1.5) -> dict:
+    """Run three nested meshes (default size, /r, /r^2), write designs/<id>/fea/convergence/<part>.json.
+    Never touches designs/<id>/fea/<part>.json."""
+    k = load_standards()["structure"][CONV_KEY]["value"]
+    ratio = float(k["refinement_ratio"])
+    scales = [ratio ** -i for i in range(int(k["meshes"]))]  # coarse (default) to fine
+    recs = [run(design, part_id, opencae, keep_project=False, log=log, drop=drop, mesh_scale=sc, write=False)
+            for sc in scales]
+    allow = recs[0]["allowable_mpa"]
+    out = {"part": part_id, "design": design.id, "standards_key": STD + CONV_KEY, "allowable_mpa": allow,
+           "refinement_ratio": ratio, "meshes": [{"scale": round(sc, 4), "record": rc} for sc, rc in zip(scales, recs)],
+           "cases": []}
+    for i, c0 in enumerate(recs[0]["cases"]):
+        cs = [rc["cases"][i] for rc in recs]
+        if any(c.get("status") == "SKIP" or c["name"] != c0["name"] for c in cs):
+            continue
+        f3, f2, f1 = (c["max_von_mises_away_mpa"] for c in cs)
+        st = convergence_stats(f1, f2, f3, allow, ratio, float(k["fs_three_mesh"]), float(k["fs_two_mesh"]),
+                               float(k["p_max"]))
+        out["cases"].append({"name": c0["name"], "sizes_mm": [c["mesh_size_max_mm"] for c in cs][::-1],
+                             "nodes": [c["nodes"] for c in cs][::-1], "f_mpa": [f1, f2, f3], **st})
+    out["status"] = "FAIL" if any(c["verdict"] == "FAIL" for c in out["cases"]) else "PASS"
+    f = design.base_dir / "fea" / "convergence" / f"{part_id}.json"
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(json.dumps(out, indent=2) + "\n")
+    return out
 
 
 def judge(meta: dict, res: dict) -> dict:
