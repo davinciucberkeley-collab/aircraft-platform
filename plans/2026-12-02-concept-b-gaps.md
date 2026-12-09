@@ -7,7 +7,7 @@ Conductor: Opus (main session). Follows `standards/agents.md` v0.2. Continues `p
   - [x] Report page updated (same link, version 3).
   - [x] Fin-joint gap (R17 gap 1): B59 + B60 (R18 fixes)
   - [x] Mass basis (R17 gap 2): wing sourced (B58); fins 3 mm plywood per the user, density still a placeholder (B59)
-  - [ ] Finer yoke FEA mesh / convergence (R17 gap 3): next unit, after R18
+  - [ ] Finer yoke FEA mesh / convergence (R17 gap 3): S23 scout → D2 → B61
 
 ## Problem
 - **Fin joint:** each laser-cut fin (also the landing foot) is glued/slot-tab into the wing trailing edge, where MH 78 foam is 1-6.6 mm thick; the drop test puts about 70 N peak on each fin joint (92-94 N target at MTOW), rating a placeholder; no fin slot is cut in the wing mesh (the fin overlaps the wing by 681 mm³).
@@ -36,6 +36,8 @@ Wave 1: S21 and S22 in parallel → conductor decision → wave 2: B58 (wing fin
 | B59 | Builder | hard | Sonnet | brief `.../briefs/B59.md`: 3 mm plywood fins, root tab to the spar | shapes.yaml (fin, wing slot), plane.yaml (fin joint, mass), test-list, README; mesh + fea | 0 FAIL; SM 5-15 %; FEA PASS; baseline check exit 0 |
 | R18 | Reviewer | hard | Opus | wave diff | `reviews/2026-12-02-gaps-r18.md` | validators pasted; scorecard |
 | B60 | Builder | easy | Haiku | brief `.../briefs/B60.md`: R18 fixes (spar saddle, bench-test direction, text) | shapes.yaml, plane.yaml, README, test-list; mesh + fea | 0 FAIL; FEA PASS; watertight; SM 5-15 %; baseline exit 0 |
+| S23 | Scout | easy | Haiku | brief `.../briefs/S23.md` | `knowledge/approaches/fea-mesh-convergence.md` | 2+ convergence methods (refinement ratio, acceptance criterion, elements through thickness, singularity handling), each from an opened source; or none found |
+| B61 | Builder | hard | Sonnet | brief after S23 + conductor decision D2: a mesh-refinement option for `plane fea` (core/ + tests) and a yoke convergence study | core/aircraft_platform/fea.py, cli, tests; study results in designs/concept-b/fea/ or a study file | tests pass; existing fea results unchanged at default; study meets the chosen criterion or reports it doesn't |
 | AU7 | Auditor | easy | Haiku | this plan, agent log | report to conductor | end of wave 2 |
 
 ## AU7 follow-ups (conductor)
@@ -47,6 +49,8 @@ Wave 1: S21 and S22 in parallel → conductor decision → wave 2: B58 (wing fin
 - B60 attempt 1 (haiku): **stopped** on 2 FAIL, T1 interference spar/fin 3.2 mm³ each: the brief's polyline arc sat on r 5, so its chords cut the tube (conductor brief error, process miss). Amendment 1: arc at r 5.2 (glue line), 10° steps. Fix attempt 1 of 2 for this problem.
 - B60 attempt 2 (haiku): **pass.** Saddle r 5.2 at 10° steps; validate 124/46/0, FEA all PASS (yoke SF 3.37 min), baseline exit 0 (conductor verified), meshes watertight, fins 58 g, total 1126 g, SM 8.0 %; bench test now push-into-spar + side load; R18 text fixes done.
 - AU7 (haiku): see follow-ups above.
+
+- Gap 3 (FEA convergence): `plane fea` has no mesh-size option (size is fixed in core/aircraft_platform/fea.py), so a study needs a platform change. Scout first (S23), then D2 picks the method and criterion, then B61. Subtract/modify check: no existing option to reuse; the change is a parameter on the existing command, not a new tool.
 
 ## Overrides
 - None.
