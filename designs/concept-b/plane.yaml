@@ -54,7 +54,7 @@ components:
   # Planform: the equal-area rectangle of the wing plus the elevons, as the planform check measures it (leading edge to elevon trailing edge, about 220 x 1000 + 2 x 50 x 380 = 258000 mm2),
   # so root_chord = tip_chord = 258 (258 x 1000 = 258000 mm2) before B56.
   # B56: root_chord = tip_chord = 255.3 (255300 mm2) to match the measured wing outline (255320 mm2); the pivot-block pockets remove ~676 mm2 of leading edge, B56.
-  # foam core mass = mesh volume 4059812 mm³ × 40 kg/m³ = 162 g (Depron extruded polystyrene datasheet via S22, used as the XPS proxy, conservative end); covering/tape/glue not included (placeholder: none modelled).
+  # foam core mass = mesh volume 4051748 mm³ × 40 kg/m³ = 162 g (B59: slots cut for the fin tabs) (Depron extruded polystyrene datasheet via S22, used as the XPS proxy, conservative end); covering/tape/glue not included (placeholder: none modelled).
   - id: wing
     type: wing
     description: Hot-wired XPS foam flying wing, MH 78 airfoil, carbon tube spar
@@ -305,21 +305,23 @@ components:
     mass_g: 20.9
     manufacturing: {method: purchased, part_number: "Holybro pitot tube with tubing (PT40/PT60 class; derived mass)"}
 
-  # Landing fins at the trailing edge, spread wide (y = +-400), vertical, extending +-120 mm in z, doubling as landing feet (sits nose-up).
-  # Rectangular 110 x 240 so the whole trailing edge (x = 250) touches the ground. Size and mass 20 g: placeholder - not from source.
+  # Landing fins at the trailing edge, spread wide (y = +-400), vertical, extending +-120 mm in z, doubling as landing feet (sits nose-up). Root tab x 110..190 passes through a wing slot to the spar (B59, D1).
+  # 3 mm birch plywood (user decision 2026-12-09); density 700 kg/m3 placeholder - not from source; mass = mesh volume V mm3 x 700 kg/m3 = 82923 mm3 x 700e-9 kg/mm3 = 58 g. Size 110 x 240: placeholder - not from source.
   - id: fin_r
     type: tail_surface
-    description: Trailing-edge fin, also the landing foot in hover
+    description: Trailing-edge plywood fin with a root tab to the spar, also the landing foot in hover
     geometry: {mesh: {file: meshes/fin_r.stl}}
     position: [0, 0, 0]
-    mass_g: 20
+    mass_g: 58
+    material: birch-plywood
     manufacturing: {method: laser-cut, machine: jacobs-laser}
   - id: fin_l
     type: tail_surface
-    description: Trailing-edge fin, also the landing foot in hover
+    description: Trailing-edge plywood fin with a root tab to the spar, also the landing foot in hover
     geometry: {mesh: {file: meshes/fin_l.stl}}
     position: [0, 0, 0]
-    mass_g: 20
+    mass_g: 58
+    material: birch-plywood
     manufacturing: {method: laser-cut, machine: jacobs-laser}
 
 attachments:
@@ -399,9 +401,9 @@ attachments:
   # Pitot: rear end in a foam channel cut into the leading edge (B45); embed_ok true, overlap about 28 % of its length inside the wing (about 18 % of its volume by R13's estimate; limit 35 %); rating placeholder, bench test on test-list.md.
   - {id: pitot-mount, parent: wing, child: pitot, method: glued, location: [10, 71, 0], embed_ok: true, rated_load_n: 10, rating_basis: placeholder, description: "pitot tube glued into a foam channel cut into the leading edge; rating placeholder"}
   # Rating placeholder 80 N: not from source, below the drop peak (see the fin rows in test-list.md, targets regenerated from validate at the current mass), not checked. Bench test on test-list.md.
-  - {id: fin-r, parent: wing, child: fin_r, method: slot-tab, location: [205, 400, 0], embed_ok: true, rated_load_n: 80, rating_basis: placeholder, description: "fin epoxied into a slot in the trailing edge; rating placeholder 80 N"}
+  - {id: fin-r, parent: wing, child: fin_r, method: slot-tab, location: [150, 400, 0], embed_ok: true, rated_load_n: 80, rating_basis: placeholder, description: "plywood fin root tab through a wing slot, epoxied to the aft face of the carbon spar and to both foam slot walls; rating placeholder 80 N"}
   # Rating placeholder 80 N: not from source, below the drop peak (see the fin rows in test-list.md, targets regenerated from validate at the current mass), not checked. Bench test on test-list.md.
-  - {id: fin-l, parent: wing, child: fin_l, method: slot-tab, location: [205, -400, 0], embed_ok: true, rated_load_n: 80, rating_basis: placeholder, description: "fin epoxied into a slot in the trailing edge; rating placeholder 80 N"}
+  - {id: fin-l, parent: wing, child: fin_l, method: slot-tab, location: [150, -400, 0], embed_ok: true, rated_load_n: 80, rating_basis: placeholder, description: "plywood fin root tab through a wing slot, epoxied to the aft face of the carbon spar and to both foam slot walls; rating placeholder 80 N"}
 
 notes: >
   First build of concept B. Masses, sizes, ratings and tilt trim poses marked placeholder are not from a source; the

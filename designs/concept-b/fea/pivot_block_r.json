@@ -32,18 +32,18 @@
     {
       "name": "landing",
       "status": "PASS",
-      "max_von_mises_away_mpa": 0.541,
-      "max_von_mises_mpa": 0.541,
-      "safety_factor_at_ultimate": 23.28,
+      "max_von_mises_away_mpa": 0.546,
+      "max_von_mises_mpa": 0.546,
+      "safety_factor_at_ultimate": 23.08,
       "max_displacement_mm": 0.0007,
       "nodes": 7421,
       "mesh_size_max_mm": 4.0,
       "equilibrium_ok": true,
       "load_share_on_clamped_faces": 0.201,
       "location_mm": [
-        -24.83,
+        -24.0,
         275.5,
-        -2.83
+        3.46
       ],
       "project": ".studio/fea/concept-b/pivot_block_r/concept-b-pivot_block_r-landing.ocae",
       "report": ".studio/fea/concept-b/pivot_block_r/concept-b-pivot_block_r-landing_report.html",
@@ -82,14 +82,14 @@
         {
           "name": "bearing-near-r from bearing_near_r",
           "force_n": [
-            24.828,
-            -3.922,
-            -0.203
+            25.051,
+            -3.884,
+            -0.037
           ],
           "moment_nmm": [
             -3.56,
-            0.75,
-            0.03
+            0.77,
+            0.0
           ],
           "at_mm": [
             -22.0,
@@ -100,9 +100,9 @@
         {
           "name": "bearing-far-r from bearing_far_r",
           "force_n": [
-            0.303,
-            0.006,
-            -0.007
+            0.338,
+            0.008,
+            -0.006
           ],
           "moment_nmm": [
             0.0,
@@ -163,7 +163,7 @@
   "status": "PASS",
   "worst_case": "thrust",
   "design": "concept-b",
-  "hash": "7237bae19d7a5e77",
-  "generated": "2026-12-02T18:35:48+00:00",
+  "hash": "7a0b3a0c15cc8922",
+  "generated": "2026-12-09T18:32:57+00:00",
   "opencae_version": "0.2.0"
 }

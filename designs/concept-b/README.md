@@ -2,28 +2,28 @@
 
 ## What it is
 
-A tilt-rotor tailsitter flying wing for the DBF requirements: current design mass 1050 g (MTOW requirement 1470 g), cruise 17 m/s, stall at or below 13.08 m/s. It is modelled on the TU Delft TRE tailsitter (arXiv 2503.02158). It uses no concept A parts (user decision D4). Two motors sit at the leading edge on tilting pivot blocks, two elevons give roll and pitch, and two trailing-edge fins double as landing feet.
+A tilt-rotor tailsitter flying wing for the DBF requirements: current design mass 1126 g (MTOW requirement 1470 g), cruise 17 m/s, stall at or below 13.08 m/s. It is modelled on the TU Delft TRE tailsitter (arXiv 2503.02158). It uses no concept A parts (user decision D4). Two motors sit at the leading edge on tilting pivot blocks, two elevons give roll and pitch, and two trailing-edge fins double as landing feet.
 
 Sources: [plan](../../plans/2026-11-30-new-plane.md), [winged VTOL concept](../../knowledge/approaches/winged-vtol-concept.md), [tiltrotor tailsitter mechanism](../../knowledge/approaches/tiltrotor-tailsitter-mechanism.md).
 
 ## Status
 
-Fresh run (B58, 2026-12-02): `plane validate designs/concept-b --tier all --format json`. Result: 124 PASS, 46 SKIP, 0 FAIL. `accepted` is false, so `plane validate` exits 1. The 46 SKIPs are the known ones in `designs/concept-b/baseline.json`.
+Fresh run (B59, 2026-12-09, plywood fins tied into the spar): `plane validate designs/concept-b --tier all --format json`. Result: 124 PASS, 46 SKIP, 0 FAIL. `accepted` is false, so `plane validate` exits 1. The SKIPs are the known ones in `designs/concept-b/baseline.json` (fin joint messages now carry the new loads).
 
 | Item | Result |
 |---|---|
 | Counts | 124 PASS / 46 SKIP / 0 FAIL |
-| Mass (T3.mass) | 1050 g vs MTOW 1470 g: PASS |
-| Hover T/W (T3.hover_tw) | 2.59 (minimum 1.5): PASS |
-| Stall (T3.stall) | 9.5 m/s at 41.1 g/dm^2 (requirement at most 13.08 m/s): PASS |
-| Static margin (T3.static_margin) | 13.1% MAC, CG x 43 mm (target 5% to 15%): PASS |
+| Mass (T3.mass) | 1126 g vs MTOW 1470 g: PASS |
+| Hover T/W (T3.hover_tw) | 2.42 (minimum 1.5): PASS |
+| Stall (T3.stall) | 9.8 m/s at 44.1 g/dm^2 (requirement at most 13.08 m/s): PASS |
+| Static margin (T3.static_margin) | 8.0% MAC, CG x 56 mm (target 5% to 15%): PASS |
 | Lateral CG (T3.lateral_cg) | 0.2% of span offset (limit 2%): PASS |
 | Hover moment (T2.hover_moment) | 0.08 N m: PASS |
 | Drop test (T2.sim_drop_loads) | 6 PASS (ESCs, flight controller, receiver, GPS and airspeed mounts). 23 SKIP, one per joint, because the joint rating is a placeholder. |
 | Joint loads (T2.joint_load) | 6 PASS (the same six mounts). 23 SKIP, one per joint, because the joint rating is a placeholder. |
 | FEA, pivot blocks (T2.fea_strength) | Landing SF 19.9 to 23.3; thrust SF 4.0 (right) and 5.8 (left): PASS. Minimum SF for the printed pivot block: 4.0 (thrust). |
 | FEA, yokes (T2.fea_strength) | 7 mm motor plate. Landing SF 3.5 (right) and 3.4 (left); thrust SF 5.7 and 6.2: PASS. Minimum SF for the printed yoke: 3.4 (landing, left). The yoke landing SF was 0.85 and 0.88 at 5 mm, so the plate was made 7 mm deep (fallback in AD2). |
-| Part 107 mass (T5.part107_mass) | 1050 g vs 24947 g: PASS |
+| Part 107 mass (T5.part107_mass) | 1126 g vs 24947 g: PASS |
 
 Not accepted until the bench tests in [test-list.md](test-list.md) are entered as sourced ratings.
 
@@ -48,7 +48,7 @@ Not accepted until the bench tests in [test-list.md](test-list.md) are entered a
 | Elevon servos, 2 x EMAX ES08MD II | 12 each | Sourced: ELV retailer listing |
 | Flight controller, Holybro Kakute H7 Wing | 28 | Sourced: [ArduPilot](https://ardupilot.org/plane/docs/common-kakuteh7wing.html) |
 | ESCs, 2 x Cobra 40 A | 48.4 each | Sourced: [Cobra 40 A](https://www.cobramotorsusa.com/esc-40amp.html) |
-| Wing, hot-wired XPS (foam core = mesh volume x 40 kg/m^3, Depron/XPS proxy via S22) | 162 | Sourced density, mesh volume (4059812 mm^3) |
+| Wing, hot-wired XPS (foam core = mesh volume x 40 kg/m^3, Depron/XPS proxy via S22) | 162 | Sourced density, mesh volume (4051748 mm^3) |
 | Carbon tube spar | 25 | Placeholder |
 | Pivot blocks, 2 x printed PETG | 35 each | Placeholder |
 | Elevons, 2 x XPS | 18 each | Placeholder |
@@ -56,7 +56,7 @@ Not accepted until the bench tests in [test-list.md](test-list.md) are entered a
 | GPS, Holybro M10 GPS V2 | 36.8 | Sourced: [Holybro](https://holybro.com/products/m9n-m10-gps-v2) |
 | Airspeed sensor, Holybro I2C (MS5525DSO) | 4.1 | Sourced: [Holybro](https://holybro.com/products/digital-air-speed-sensor-standard) |
 | Pitot tube with tubing | 20.9 | Placeholder, derived from the DLVR kit page |
-| Fins, 2 x | 20 each | Placeholder |
+| Fins, 2 x 3 mm birch plywood (mesh volume 82923 mm^3 x 700 kg/m^3) | 58 each | Material is a user decision (2026-12-09); density 700 kg/m^3 placeholder - not from source |
 
 Sources, sizes and placement reasons: see the comments in plane.yaml and knowledge/approaches/concept-b-part-masses.md.
 
@@ -80,7 +80,7 @@ Every value still marked "placeholder - not from source" (or `rating_basis: plac
 - **Pivot blocks:** mass (35 g) and box (30 x 24 x 30). Replace by weighing the printed block; the print size is a decision.
 - **Motors and props:** motor shaft (radius 2.5, length 11) and prop disc thickness (10 mm) are placeholders. The motor can (OD 43, body 36 mm) is from the Cobra page (R17). Replace the shaft and prop disc by measuring the Cobra C-3510/20. Prop mass is sourced (11.9 g).
 - **ESCs:** none. Mass, model and box size (64 x 26 x 13) are sourced from the Cobra 40 A page.
-- **Fins:** size (110 x 240) and mass (20 g). Replace with a design decision, then weigh the laser-cut part.
+- **Fins:** material is decided (3 mm birch plywood, user decision 2026-12-09, root tab through a wing slot to the spar). Density (700 kg/m^3), size (110 x 240) and mass (58 g) are still placeholders. Replace with a plywood datasheet or a weighed sheet, then weigh the laser-cut part.
 - **Joint ratings (23 joints):** `rated_load_n` with `rating_basis: placeholder`. Replace with bench tests in [test-list.md](test-list.md) and enter the results as sourced ratings.
 
 The flight controller has no placeholder left (Kakute H7 Wing, sourced above).
