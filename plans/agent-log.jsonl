@@ -316,3 +316,10 @@
 {"ts": "2026-12-09T18:31:30+00:00", "event": "agent_done", "step": "B59", "subagent_type": "builder", "model": "sonnet", "description": "B59 plywood fin spar tab", "plan": "plans/2026-12-02-concept-b-gaps.md", "usage": {}, "caller": "main"}
 {"ts": "2026-12-09T18:31:45+00:00", "event": "subagent_stop", "agent_id": "a5dd63603071e010f", "agent_type": ""}
 {"ts": "2026-12-09T18:35:33+00:00", "event": "subagent_stop", "agent_id": "a086f6d307b462357", "agent_type": "builder"}
+{"ts": "2026-12-09T18:36:48+00:00", "event": "agent_done", "step": "R18", "subagent_type": "reviewer", "model": "opus", "description": "R18 review gaps wave", "plan": "plans/2026-12-02-concept-b-gaps.md", "usage": {}, "caller": "main"}
+{"ts": "2026-12-09T18:36:49+00:00", "event": "agent_done", "step": "AU7", "subagent_type": "auditor", "model": "haiku", "description": "AU7 audit gaps wave", "plan": "plans/2026-12-02-concept-b-gaps.md", "usage": {}, "caller": "main"}
+{"ts": "2026-12-09T18:37:16+00:00", "event": "subagent_stop", "agent_id": "a33d9fed6f4144eb5", "agent_type": ""}
+{"ts": "2026-12-09T18:37:21+00:00", "event": "subagent_stop", "agent_id": "ada071a7795852fef", "agent_type": "auditor"}
+{"ts": "2026-12-09T18:37:42+00:00", "event": "bash_write_violation", "caller": "reviewer", "files": ["plans/2026-12-02-concept-b-gaps.md"]}
+{"ts": "2026-12-09T18:37:46+00:00", "event": "subagent_stop", "agent_id": "a72eedc8e39e22ad7", "agent_type": ""}
+{"ts": "2026-12-09T18:41:34+00:00", "event": "subagent_stop", "agent_id": "a5d1812830d6f4bc5", "agent_type": "reviewer"}

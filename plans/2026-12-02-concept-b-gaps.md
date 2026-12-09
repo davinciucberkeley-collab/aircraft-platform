@@ -5,9 +5,9 @@ Conductor: Opus (main session). Follows `standards/agents.md` v0.2. Continues `p
 ## Request (user's words), task checklist
 - [ ] "yes do both, first update the report then keep working" (after: "update your shared report page … or start on the fin-joint gap next?")
   - [x] Report page updated (same link, version 3).
-  - [ ] Fin-joint gap (R17 gap 1)
-  - [ ] Mass basis: wing and fin material densities (R17 gap 2): wing done (B58); fins wait on the user's material
-  - [ ] Finer yoke FEA mesh / convergence (R17 gap 3): later unit, after 1-2
+  - [x] Fin-joint gap (R17 gap 1): B59, pending R18
+  - [x] Mass basis (R17 gap 2): wing sourced (B58); fins 3 mm plywood per the user, density still a placeholder (B59)
+  - [ ] Finer yoke FEA mesh / convergence (R17 gap 3): next unit, after R18
 
 ## Problem
 - **Fin joint:** each laser-cut fin (also the landing foot) is glued/slot-tab into the wing trailing edge, where MH 78 foam is 1-6.6 mm thick; the drop test puts about 70 N peak on each fin joint (92-94 N target at MTOW), rating a placeholder; no fin slot is cut in the wing mesh (the fin overlaps the wing by 681 mm³).
@@ -35,7 +35,16 @@ Wave 1: S21 and S22 in parallel → conductor decision → wave 2: B58 (wing fin
 | B58 | Builder | easy | Haiku | brief `.../briefs/B58.md`: wing mass from S22 density | plane.yaml wing mass + comment, README; fea rerun | 0 FAIL; SM 5-15 % (stop if not); baseline check exit 0; mass cites S22 |
 | B59 | Builder | hard | Sonnet | brief `.../briefs/B59.md`: 3 mm plywood fins, root tab to the spar | shapes.yaml (fin, wing slot), plane.yaml (fin joint, mass), test-list, README; mesh + fea | 0 FAIL; SM 5-15 %; FEA PASS; baseline check exit 0 |
 | R18 | Reviewer | hard | Opus | wave diff | `reviews/2026-12-02-gaps-r18.md` | validators pasted; scorecard |
+| B60 | Builder | easy | Haiku | brief `.../briefs/B60.md`: R18 fixes (spar saddle, bench-test direction, text) | shapes.yaml, plane.yaml, README, test-list; mesh + fea | 0 FAIL; FEA PASS; watertight; SM 5-15 %; baseline exit 0 |
 | AU7 | Auditor | easy | Haiku | this plan, agent log | report to conductor | end of wave 2 |
+
+## AU7 follow-ups (conductor)
+- Subtract-first record for D1 (AU7 finding): removing or reshaping the trailing-edge foam can't help, because the foam there is only 1-6.6 mm thick and the fin carries ~73 N in the drop. A bigger glue pad on the same thin foam still loads the same thin skin. The chosen fix adds no new part: it modifies the fin outline (a forward tab) and subtracts a slot from the wing, so the load goes into the carbon spar.
+- The AU7 'R18 missing' finding was a misread: R18 was still running at audit time. The visual request is recorded in the 2026-12-09 user line above (renders sent twice: before and after B59).
+- AU7 commit timing: cfa16b2 was committed before B59 launched; the agent_done 8 s later is a hook timestamp artefact, not a concurrent agent. 6ad65e6 vs a subagent_stop 10 s later: same pattern; no agent had files open.
+
+- R18 (opus): no blocking issues; validate 124/46/0, baseline exit 0. Medium: flat tab front touches the round spar on one line (fix: R5 saddle, slot from x 105); bench test pulled the wrong way (landing pushes the fin into the spar). Low: stale texts (foam density note, plywood material entry, fin rating comment, README pivot SF, test-list credit). All go to B60 (modify, no new parts).
+- AU7 (haiku): see follow-ups above.
 
 ## Overrides
 - None.
