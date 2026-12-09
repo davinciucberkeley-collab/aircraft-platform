@@ -7,7 +7,7 @@ Conductor: Opus (main session). Follows `standards/agents.md` v0.2. Continues `p
   - [x] Report page updated (same link, version 3).
   - [x] Fin-joint gap (R17 gap 1): B59 + B60 (R18 fixes)
   - [x] Mass basis (R17 gap 2): wing sourced (B58); fins 3 mm plywood per the user, density still a placeholder (B59)
-  - [x] Finer yoke FEA mesh / convergence (R17 gap 3): B61 study done (passes with band; yoke_l corner not converged → fillet follow-up)
+  - [ ] Finer yoke FEA mesh / convergence (R17 gap 3): **reopened by R19** (fallback maths wrong; yoke_l fails under the sources' formula) → B63 (reproducible meshes) → B64 (maths, NOT CONVERGED) → B65 (pin bore through)
 
 ## Problem
 - **Fin joint:** each laser-cut fin (also the landing foot) is glued/slot-tab into the wing trailing edge, where MH 78 foam is 1-6.6 mm thick; the drop test puts about 70 N peak on each fin joint (92-94 N target at MTOW), rating a placeholder; no fin slot is cut in the wing mesh (the fin overlaps the wing by 681 mm³).
@@ -40,6 +40,9 @@ Wave 1: S21 and S22 in parallel → conductor decision → wave 2: B58 (wing fin
 | B61 | Builder | hard | Sonnet | brief `.../briefs/B61.md` (D2): `plane fea --convergence` (core/ + tests + standards entry) and the yoke convergence study | core/aircraft_platform/fea.py, cli, tests; study results in designs/concept-b/fea/ or a study file | tests pass; existing fea results unchanged at default; study meets the chosen criterion or reports it doesn't |
 | B62 | Builder | easy | Haiku | rerun `plane fea designs/concept-a --all` (its 28 stored results hash the standards file, staled by the fea_convergence entry) | designs/concept-a/fea/*.json | same verdicts and SFs as before; baseline check --all exit 0 |
 | R19 | Reviewer | hard | Opus | diff c5af43c..df0637c (B60, B61, B62, standards entry) | `reviews/2026-12-09-gaps-r19.md` | validators and tests pasted; scorecard; verdict on the convergence method and the yoke corner |
+| B63 | Builder | hard | Sonnet | brief `.../briefs/B63.md`: FEA meshing reproducible (R19 high) | opencae_runner.py/fea.py fix + test; FEA reruns if meshes change | repeat runs identical; suite green; FEA all PASS; baseline exit 0 |
+| B64 | Builder | hard | Sonnet | brief `.../briefs/B64.md`: convergence maths per sources, NOT CONVERGED verdict (R19 blocking) | fea.py, cli.py, tests, README; study rerun | suite green; study rerun; README honest; 0 FAIL; baseline exit 0 |
+| B65 | Builder | hard | Sonnet | brief `.../briefs/B65.md` (finalised after B64): yoke pin bore through, then fillet if needed | shapes.yaml; mesh, fea, convergence | 0 FAIL; FEA PASS; convergence result reported |
 | AU7 | Auditor | easy | Haiku | this plan, agent log | report to conductor | end of wave 2 |
 
 ## AU7 follow-ups (conductor)
@@ -64,6 +67,9 @@ Wave 1: S21 and S22 in parallel → conductor decision → wave 2: B58 (wing fin
 - Design follow-up (not started): a fillet at the yoke lug/plate corner would remove the singularity; needs a conductor decision on radius and a re-run of the study.
 
 - B62 (haiku): stopped on its own ±2 % rule. 64/68 SFs identical; all statuses unchanged (all PASS); baseline check --all exit 0. The 4 cge-003 struts moved a lot (e.g. ll landing 12.33 → 5.98, ur 6.35 → 8.84). Conductor check: the old records date from 2026-11-17 (before commit 53109f4 changed the OpenCAE path) and use the 'direct-mesh' route with different node counts (19344 → 18495); the peaks sit at the same corner in both. So it is a mesher/version change exposing a non-converged corner peak, the same issue the yoke study found, not caused by this wave. Conductor decision: accept the rerun (verdicts unchanged; the lowest cge-003 SF is now 4.14). Follow-up: run `--convergence` on concept-a cge-003 and consider fillets there too.
+
+- R19 (opus): **blocking:** the D2 two-mesh fallback (3 x relative change, PASS when p ≤ 0) is not the sources' formula; under it yoke_l fails. yoke_r is not converged either (mirror yokes' peaks differ 19-28 % on the same mesh; meshes refine by ~1.23-1.31, not 1.5). B62's cause was misstated: mesh nondeterminism. The peak is on the blind pin-bore floor, not the lug/plate edge. Hashing the whole standards file is the safe direction (a key-tracking hash is better later). Conductor process miss: D2 was my formula, not the sources'; and I inferred B62's cause from dates instead of a rerun (R19 H3).
+- D3 (conductor): (1) reproducible meshing first (B63); (2) maths per sources: effective r from node counts, three-mesh GCI only, NOT CONVERGED when p isn't usable, no ad-hoc fallback (B64; conductor updates the standards entry); (3) geometry: subtract first, pin bore through (B65). Key-tracking hash: later.
 
 ## Overrides
 - None.

@@ -161,3 +161,4 @@ The main session (conductor) may not edit core/, tests/, designs/, schema/ or .g
 | 2026-12-09 | designs/concept-a/fea/wng-008-lu.json | Commit only: B62 (concept-a FEA rerun after the standards hash change); row added before its commit. |
 | 2026-12-09 | designs/concept-a/fea/wng-008-rl.json | Commit only: B62 (concept-a FEA rerun after the standards hash change); row added before its commit. |
 | 2026-12-09 | designs/concept-a/fea/wng-008-ru.json | Commit only: B62 (concept-a FEA rerun after the standards hash change); row added before its commit. |
+| 2026-12-09 | standards/design-standards.yaml | Conductor: correct structure.fea_convergence per R19 (D3): drop the ad-hoc two-mesh fallback, add NOT CONVERGED, effective ratio from node counts. |
