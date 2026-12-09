@@ -102,7 +102,7 @@
           "name": "E-GER-06 from ger-002-lr",
           "force_n": [
             0.01,
-            -0.0,
+            0.0,
             0.0
           ],
           "moment_nmm": [
@@ -122,7 +122,7 @@
   "status": "PASS",
   "worst_case": "landing",
   "design": "concept-a",
-  "hash": "479fc2ee9b071466",
-  "generated": "2026-11-17T07:12:35+00:00",
+  "hash": "af957729dbe71e39",
+  "generated": "2026-12-09T19:20:42+00:00",
   "opencae_version": "0.2.0"
 }

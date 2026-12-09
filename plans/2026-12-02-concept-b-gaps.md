@@ -62,6 +62,8 @@ Wave 1: S21 and S22 in parallel → conductor decision → wave 2: B58 (wing fin
 - Side effect: the FEA record hash includes the standards file, so the new entry staled concept-a's 28 stored results (baseline check exit 1, concept-a only) → B62 rerun. Follow-up for review: hash only the standards keys FEA uses, so unrelated standards entries don't stale every result.
 - Design follow-up (not started): a fillet at the yoke lug/plate corner would remove the singularity; needs a conductor decision on radius and a re-run of the study.
 
+- B62 (haiku): stopped on its own ±2 % rule. 64/68 SFs identical; all statuses unchanged (all PASS); baseline check --all exit 0. The 4 cge-003 struts moved a lot (e.g. ll landing 12.33 → 5.98, ur 6.35 → 8.84). Conductor check: the old records date from 2026-11-17 (before commit 53109f4 changed the OpenCAE path) and use the 'direct-mesh' route with different node counts (19344 → 18495); the peaks sit at the same corner in both. So it is a mesher/version change exposing a non-converged corner peak, the same issue the yoke study found, not caused by this wave. Conductor decision: accept the rerun (verdicts unchanged; the lowest cge-003 SF is now 4.14). Follow-up: run `--convergence` on concept-a cge-003 and consider fillets there too.
+
 ## Overrides
 - None.
 

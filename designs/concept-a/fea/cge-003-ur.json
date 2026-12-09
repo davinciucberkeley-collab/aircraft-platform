@@ -27,18 +27,18 @@
     {
       "name": "landing",
       "status": "PASS",
-      "max_von_mises_away_mpa": 1.984,
-      "max_von_mises_mpa": 1.984,
-      "safety_factor_at_ultimate": 6.35,
-      "max_displacement_mm": 0.0072,
-      "nodes": 18315,
+      "max_von_mises_away_mpa": 1.426,
+      "max_von_mises_mpa": 1.426,
+      "safety_factor_at_ultimate": 8.84,
+      "max_displacement_mm": 0.0074,
+      "nodes": 18106,
       "mesh_size_max_mm": 4.0,
       "equilibrium_ok": true,
-      "load_share_on_clamped_faces": 0.0,
+      "load_share_on_clamped_faces": 0.001,
       "location_mm": [
-        -81.54,
-        234.38,
-        162.25
+        -81.36,
+        232.68,
+        162.77
       ],
       "project": ".studio/fea/concept-a/cge-003-ur/direct-landing",
       "report": null,
@@ -48,18 +48,18 @@
     {
       "name": "thrust",
       "status": "PASS",
-      "max_von_mises_away_mpa": 1.867,
-      "max_von_mises_mpa": 1.867,
-      "safety_factor_at_ultimate": 6.75,
-      "max_displacement_mm": 0.0064,
-      "nodes": 18315,
+      "max_von_mises_away_mpa": 1.281,
+      "max_von_mises_mpa": 1.281,
+      "safety_factor_at_ultimate": 9.83,
+      "max_displacement_mm": 0.0067,
+      "nodes": 18106,
       "mesh_size_max_mm": 4.0,
       "equilibrium_ok": true,
       "load_share_on_clamped_faces": 0.0,
       "location_mm": [
-        -81.54,
-        234.38,
-        162.25
+        -81.43,
+        232.92,
+        162.78
       ],
       "project": ".studio/fea/concept-a/cge-003-ur/direct-thrust",
       "report": null,
@@ -124,7 +124,7 @@
   "status": "PASS",
   "worst_case": "landing",
   "design": "concept-a",
-  "hash": "28300f2d4f885997",
-  "generated": "2026-11-17T07:09:43+00:00",
+  "hash": "c001bcbc521ad186",
+  "generated": "2026-12-09T19:17:48+00:00",
   "opencae_version": "0.2.0"
 }

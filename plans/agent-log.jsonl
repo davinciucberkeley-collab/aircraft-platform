@@ -340,3 +340,7 @@
 {"ts": "2026-12-09T18:57:27+00:00", "event": "subagent_stop", "agent_id": "a2a849e65ff35d8d4", "agent_type": "builder"}
 {"ts": "2026-12-09T18:57:54+00:00", "event": "subagent_stop", "agent_id": "a9c3f3df759be61cb", "agent_type": ""}
 {"ts": "2026-12-09T19:04:34+00:00", "event": "subagent_stop", "agent_id": "a2a849e65ff35d8d4", "agent_type": "builder"}
+{"ts": "2026-12-09T19:09:44+00:00", "event": "bash_write_violation", "caller": "main session", "files": ["designs/concept-b/fea/convergence/yoke_l.json", "designs/concept-b/fea/convergence/yoke_r.json"]}
+{"ts": "2026-12-09T19:09:54+00:00", "event": "agent_done", "step": "B62", "subagent_type": "builder", "model": "haiku", "description": "B62 rerun concept-a FEA", "plan": "plans/2026-12-02-concept-b-gaps.md", "usage": {}, "caller": "main"}
+{"ts": "2026-12-09T19:10:06+00:00", "event": "subagent_stop", "agent_id": "a3b795de4ce514234", "agent_type": ""}
+{"ts": "2026-12-09T19:22:28+00:00", "event": "subagent_stop", "agent_id": "ac1a346bfb5867456", "agent_type": "builder"}
