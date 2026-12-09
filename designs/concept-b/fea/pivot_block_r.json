@@ -83,8 +83,8 @@
           "name": "bearing-near-r from bearing_near_r",
           "force_n": [
             25.051,
-            -3.884,
-            -0.037
+            -3.885,
+            -0.034
           ],
           "moment_nmm": [
             -3.56,
@@ -163,7 +163,7 @@
   "status": "PASS",
   "worst_case": "thrust",
   "design": "concept-b",
-  "hash": "7a0b3a0c15cc8922",
-  "generated": "2026-12-09T18:32:57+00:00",
+  "hash": "e716fc894a4a1414",
+  "generated": "2026-12-09T18:45:20+00:00",
   "opencae_version": "0.2.0"
 }

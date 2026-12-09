@@ -110,3 +110,14 @@ The main session (conductor) may not edit core/, tests/, designs/, schema/ or .g
 | 2026-12-09 | designs/concept-b/meshes/wing.stl | Commit only: B59 (plywood fins, spar tab); row added before its commit. |
 | 2026-12-09 | designs/concept-b/plane.yaml | Commit only: B59 (plywood fins, spar tab); row added before its commit. |
 | 2026-12-09 | designs/concept-b/test-list.md | Commit only: B59 (plywood fins, spar tab); row added before its commit. |
+| 2026-12-09 | designs/concept-b/README.md | Commit only: B60 (R18 fixes: spar saddle, bench-test direction, texts); row added before its commit. |
+| 2026-12-09 | designs/concept-b/cad/shapes.yaml | Commit only: B60 (R18 fixes: spar saddle, bench-test direction, texts); row added before its commit. |
+| 2026-12-09 | designs/concept-b/fea/pivot_block_l.json | Commit only: B60 (R18 fixes: spar saddle, bench-test direction, texts); row added before its commit. |
+| 2026-12-09 | designs/concept-b/fea/pivot_block_r.json | Commit only: B60 (R18 fixes: spar saddle, bench-test direction, texts); row added before its commit. |
+| 2026-12-09 | designs/concept-b/fea/yoke_l.json | Commit only: B60 (R18 fixes: spar saddle, bench-test direction, texts); row added before its commit. |
+| 2026-12-09 | designs/concept-b/fea/yoke_r.json | Commit only: B60 (R18 fixes: spar saddle, bench-test direction, texts); row added before its commit. |
+| 2026-12-09 | designs/concept-b/meshes/fin_l.stl | Commit only: B60 (R18 fixes: spar saddle, bench-test direction, texts); row added before its commit. |
+| 2026-12-09 | designs/concept-b/meshes/fin_r.stl | Commit only: B60 (R18 fixes: spar saddle, bench-test direction, texts); row added before its commit. |
+| 2026-12-09 | designs/concept-b/meshes/wing.stl | Commit only: B60 (R18 fixes: spar saddle, bench-test direction, texts); row added before its commit. |
+| 2026-12-09 | designs/concept-b/plane.yaml | Commit only: B60 (R18 fixes: spar saddle, bench-test direction, texts); row added before its commit. |
+| 2026-12-09 | designs/concept-b/test-list.md | Commit only: B60 (R18 fixes: spar saddle, bench-test direction, texts); row added before its commit. |

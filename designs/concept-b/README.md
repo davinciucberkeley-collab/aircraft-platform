@@ -21,7 +21,7 @@ Fresh run (B59, 2026-12-09, plywood fins tied into the spar): `plane validate de
 | Hover moment (T2.hover_moment) | 0.08 N m: PASS |
 | Drop test (T2.sim_drop_loads) | 6 PASS (ESCs, flight controller, receiver, GPS and airspeed mounts). 23 SKIP, one per joint, because the joint rating is a placeholder. |
 | Joint loads (T2.joint_load) | 6 PASS (the same six mounts). 23 SKIP, one per joint, because the joint rating is a placeholder. |
-| FEA, pivot blocks (T2.fea_strength) | Landing SF 19.9 to 23.3; thrust SF 4.0 (right) and 5.8 (left): PASS. Minimum SF for the printed pivot block: 4.0 (thrust). |
+| FEA, pivot blocks (T2.fea_strength) | Landing SF 19.8 to 23.1; thrust SF 4.0 (right) and 5.8 (left): PASS. Minimum SF for the printed pivot block: 4.0 (thrust). |
 | FEA, yokes (T2.fea_strength) | 7 mm motor plate. Landing SF 3.5 (right) and 3.4 (left); thrust SF 5.7 and 6.2: PASS. Minimum SF for the printed yoke: 3.4 (landing, left). The yoke landing SF was 0.85 and 0.88 at 5 mm, so the plate was made 7 mm deep (fallback in AD2). |
 | Part 107 mass (T5.part107_mass) | 1126 g vs 24947 g: PASS |
 

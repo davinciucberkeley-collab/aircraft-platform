@@ -5,7 +5,7 @@ Conductor: Opus (main session). Follows `standards/agents.md` v0.2. Continues `p
 ## Request (user's words), task checklist
 - [ ] "yes do both, first update the report then keep working" (after: "update your shared report page … or start on the fin-joint gap next?")
   - [x] Report page updated (same link, version 3).
-  - [x] Fin-joint gap (R17 gap 1): B59, pending R18
+  - [x] Fin-joint gap (R17 gap 1): B59 + B60 (R18 fixes)
   - [x] Mass basis (R17 gap 2): wing sourced (B58); fins 3 mm plywood per the user, density still a placeholder (B59)
   - [ ] Finer yoke FEA mesh / convergence (R17 gap 3): next unit, after R18
 
@@ -44,6 +44,8 @@ Wave 1: S21 and S22 in parallel → conductor decision → wave 2: B58 (wing fin
 - AU7 commit timing: cfa16b2 was committed before B59 launched; the agent_done 8 s later is a hook timestamp artefact, not a concurrent agent. 6ad65e6 vs a subagent_stop 10 s later: same pattern; no agent had files open.
 
 - R18 (opus): no blocking issues; validate 124/46/0, baseline exit 0. Medium: flat tab front touches the round spar on one line (fix: R5 saddle, slot from x 105); bench test pulled the wrong way (landing pushes the fin into the spar). Low: stale texts (foam density note, plywood material entry, fin rating comment, README pivot SF, test-list credit). All go to B60 (modify, no new parts).
+- B60 attempt 1 (haiku): **stopped** on 2 FAIL, T1 interference spar/fin 3.2 mm³ each: the brief's polyline arc sat on r 5, so its chords cut the tube (conductor brief error, process miss). Amendment 1: arc at r 5.2 (glue line), 10° steps. Fix attempt 1 of 2 for this problem.
+- B60 attempt 2 (haiku): **pass.** Saddle r 5.2 at 10° steps; validate 124/46/0, FEA all PASS (yoke SF 3.37 min), baseline exit 0 (conductor verified), meshes watertight, fins 58 g, total 1126 g, SM 8.0 %; bench test now push-into-spar + side load; R18 text fixes done.
 - AU7 (haiku): see follow-ups above.
 
 ## Overrides

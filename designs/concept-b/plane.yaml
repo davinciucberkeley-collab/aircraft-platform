@@ -41,9 +41,11 @@ flight:
 root: wing
 materials:
   xps-foam:
-    notes: "XPS foam core, hot-wired (B20 brief); density placeholder - not from source"
+    notes: "density 40 kg/m³ from the Depron extruded polystyrene datasheet (S22), used as the XPS proxy"
   carbon-tube:
     notes: "Carbon tube spar (B20 brief); diameter and density placeholder - not from source"
+  birch-plywood:
+    notes: "3 mm birch plywood fins (user decision 2026-12-09); density 700 kg/m³ placeholder - not from source"
   petg:
     notes: "Printed PETG pivot blocks (B20 brief; allowable 12.6 MPa is in standards/design-standards.yaml)"
 components:
@@ -400,9 +402,9 @@ attachments:
   - {id: airspeed-mount, parent: wing, child: airspeed, method: tape, location: [40, 85, -6.5], embed_ok: true, rated_load_n: 8.5, rating_basis: derived, description: "tesa 4952 foam tape; rated from adhesion to PS 5 N/cm x 17 mm pad"}
   # Pitot: rear end in a foam channel cut into the leading edge (B45); embed_ok true, overlap about 28 % of its length inside the wing (about 18 % of its volume by R13's estimate; limit 35 %); rating placeholder, bench test on test-list.md.
   - {id: pitot-mount, parent: wing, child: pitot, method: glued, location: [10, 71, 0], embed_ok: true, rated_load_n: 10, rating_basis: placeholder, description: "pitot tube glued into a foam channel cut into the leading edge; rating placeholder"}
-  # Rating placeholder 80 N: not from source, below the drop peak (see the fin rows in test-list.md, targets regenerated from validate at the current mass), not checked. Bench test on test-list.md.
+  # Rating placeholder 80 N: not from source, above the current drop peaks (~72-74 N) but below the MTOW pass targets (~95 N) in test-list.md; not checked (see the fin rows in test-list.md, targets regenerated from validate at the current mass), not checked. Bench test on test-list.md.
   - {id: fin-r, parent: wing, child: fin_r, method: slot-tab, location: [150, 400, 0], embed_ok: true, rated_load_n: 80, rating_basis: placeholder, description: "plywood fin root tab through a wing slot, epoxied to the aft face of the carbon spar and to both foam slot walls; rating placeholder 80 N"}
-  # Rating placeholder 80 N: not from source, below the drop peak (see the fin rows in test-list.md, targets regenerated from validate at the current mass), not checked. Bench test on test-list.md.
+  # Rating placeholder 80 N: not from source, above the current drop peaks (~72-74 N) but below the MTOW pass targets (~95 N) in test-list.md; not checked (see the fin rows in test-list.md, targets regenerated from validate at the current mass), not checked. Bench test on test-list.md.
   - {id: fin-l, parent: wing, child: fin_l, method: slot-tab, location: [150, -400, 0], embed_ok: true, rated_load_n: 80, rating_basis: placeholder, description: "plywood fin root tab through a wing slot, epoxied to the aft face of the carbon spar and to both foam slot walls; rating placeholder 80 N"}
 
 notes: >

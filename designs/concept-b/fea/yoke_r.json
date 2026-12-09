@@ -27,8 +27,8 @@
     {
       "name": "landing",
       "status": "PASS",
-      "max_von_mises_away_mpa": 3.63,
-      "max_von_mises_mpa": 3.63,
+      "max_von_mises_away_mpa": 3.631,
+      "max_von_mises_mpa": 3.631,
       "safety_factor_at_ultimate": 3.47,
       "max_displacement_mm": 0.1603,
       "nodes": 5143,
@@ -77,14 +77,14 @@
         {
           "name": "motor-mount-r from motor_r",
           "force_n": [
-            18.934,
+            18.935,
             -10.121,
-            -0.217
+            -0.212
           ],
           "moment_nmm": [
-            250.95,
-            -145.74,
-            -2.98
+            250.91,
+            -145.84,
+            -2.92
           ],
           "at_mm": [
             -40.108,
@@ -122,7 +122,7 @@
   "status": "PASS",
   "worst_case": "landing",
   "design": "concept-b",
-  "hash": "05771026bd25c65a",
-  "generated": "2026-12-09T18:33:14+00:00",
+  "hash": "843e1173dab6f86c",
+  "generated": "2026-12-09T18:45:38+00:00",
   "opencae_version": "0.2.0"
 }
