@@ -211,3 +211,13 @@ The main session (conductor) may not edit core/, tests/, designs/, schema/ or .g
 | 2026-12-09 | designs/concept-b/fea/yoke_r.json | Commit only: B65 (yoke pin through-bore); row added before its commit. |
 | 2026-12-09 | designs/concept-b/meshes/yoke_l.stl | Commit only: B65 (yoke pin through-bore); row added before its commit. |
 | 2026-12-09 | designs/concept-b/meshes/yoke_r.stl | Commit only: B65 (yoke pin through-bore); row added before its commit. |
+| 2026-12-09 | designs/concept-b/README.md | Commit only: B66 (yoke bore end + fillets, A3); row added before its commit. |
+| 2026-12-09 | designs/concept-b/cad/shapes.yaml | Commit only: B66 (yoke bore end + fillets, A3); row added before its commit. |
+| 2026-12-09 | designs/concept-b/fea/convergence/yoke_l.json | Commit only: B66 (yoke bore end + fillets, A3); row added before its commit. |
+| 2026-12-09 | designs/concept-b/fea/convergence/yoke_r.json | Commit only: B66 (yoke bore end + fillets, A3); row added before its commit. |
+| 2026-12-09 | designs/concept-b/fea/pivot_block_l.json | Commit only: B66 (yoke bore end + fillets, A3); row added before its commit. |
+| 2026-12-09 | designs/concept-b/fea/pivot_block_r.json | Commit only: B66 (yoke bore end + fillets, A3); row added before its commit. |
+| 2026-12-09 | designs/concept-b/fea/yoke_l.json | Commit only: B66 (yoke bore end + fillets, A3); row added before its commit. |
+| 2026-12-09 | designs/concept-b/fea/yoke_r.json | Commit only: B66 (yoke bore end + fillets, A3); row added before its commit. |
+| 2026-12-09 | designs/concept-b/meshes/yoke_l.stl | Commit only: B66 (yoke bore end + fillets, A3); row added before its commit. |
+| 2026-12-09 | designs/concept-b/meshes/yoke_r.stl | Commit only: B66 (yoke bore end + fillets, A3); row added before its commit. |

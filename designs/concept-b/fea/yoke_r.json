@@ -5,7 +5,7 @@
   "allowable_mpa": 12.6,
   "ultimate_factor": 1.5,
   "wall_mm": {
-    "p5": 6.02,
+    "p5": 7.0,
     "median": 7.0
   },
   "part_size_mm": 56.2,
@@ -27,18 +27,18 @@
     {
       "name": "landing",
       "status": "PASS",
-      "max_von_mises_away_mpa": 4.625,
-      "max_von_mises_mpa": 4.625,
-      "safety_factor_at_ultimate": 2.72,
-      "max_displacement_mm": 0.1585,
-      "nodes": 5913,
+      "max_von_mises_away_mpa": 10.529,
+      "max_von_mises_mpa": 10.529,
+      "safety_factor_at_ultimate": 1.2,
+      "max_displacement_mm": 0.1583,
+      "nodes": 8893,
       "mesh_size_max_mm": 4.0,
       "equilibrium_ok": true,
-      "load_share_on_clamped_faces": 0.015,
+      "load_share_on_clamped_faces": 0.014,
       "location_mm": [
-        -20.63,
-        266.5,
-        -0.03
+        -20.71,
+        266.37,
+        0.74
       ],
       "project": ".studio/fea/concept-b/yoke_r/concept-b-yoke_r-landing.ocae",
       "report": ".studio/fea/concept-b/yoke_r/concept-b-yoke_r-landing_report.html",
@@ -49,18 +49,18 @@
     {
       "name": "thrust",
       "status": "PASS",
-      "max_von_mises_away_mpa": 2.839,
-      "max_von_mises_mpa": 2.839,
-      "safety_factor_at_ultimate": 4.44,
-      "max_displacement_mm": 0.0814,
-      "nodes": 5913,
+      "max_von_mises_away_mpa": 6.447,
+      "max_von_mises_mpa": 6.447,
+      "safety_factor_at_ultimate": 1.95,
+      "max_displacement_mm": 0.0811,
+      "nodes": 8893,
       "mesh_size_max_mm": 4.0,
       "equilibrium_ok": true,
-      "load_share_on_clamped_faces": 0.009,
+      "load_share_on_clamped_faces": 0.008,
       "location_mm": [
-        -20.63,
-        266.5,
-        -0.03
+        -20.71,
+        266.37,
+        0.74
       ],
       "project": ".studio/fea/concept-b/yoke_r/concept-b-yoke_r-thrust.ocae",
       "report": ".studio/fea/concept-b/yoke_r/concept-b-yoke_r-thrust_report.html",
@@ -79,13 +79,13 @@
         {
           "name": "motor-mount-r from motor_r",
           "force_n": [
-            18.94,
-            -10.122,
+            18.936,
+            -10.121,
             -0.212
           ],
           "moment_nmm": [
-            250.8,
-            -145.69,
+            250.88,
+            -145.8,
             -2.92
           ],
           "at_mm": [
@@ -104,11 +104,11 @@
           "name": "motor-mount-r from motor_r",
           "force_n": [
             -17.76,
-            -0.0,
+            0.0,
             -0.0
           ],
           "moment_nmm": [
-            0.0,
+            -0.0,
             -0.0,
             0.0
           ],
@@ -124,7 +124,7 @@
   "status": "PASS",
   "worst_case": "landing",
   "design": "concept-b",
-  "hash": "b1a6dc824b83181c",
-  "generated": "2026-12-09T20:19:56+00:00",
+  "hash": "8eb864cef6923e21",
+  "generated": "2026-12-09T20:27:00+00:00",
   "opencae_version": "0.2.0"
 }

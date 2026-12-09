@@ -83,6 +83,9 @@ Wave 1: S21 and S22 in parallel → conductor decision → wave 2: B58 (wing fin
 - A3 (opus): root cause = sharp re-entrant edges (blind bore floor at y -9; 90° lug/plate edges), whose stress has no finite limit, so no refinement can converge. Recommends: round the bore end and fillet the lug/plate edges (easy builder, exact profiles); only if still oscillatory, ratio 2 in standards, then local refinement; no averaged or offset stress; SF_fine 1.61 is not a margin. Bench proof-load of the yoke is valid but needs hardware (user). Stop: studies on geometry with sharp edges; accepting peak locations without converting to local coordinates.
 - D5 (conductor): follow A3; R 1.5 fillets as a method choice; profiles computed by the conductor (B66).
 
+- B66 (haiku): geometry done exactly as briefed, watertight, validate 124/46/0 (conductor recounted from JSON: B66 misread the tier column as 101/69), FEA --all PASS, baseline exit 0. **Result worse:** default-mesh yoke landing SF 2.7 → 1.2 (the default mesh also changed: 5.9k → 8.9k nodes, so not like-for-like); finest-mesh landing peak 13.4 MPa, SF 0.94 / 0.95 (per-case FAIL), all four NOT CONVERGED. Peak at local (1.29, -9.13, 0.74): the bore continues past the lug into the plate, and because the pin axis lies on the plate face (x = 0), it leaves a half-round groove in the plate face whose edges meet the face at 90°. Same root cause as A3 found: **the pin axis on the plate face**, not the bore end shape. Third failed fix on this problem.
+- **Conductor stop (loop rule):** no more geometry patches on the yoke. The options need the user: (1) move the pin axis off the plate face (the yoke, pin, bearing and pivot-block positions change: a mechanism layout change); (2) bench proof-load test of a printed yoke at the landing ultimate load (hardware); (3) both. The B66 geometry stays committed as the current honest state; it can be reverted to B65 in one commit.
+
 ## Overrides
 - None.
 
