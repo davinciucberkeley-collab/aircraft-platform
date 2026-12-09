@@ -22,7 +22,7 @@ Fresh run (B59, 2026-12-09, plywood fins tied into the spar): `plane validate de
 | Drop test (T2.sim_drop_loads) | 6 PASS (ESCs, flight controller, receiver, GPS and airspeed mounts). 23 SKIP, one per joint, because the joint rating is a placeholder. |
 | Joint loads (T2.joint_load) | 6 PASS (the same six mounts). 23 SKIP, one per joint, because the joint rating is a placeholder. |
 | FEA, pivot blocks (T2.fea_strength) | Landing SF 19.8 to 23.1; thrust SF 4.0 (right) and 5.8 (left): PASS. Minimum SF for the printed pivot block: 4.0 (thrust). |
-| FEA, yokes (T2.fea_strength) | 7 mm motor plate. Landing SF 3.5 (right) and 3.4 (left); thrust SF 5.7 and 6.2: PASS. Minimum SF for the printed yoke: 3.4 (landing, left). The yoke landing SF was 0.85 and 0.88 at 5 mm, so the plate was made 7 mm deep (fallback in AD2). |
+| FEA, yokes (T2.fea_strength) | 7 mm motor plate. Landing SF 3.5 (right) and 3.4 (left); thrust SF 5.7 and 6.2: PASS. Minimum SF for the printed yoke: 3.4 (landing, left) at the default mesh; at the finest mesh it is 2.35 to 2.46 and not converged, see (h). The yoke landing SF was 0.85 and 0.88 at 5 mm, so the plate was made 7 mm deep (fallback in AD2). |
 | Part 107 mass (T5.part107_mass) | 1126 g vs 24947 g: PASS |
 
 Not accepted until the bench tests in [test-list.md](test-list.md) are entered as sourced ratings.
@@ -109,15 +109,15 @@ grep -n -i placeholder designs/concept-b/plane.yaml
 
 **(f) Thinnest walls.** Thinnest foam web is 1.5 mm, at the spar and GPS. Thinnest closed-pocket skin is 1.37 mm, over the flight controller. Check both during the build.
 
-**(g) FEA mesh.** The yoke walls have 1-2 mesh elements through them. The yoke SF above is a pass with margin, not a converged value.
+**(g) FEA mesh.** The yoke walls have 1-2 mesh elements through them. The yoke SF above is a pass with margin, not a converged value (see (h)).
 
-**(h) FEA convergence.** `plane fea designs/concept-b --part yoke_r --part yoke_l --convergence` runs three nested meshes (4.0, 2.67 and 1.78 mm elements) and judges the peak von Mises away from the clamps with an error band (standards `fea_convergence`). Results (finest, middle, coarsest peak in MPa; SF at the finest mesh, then with the band added):
+**(h) FEA convergence.** `plane fea designs/concept-b --part yoke_r --part yoke_l --convergence` runs three meshes (nominal element size 4.0, 2.67 and 1.78 mm) and judges the peak von Mises away from the clamps (standards `fea_convergence`). The meshes are independent re-meshes, not nested, and they refine by less than the nominal 1.5: the effective ratios from node counts are r21 (finest to middle) and r32 (middle to coarsest) below. The observed order p uses the unequal-ratio form. The error band is the three-mesh GCI, 1.25 x |f2 - f1| / f1 / (r21^p - 1), and is given only when the series is monotone and 0 < p <= 6; otherwise the case is NOT CONVERGED and no band is given. All four meshes per part came from the Gmsh route (reproducible). Results (f in MPa, finest, middle, coarsest; SF_fine is the finest-mesh SF, SF_banded has the band added):
 
-| Part, case | f1 / f2 / f3 | p | Band | SF fine to banded | Verdict |
-|---|---|---|---|---|---|
-| yoke_r landing | 5.36 / 5.28 / 3.63 | 7.46 (over 6) | 4.5 %, two-mesh | 2.35 to 2.25 | PASS |
-| yoke_r thrust | 3.25 / 3.35 / 2.21 | oscillatory | 9.7 %, two-mesh | 3.88 to 3.53 | PASS |
-| yoke_l landing | 5.12 / 4.42 / 3.74 | -0.06 (not usable) | 41.2 %, two-mesh | 2.46 to 1.74 | PASS |
-| yoke_l thrust | 3.22 / 2.63 / 2.04 | -0.01 (not usable) | 55.2 %, two-mesh | 3.91 to 2.52 | PASS |
+| Part, case | N1 / N2 / N3 | r21 / r32 | f1 / f2 / f3 | p | Band | SF_fine | SF_banded | Verdict |
+|---|---|---|---|---|---|---|---|---|
+| yoke_r landing | 20905 / 9368 / 5143 | 1.31 / 1.22 | 5.36 / 5.28 / 3.63 | 15.29 (over 6) | none | 2.35 | n/a | NOT CONVERGED |
+| yoke_r thrust | 20905 / 9368 / 5143 | 1.31 / 1.22 | 3.25 / 3.35 / 2.21 | oscillatory | none | 3.88 | n/a | NOT CONVERGED |
+| yoke_l landing | 21006 / 9361 / 5080 | 1.31 / 1.23 | 5.12 / 4.42 / 3.74 | 1.08 | 50.9 % | 2.46 | 1.63 | PASS |
+| yoke_l thrust | 21006 / 9361 / 5080 | 1.31 / 1.23 | 3.22 / 2.63 / 2.04 | 1.17 | 62.2 % | 3.91 | 2.41 | PASS |
 
-No case has a usable observed order, so the two-mesh band is used. The left yoke is still rising on every refinement (the coarsest mesh under-predicts), so it is not shown to be converged; it only passes because the allowable is not reached even after adding the band. The finest-mesh SF (2.35 to 3.91) is lower than the default-mesh SF above (3.4 to 6.2). Study files: `fea/convergence/`.
+Read this plainly. yoke_r is not shown to be converged in either case. yoke_l has a usable p, but its bands are 51 % and 62 %, so its banded SF (1.63 and 2.41) is a wide-error PASS, not a converged value. yoke_r and yoke_l are mirror parts with mirrored loads, so on the same mesh their peaks should match. At the middle mesh they are 19 % apart in landing (5.28 against 4.42 MPa) and 28 % apart in thrust (3.35 against 2.63 MPa); at the finest mesh they are 5 % and 1 % apart. That scatter (up to 28 %) is a direct measure of how much the peak depends on where the mesh falls, so no yoke result here should be read as tighter than about 30 %. The peak moves with the finest meshes to the blind pin-bore floor edge (review R19 M1); the geometry fix (through-bore, rounded lug edges) has not been made. The finest-mesh SF (2.35 to 3.91) is lower than the default-mesh SF in the summary table (3.4 to 6.2), which is a pass with margin but not a converged value. Study files: `fea/convergence/`.

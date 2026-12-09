@@ -260,11 +260,19 @@ def fea_cmd(path, parts, all_parts, plan_only, convergence, setup, opencae_pytho
                 worst = max(worst, 2)
                 continue
             for c in r["cases"]:
+                if c["verdict"] == "SKIP":
+                    click.echo(f"{pid} {c['name']}: SKIP ({c['reason']})")
+                    continue
                 p = "n/a" if c["p"] is None else f"{c['p']:.2f}"
-                click.echo(f"{pid} {c['name']}: sizes {c['sizes_mm']} mm; f1/f2/f3 {c['f_mpa'][0]:.2f}/{c['f_mpa'][1]:.2f}/"
-                           f"{c['f_mpa'][2]:.2f} MPa; p {p}; band {c['band'] * 100:.1f} % ({c['method']}); "
-                           f"SF {c['sf_fine']:.2f} -> {c['sf_banded']:.2f}; {c['verdict']}")
-            worst = max(worst, 1 if r["status"] == "FAIL" else 0)
+                band = ("no band" if c["band"] is None else f"band {c['band'] * 100:.1f} % ({c['method']})")
+                sf = (f"SF {c['sf_fine']:.2f}" if c["sf_banded"] is None
+                      else f"SF {c['sf_fine']:.2f} -> {c['sf_banded']:.2f}")
+                why = f" ({c['reason']})" if c.get("reason") else ""
+                click.echo(f"{pid} {c['name']}: nodes {c['nodes']}; r21/r32 {c['r21']:.2f}/{c['r32']:.2f}; "
+                           f"f1/f2/f3 {c['f_mpa'][0]:.2f}/{c['f_mpa'][1]:.2f}/{c['f_mpa'][2]:.2f} MPa; p {p}; {band}; "
+                           f"{sf}; {c['verdict']}{why}"
+                           + ("" if c["reproducible"] or "fTetWild" in why else " (fTetWild fallback: mesh not reproducible)"))
+            worst = max(worst, 1 if r["status"] in ("FAIL", "NOT CONVERGED") else 0)
             continue
         try:
             r = fea.run(design, pid, oc, drop=drop, log=lambda m: click.echo(m, err=True))
@@ -275,7 +283,9 @@ def fea_cmd(path, parts, all_parts, plan_only, convergence, setup, opencae_pytho
         cases = "; ".join(f"{c['name']} {c['status']}" + (f" SF {c['safety_factor_at_ultimate']}" if c['status'] != 'SKIP'
                                                           else f" ({c['message']})" if c.get("not_checked") else "")
                           for c in r["cases"])
-        click.echo(f"{pid}: {r['status']}  {cases}" + (f"  ({r['error']})" if r["error"] else ""))
+        click.echo(f"{pid}: {r['status']}  {cases}" + (f"  ({r['error']})" if r["error"] else "")
+                   + ("  (fTetWild fallback: mesh not reproducible)"
+                      if any(c.get("reproducible") is False for c in r["cases"]) else ""))
         worst = max(worst, 1 if r["status"] == "FAIL" else 0)
     sys.exit(worst)
 

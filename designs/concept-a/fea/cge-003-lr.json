@@ -27,44 +27,48 @@
     {
       "name": "landing",
       "status": "PASS",
-      "max_von_mises_away_mpa": 1.083,
-      "max_von_mises_mpa": 1.083,
-      "safety_factor_at_ultimate": 11.63,
-      "max_displacement_mm": 0.0067,
-      "nodes": 19329,
+      "max_von_mises_away_mpa": 0.889,
+      "max_von_mises_mpa": 0.889,
+      "safety_factor_at_ultimate": 14.17,
+      "max_displacement_mm": 0.0068,
+      "nodes": 18489,
       "mesh_size_max_mm": 4.0,
       "equilibrium_ok": true,
-      "load_share_on_clamped_faces": 0.001,
+      "load_share_on_clamped_faces": 0.0,
       "location_mm": [
-        -81.61,
-        236.01,
-        -159.87
+        -81.53,
+        236.66,
+        -158.93
       ],
       "project": ".studio/fea/concept-a/cge-003-lr/direct-landing",
       "report": null,
       "route": "direct-mesh",
-      "material_from": "OpenCAE material database"
+      "material_from": "OpenCAE material database",
+      "route_detail": "fTetWild fallback",
+      "reproducible": false
     },
     {
       "name": "thrust",
       "status": "PASS",
-      "max_von_mises_away_mpa": 1.424,
-      "max_von_mises_mpa": 1.424,
-      "safety_factor_at_ultimate": 8.85,
-      "max_displacement_mm": 0.0068,
-      "nodes": 19329,
+      "max_von_mises_away_mpa": 1.015,
+      "max_von_mises_mpa": 1.015,
+      "safety_factor_at_ultimate": 12.41,
+      "max_displacement_mm": 0.007,
+      "nodes": 18489,
       "mesh_size_max_mm": 4.0,
       "equilibrium_ok": true,
-      "load_share_on_clamped_faces": 0.001,
+      "load_share_on_clamped_faces": 0.0,
       "location_mm": [
-        -81.61,
-        236.01,
-        -159.87
+        -81.53,
+        236.66,
+        -158.93
       ],
       "project": ".studio/fea/concept-a/cge-003-lr/direct-thrust",
       "report": null,
       "route": "direct-mesh",
-      "material_from": "OpenCAE material database"
+      "material_from": "OpenCAE material database",
+      "route_detail": "fTetWild fallback",
+      "reproducible": false
     }
   ],
   "notes": [
@@ -124,7 +128,7 @@
   "status": "PASS",
   "worst_case": "thrust",
   "design": "concept-a",
-  "hash": "cea55d7a31814de8",
-  "generated": "2026-12-09T19:15:58+00:00",
+  "hash": "dceca87d3b333681",
+  "generated": "2026-12-09T20:05:37+00:00",
   "opencae_version": "0.2.0"
 }

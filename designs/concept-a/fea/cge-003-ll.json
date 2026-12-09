@@ -27,44 +27,48 @@
     {
       "name": "landing",
       "status": "PASS",
-      "max_von_mises_away_mpa": 2.105,
-      "max_von_mises_mpa": 2.105,
-      "safety_factor_at_ultimate": 5.98,
+      "max_von_mises_away_mpa": 0.947,
+      "max_von_mises_mpa": 0.947,
+      "safety_factor_at_ultimate": 13.3,
       "max_displacement_mm": 0.0057,
-      "nodes": 18495,
+      "nodes": 19900,
       "mesh_size_max_mm": 4.0,
       "equilibrium_ok": true,
       "load_share_on_clamped_faces": 0.0,
       "location_mm": [
-        -81.94,
-        -234.54,
-        -161.84
+        -81.57,
+        -234.7,
+        -161.8
       ],
       "project": ".studio/fea/concept-a/cge-003-ll/direct-landing",
       "report": null,
       "route": "direct-mesh",
-      "material_from": "OpenCAE material database"
+      "material_from": "OpenCAE material database",
+      "route_detail": "fTetWild fallback",
+      "reproducible": false
     },
     {
       "name": "thrust",
       "status": "PASS",
-      "max_von_mises_away_mpa": 3.026,
-      "max_von_mises_mpa": 3.026,
-      "safety_factor_at_ultimate": 4.16,
+      "max_von_mises_away_mpa": 1.405,
+      "max_von_mises_mpa": 1.405,
+      "safety_factor_at_ultimate": 8.97,
       "max_displacement_mm": 0.0064,
-      "nodes": 18495,
+      "nodes": 19900,
       "mesh_size_max_mm": 4.0,
       "equilibrium_ok": true,
       "load_share_on_clamped_faces": 0.0,
       "location_mm": [
-        -81.4,
-        -233.66,
-        -163.39
+        -81.43,
+        -233.18,
+        -162.93
       ],
       "project": ".studio/fea/concept-a/cge-003-ll/direct-thrust",
       "report": null,
       "route": "direct-mesh",
-      "material_from": "OpenCAE material database"
+      "material_from": "OpenCAE material database",
+      "route_detail": "fTetWild fallback",
+      "reproducible": false
     }
   ],
   "notes": [
@@ -124,7 +128,7 @@
   "status": "PASS",
   "worst_case": "thrust",
   "design": "concept-a",
-  "hash": "163e656c0b1a08de",
-  "generated": "2026-12-09T19:14:57+00:00",
+  "hash": "9421c5d516fc43b0",
+  "generated": "2026-12-09T20:04:45+00:00",
   "opencae_version": "0.2.0"
 }

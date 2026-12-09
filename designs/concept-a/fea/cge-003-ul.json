@@ -27,44 +27,48 @@
     {
       "name": "landing",
       "status": "PASS",
-      "max_von_mises_away_mpa": 2.2,
-      "max_von_mises_mpa": 2.2,
-      "safety_factor_at_ultimate": 5.73,
-      "max_displacement_mm": 0.0068,
-      "nodes": 19061,
+      "max_von_mises_away_mpa": 1.058,
+      "max_von_mises_mpa": 1.058,
+      "safety_factor_at_ultimate": 11.91,
+      "max_displacement_mm": 0.0067,
+      "nodes": 18434,
       "mesh_size_max_mm": 4.0,
       "equilibrium_ok": true,
       "load_share_on_clamped_faces": 0.0,
       "location_mm": [
-        -81.9,
-        -235.97,
-        159.91
+        -81.46,
+        -236.26,
+        159.5
       ],
       "project": ".studio/fea/concept-a/cge-003-ul/direct-landing",
       "report": null,
       "route": "direct-mesh",
-      "material_from": "OpenCAE material database"
+      "material_from": "OpenCAE material database",
+      "route_detail": "fTetWild fallback",
+      "reproducible": false
     },
     {
       "name": "thrust",
       "status": "PASS",
-      "max_von_mises_away_mpa": 3.044,
-      "max_von_mises_mpa": 3.044,
-      "safety_factor_at_ultimate": 4.14,
-      "max_displacement_mm": 0.0067,
-      "nodes": 19061,
+      "max_von_mises_away_mpa": 1.263,
+      "max_von_mises_mpa": 1.263,
+      "safety_factor_at_ultimate": 9.97,
+      "max_displacement_mm": 0.0069,
+      "nodes": 18434,
       "mesh_size_max_mm": 4.0,
       "equilibrium_ok": true,
       "load_share_on_clamped_faces": 0.0,
       "location_mm": [
-        -81.9,
-        -235.97,
-        159.91
+        -81.46,
+        -236.26,
+        159.5
       ],
       "project": ".studio/fea/concept-a/cge-003-ul/direct-thrust",
       "report": null,
       "route": "direct-mesh",
-      "material_from": "OpenCAE material database"
+      "material_from": "OpenCAE material database",
+      "route_detail": "fTetWild fallback",
+      "reproducible": false
     }
   ],
   "notes": [
@@ -124,7 +128,7 @@
   "status": "PASS",
   "worst_case": "thrust",
   "design": "concept-a",
-  "hash": "563a7ef938da4e88",
-  "generated": "2026-12-09T19:16:53+00:00",
+  "hash": "c4951152e66bb5f3",
+  "generated": "2026-12-09T20:06:33+00:00",
   "opencae_version": "0.2.0"
 }

@@ -371,51 +371,94 @@ def run(design: Design, part_id: str, opencae: dict | None = None, keep_project:
 CONV_KEY = "fea_convergence"
 
 
-def convergence_stats(f1: float, f2: float, f3: float, allowable: float, r: float = 1.5, fs3: float = 1.25,
-                      fs2: float = 3.0, p_max: float = 6.0) -> dict:
-    """Observed order, GCI band and verdict from three nested meshes (f1 finest, f3 coarsest). Pure maths."""
-    d12, d23 = f2 - f1, f3 - f2
-    p = None
-    if d12 != 0 and d23 != 0 and (d12 > 0) == (d23 > 0):
-        p = math.log(d23 / d12) / math.log(r)
-    ok = p is not None and 0 < p <= p_max and f1 != 0 and f2 != 0
-    if ok:
-        rp = r ** p
-        gci12 = fs3 * abs(d12 / f1) / (rp - 1)
-        gci23 = fs3 * abs(d23 / f2) / (rp - 1)
-        band, ra, method = gci12, gci23 / (rp * gci12), "three-mesh GCI"
-    else:
-        band, ra, method = fs2 * abs(d12 / f1) if f1 else float("inf"), None, "two-mesh band (p not usable)"
+def effective_ratio(n_fine: float, n_coarse: float) -> float:
+    """Refinement ratio the meshes actually have, from node counts: (N_fine / N_coarse)^(1/3) (3D)."""
+    return (n_fine / n_coarse) ** (1.0 / 3.0)
+
+
+def observed_order(f1: float, f2: float, f3: float, r21: float, r32: float):
+    """Observed order p for a monotone series (f1 finest, f3 coarsest), unequal ratios allowed:
+    p = (ln|e32/e21| + q(p)) / ln r21, q = ln((r21^p - s)/(r32^p - s)), s = sign(e32/e21), by fixed-point iteration.
+    Returns None when the series is oscillatory (s < 0), flat, or the iteration gives p <= 0 or does not settle."""
+    e21, e32 = f2 - f1, f3 - f2
+    if e21 == 0 or e32 == 0 or (e21 > 0) != (e32 > 0) or r21 <= 1 or r32 <= 1:
+        return None
+    ln_ratio = math.log(abs(e32 / e21))
+    p = max(ln_ratio / math.log(r21), 0.5)
+    try:
+        for _ in range(500):
+            q = math.log((r21 ** p - 1) / (r32 ** p - 1))
+            new = (ln_ratio + q) / math.log(r21)
+            if new <= 0:
+                return None
+            if abs(new - p) < 1e-9:
+                return new
+            p = new
+    except (ValueError, ZeroDivisionError, OverflowError):
+        return None
+    return None
+
+
+def convergence_stats(f1: float, f2: float, f3: float, allowable: float, r21: float = 1.5, r32: float = 1.5,
+                      fs3: float = 1.25, p_max: float = 6.0) -> dict:
+    """Observed order, GCI band and verdict from three meshes (f1 finest, f3 coarsest). Pure maths.
+    Usable (monotone, 0 < p <= p_max): band = fs3 |e21/f1| / (r21^p - 1), verdict PASS or FAIL. Otherwise the
+    verdict is NOT CONVERGED: no band (the method does not apply), only the fine-mesh peak and its SF."""
+    p = observed_order(f1, f2, f3, r21, r32)
+    ok = p is not None and p <= p_max and f1 > 0
+    sf_fine = allowable / f1 if f1 > 0 else 999.0
+    if not ok:
+        return {"p": p, "band": None, "ra": None, "method": "none (p not usable)", "sf_fine": sf_fine,
+                "sf_banded": None, "verdict": "NOT CONVERGED",
+                "reason": "oscillatory, flat or diverging series" if p is None else f"p {p:.2f} above p_max {p_max:g}"}
+    band = fs3 * abs((f2 - f1) / f1) / (r21 ** p - 1)
     top = f1 * (1 + band)
-    return {"p": p, "band": band, "ra": ra, "method": method,
-            "sf_fine": allowable / f1 if f1 > 0 else 999.0,
-            "sf_banded": allowable / top if top > 0 else 999.0,
-            "verdict": "PASS" if top <= allowable else "FAIL"}
+    return {"p": p, "band": band, "ra": None, "method": "three-mesh GCI", "sf_fine": sf_fine,
+            "sf_banded": allowable / top if top > 0 else 999.0, "verdict": "PASS" if top <= allowable else "FAIL"}
 
 
-def convergence(design: Design, part_id: str, opencae: dict | None = None, log=print, drop: dict | None = None,
-                ratio: float = 1.5) -> dict:
-    """Run three nested meshes (default size, /r, /r^2), write designs/<id>/fea/convergence/<part>.json.
-    Never touches designs/<id>/fea/<part>.json."""
+def route_detail(case: dict) -> tuple[str, bool]:
+    """(route_detail, reproducible) for one OpenCAE case result: the fTetWild fallback has no seed, so a mesh
+    made by it is not reproducible. Gmsh-route meshes are."""
+    note = str(case.get("mesh_note") or "")
+    if "fTetWild" in note or "tetwild" in note.lower():
+        return "fTetWild fallback", False
+    return ("gmsh (opencae-cad)" if case.get("route") == "opencae-cad" else "gmsh (direct)"), True
+
+
+def convergence(design: Design, part_id: str, opencae: dict | None = None, log=print, drop: dict | None = None) -> dict:
+    """Run three meshes (default size, /r, /r^2 nominal), write designs/<id>/fea/convergence/<part>.json.
+    Effective ratios come from node counts. Never touches designs/<id>/fea/<part>.json."""
     k = load_standards()["structure"][CONV_KEY]["value"]
-    ratio = float(k["refinement_ratio"])
+    ratio = float(k["refinement_ratio_nominal"])
     scales = [ratio ** -i for i in range(int(k["meshes"]))]  # coarse (default) to fine
     recs = [run(design, part_id, opencae, keep_project=False, log=log, drop=drop, mesh_scale=sc, write=False)
             for sc in scales]
     allow = recs[0]["allowable_mpa"]
     out = {"part": part_id, "design": design.id, "standards_key": STD + CONV_KEY, "allowable_mpa": allow,
-           "refinement_ratio": ratio, "meshes": [{"scale": round(sc, 4), "record": rc} for sc, rc in zip(scales, recs)],
-           "cases": []}
+           "refinement_ratio_nominal": ratio,
+           "meshes": [{"scale": round(sc, 4), "record": rc} for sc, rc in zip(scales, recs)], "cases": []}
     for i, c0 in enumerate(recs[0]["cases"]):
-        cs = [rc["cases"][i] for rc in recs]
-        if any(c.get("status") == "SKIP" or c["name"] != c0["name"] for c in cs):
+        cs = [rc["cases"][i] if i < len(rc["cases"]) else None for rc in recs]
+        if any(c is None or c.get("status") == "SKIP" or c["name"] != c0["name"] for c in cs):
+            out["cases"].append({"name": c0["name"], "verdict": "SKIP",
+                                 "reason": "skipped or not matching on at least one mesh",
+                                 "statuses": [c.get("status") if c else None for c in cs][::-1]})
             continue
         f3, f2, f1 = (c["max_von_mises_away_mpa"] for c in cs)
-        st = convergence_stats(f1, f2, f3, allow, ratio, float(k["fs_three_mesh"]), float(k["fs_two_mesh"]),
-                               float(k["p_max"]))
+        n3, n2, n1 = (c["nodes"] for c in cs)
+        r21, r32 = effective_ratio(n1, n2), effective_ratio(n2, n3)
+        st = convergence_stats(f1, f2, f3, allow, r21, r32, float(k["fs_three_mesh"]), float(k["p_max"]))
+        routes = [c.get("route_detail", "unknown") for c in cs][::-1]
+        repro = all(c.get("reproducible", True) for c in cs)
+        if not repro:
+            st.update(verdict="NOT CONVERGED", band=None, sf_banded=None,
+                      reason="fTetWild fallback: mesh not reproducible")
         out["cases"].append({"name": c0["name"], "sizes_mm": [c["mesh_size_max_mm"] for c in cs][::-1],
-                             "nodes": [c["nodes"] for c in cs][::-1], "f_mpa": [f1, f2, f3], **st})
-    out["status"] = "FAIL" if any(c["verdict"] == "FAIL" for c in out["cases"]) else "PASS"
+                             "nodes": [n1, n2, n3], "r21": r21, "r32": r32, "f_mpa": [f1, f2, f3],
+                             "route_detail": routes, "reproducible": repro, **st})
+    vs = [c["verdict"] for c in out["cases"]]
+    out["status"] = "FAIL" if "FAIL" in vs else "NOT CONVERGED" if "NOT CONVERGED" in vs else "PASS"
     f = design.base_dir / "fea" / "convergence" / f"{part_id}.json"
     f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text(json.dumps(out, indent=2) + "\n")
@@ -464,6 +507,9 @@ def judge(meta: dict, res: dict) -> dict:
                 "location_mm": [round(v, 2) for v in c["max_von_mises_away_location"]],
                 "project": c.get("project"), "report": c.get("report"), "route": c.get("route"),
                 "material_from": c.get("material_from")}
+        case["route_detail"], reproducible = route_detail(c)
+        if not reproducible:
+            case["reproducible"] = False
         rec["cases"].append(case)
         if worst is None or s_away > worst["max_von_mises_away_mpa"]:
             worst = case

@@ -73,7 +73,8 @@
       "project": ".studio/fea/concept-a/avn-001/concept-a-avn-001-landing.ocae",
       "report": ".studio/fea/concept-a/avn-001/concept-a-avn-001-landing_report.html",
       "route": "opencae-cad",
-      "material_from": "OpenCAE material database"
+      "material_from": "OpenCAE material database",
+      "route_detail": "gmsh (opencae-cad)"
     },
     {
       "name": "thrust",
@@ -94,7 +95,8 @@
       "project": ".studio/fea/concept-a/avn-001/concept-a-avn-001-thrust.ocae",
       "report": ".studio/fea/concept-a/avn-001/concept-a-avn-001-thrust_report.html",
       "route": "opencae-cad",
-      "material_from": "OpenCAE material database"
+      "material_from": "OpenCAE material database",
+      "route_detail": "gmsh (opencae-cad)"
     }
   ],
   "notes": [],
@@ -368,7 +370,7 @@
   "status": "PASS",
   "worst_case": "landing",
   "design": "concept-a",
-  "hash": "6404f27cca89b954",
-  "generated": "2026-12-09T19:10:41+00:00",
+  "hash": "d5a2884b33c4bea8",
+  "generated": "2026-12-09T20:00:37+00:00",
   "opencae_version": "0.2.0"
 }

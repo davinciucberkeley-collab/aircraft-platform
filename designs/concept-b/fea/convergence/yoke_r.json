@@ -3,7 +3,7 @@
   "design": "concept-b",
   "standards_key": "design-standards.yaml#fea_convergence",
   "allowable_mpa": 12.6,
-  "refinement_ratio": 1.5,
+  "refinement_ratio_nominal": 1.5,
   "meshes": [
     {
       "scale": 1.0,
@@ -52,7 +52,8 @@
             "project": null,
             "report": null,
             "route": "opencae-cad",
-            "material_from": "OpenCAE material database"
+            "material_from": "OpenCAE material database",
+            "route_detail": "gmsh (opencae-cad)"
           },
           {
             "name": "thrust",
@@ -73,7 +74,8 @@
             "project": null,
             "report": null,
             "route": "opencae-cad",
-            "material_from": "OpenCAE material database"
+            "material_from": "OpenCAE material database",
+            "route_detail": "gmsh (opencae-cad)"
           }
         ],
         "notes": [],
@@ -131,8 +133,8 @@
         "status": "PASS",
         "worst_case": "landing",
         "design": "concept-b",
-        "hash": "49697f363667631a",
-        "generated": "2026-12-09T18:59:17+00:00",
+        "hash": "6ebad28808cfb054",
+        "generated": "2026-12-09T19:56:34+00:00",
         "opencae_version": "0.2.0"
       }
     },
@@ -183,7 +185,8 @@
             "project": null,
             "report": null,
             "route": "opencae-cad",
-            "material_from": "OpenCAE material database"
+            "material_from": "OpenCAE material database",
+            "route_detail": "gmsh (opencae-cad)"
           },
           {
             "name": "thrust",
@@ -204,7 +207,8 @@
             "project": null,
             "report": null,
             "route": "opencae-cad",
-            "material_from": "OpenCAE material database"
+            "material_from": "OpenCAE material database",
+            "route_detail": "gmsh (opencae-cad)"
           }
         ],
         "notes": [],
@@ -262,8 +266,8 @@
         "status": "PASS",
         "worst_case": "landing",
         "design": "concept-b",
-        "hash": "49697f363667631a",
-        "generated": "2026-12-09T18:59:27+00:00",
+        "hash": "6ebad28808cfb054",
+        "generated": "2026-12-09T19:56:45+00:00",
         "opencae_version": "0.2.0"
       }
     },
@@ -314,7 +318,8 @@
             "project": null,
             "report": null,
             "route": "opencae-cad",
-            "material_from": "OpenCAE material database"
+            "material_from": "OpenCAE material database",
+            "route_detail": "gmsh (opencae-cad)"
           },
           {
             "name": "thrust",
@@ -335,7 +340,8 @@
             "project": null,
             "report": null,
             "route": "opencae-cad",
-            "material_from": "OpenCAE material database"
+            "material_from": "OpenCAE material database",
+            "route_detail": "gmsh (opencae-cad)"
           }
         ],
         "notes": [],
@@ -393,8 +399,8 @@
         "status": "PASS",
         "worst_case": "landing",
         "design": "concept-b",
-        "hash": "49697f363667631a",
-        "generated": "2026-12-09T18:59:46+00:00",
+        "hash": "6ebad28808cfb054",
+        "generated": "2026-12-09T19:57:07+00:00",
         "opencae_version": "0.2.0"
       }
     }
@@ -412,18 +418,27 @@
         9368,
         5143
       ],
+      "r21": 1.3067758402263683,
+      "r32": 1.2212655858458603,
       "f_mpa": [
         5.358,
         5.278,
         3.631
       ],
-      "p": 7.459788857335844,
-      "band": 0.04479283314669657,
+      "route_detail": [
+        "gmsh (opencae-cad)",
+        "gmsh (opencae-cad)",
+        "gmsh (opencae-cad)"
+      ],
+      "reproducible": true,
+      "p": 15.28875181019484,
+      "band": null,
       "ra": null,
-      "method": "two-mesh band (p not usable)",
+      "method": "none (p not usable)",
       "sf_fine": 2.3516237402015676,
-      "sf_banded": 2.2508038585209005,
-      "verdict": "PASS"
+      "sf_banded": null,
+      "verdict": "NOT CONVERGED",
+      "reason": "p 15.29 above p_max 6"
     },
     {
       "name": "thrust",
@@ -437,19 +452,28 @@
         9368,
         5143
       ],
+      "r21": 1.3067758402263683,
+      "r32": 1.2212655858458603,
       "f_mpa": [
         3.25,
         3.355,
         2.211
       ],
+      "route_detail": [
+        "gmsh (opencae-cad)",
+        "gmsh (opencae-cad)",
+        "gmsh (opencae-cad)"
+      ],
+      "reproducible": true,
       "p": null,
-      "band": 0.0969230769230769,
+      "band": null,
       "ra": null,
-      "method": "two-mesh band (p not usable)",
+      "method": "none (p not usable)",
       "sf_fine": 3.876923076923077,
-      "sf_banded": 3.5343618513323984,
-      "verdict": "PASS"
+      "sf_banded": null,
+      "verdict": "NOT CONVERGED",
+      "reason": "oscillatory, flat or diverging series"
     }
   ],
-  "status": "PASS"
+  "status": "NOT CONVERGED"
 }

@@ -79,8 +79,8 @@
       "status": "SKIP",
       "message": "not checked: the mesh (2.5 mm elements, direct-mesh) is too coarse for its 1.2 mm walls; needs a finer mesh or exact CAD (STEP)",
       "not_checked": true,
-      "max_von_mises_mpa": 146.28,
-      "max_displacement_mm": 51.7604,
+      "max_von_mises_mpa": 144.687,
+      "max_displacement_mm": 51.7931,
       "project": ".studio/fea/concept-a/cge-001/direct-landing"
     },
     {
@@ -88,8 +88,8 @@
       "status": "SKIP",
       "message": "not checked: the mesh (2.5 mm elements, direct-mesh) is too coarse for its 1.2 mm walls; needs a finer mesh or exact CAD (STEP)",
       "not_checked": true,
-      "max_von_mises_mpa": 207.907,
-      "max_displacement_mm": 184.2649,
+      "max_von_mises_mpa": 207.432,
+      "max_displacement_mm": 184.0862,
       "project": ".studio/fea/concept-a/cge-001/direct-thrust"
     }
   ],
@@ -438,7 +438,7 @@
   "status": "NOT CHECKED",
   "worst_case": null,
   "design": "concept-a",
-  "hash": "e6fb747241ecf53f",
-  "generated": "2026-12-09T19:13:58+00:00",
+  "hash": "a7cf967964714074",
+  "generated": "2026-12-09T20:03:45+00:00",
   "opencae_version": "0.2.0"
 }

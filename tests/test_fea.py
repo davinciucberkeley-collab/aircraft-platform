@@ -243,37 +243,86 @@ def test_cantilever_matches_beam_theory(tmp_path, mesher):
 
 
 # ---- mesh convergence maths (no OpenCAE)
-def _series(f_inf, c, p, r=1.5):
-    return [f_inf + c * (r ** -i) ** p for i in (2, 1, 0)]  # f1 (finest), f2, f3
+def _series(f_inf, c, p, r21=1.5, r32=1.5):
+    """f1 (finest), f2, f3 from f = f_inf + c h^p with h1 = 1, h2 = r21, h3 = r21 r32."""
+    return [f_inf + c * h ** p for h in (1.0, r21, r21 * r32)]
 
 
-def test_convergence_recovers_known_order():
-    f1, f2, f3 = _series(10.0, 2.0, 2.0)
-    s = fea.convergence_stats(f1, f2, f3, allowable=12.6)
+def test_effective_ratio_from_node_counts():
+    assert fea.effective_ratio(21006, 9361) == pytest.approx((21006 / 9361) ** (1 / 3))
+    assert fea.effective_ratio(8000, 1000) == pytest.approx(2.0)
+
+
+def test_convergence_recovers_known_order_equal_ratios():
+    f1, f2, f3 = _series(10.0, 2.0, 2.0, 1.5, 1.5)
+    s = fea.convergence_stats(f1, f2, f3, allowable=14, r21=1.5, r32=1.5)
     assert s["p"] == pytest.approx(2.0)
     assert s["method"] == "three-mesh GCI"
-    assert s["ra"] == pytest.approx(1.0, abs=0.05)
     assert s["band"] == pytest.approx(1.25 * abs((f2 - f1) / f1) / (1.5 ** 2 - 1))
 
 
-def test_oscillatory_series_falls_back_to_two_mesh_band():
+def test_convergence_recovers_known_order_unequal_ratios():
+    f1, f2, f3 = _series(10.0, 2.0, 1.5, 1.23, 1.31)
+    s = fea.convergence_stats(f1, f2, f3, allowable=14, r21=1.23, r32=1.31)
+    assert s["p"] == pytest.approx(1.5, rel=1e-6)
+    assert s["band"] == pytest.approx(1.25 * abs((f2 - f1) / f1) / (1.23 ** 1.5 - 1))
+    # ignoring the unequal ratios would give a different p
+    assert fea.convergence_stats(f1, f2, f3, allowable=14, r21=1.5, r32=1.5)["p"] != pytest.approx(1.5, rel=1e-3)
+
+
+def test_oscillatory_series_is_not_converged():
     s = fea.convergence_stats(10.0, 10.5, 10.2, allowable=20)
-    assert s["p"] is None and s["method"].startswith("two-mesh")
-    assert s["band"] == pytest.approx(3 * 0.05)
+    assert s["verdict"] == "NOT CONVERGED" and s["p"] is None and s["band"] is None and s["sf_banded"] is None
+    assert s["sf_fine"] == pytest.approx(2.0)
 
 
-def test_p_above_six_falls_back():
+def test_diverging_series_is_not_converged():
+    s = fea.convergence_stats(10.0, 10.1, 10.15, allowable=20)  # steps shrink toward the coarse side: p < 0
+    assert s["verdict"] == "NOT CONVERGED" and s["band"] is None
+
+
+def test_p_above_pmax_is_not_converged():
     s = fea.convergence_stats(10.0, 10.01, 11.0, allowable=20)  # p = ln(99)/ln(1.5) ~ 11
-    assert s["method"].startswith("two-mesh")
-    assert s["band"] == pytest.approx(3 * 0.001)
+    assert s["verdict"] == "NOT CONVERGED" and s["band"] is None and "p_max" in s["reason"]
 
 
 def test_convergence_verdict_boundary():
-    f1, f2, f3 = 10.0, 10.5, 10.2  # fallback band 0.15 -> 11.5 MPa
-    assert fea.convergence_stats(f1, f2, f3, allowable=11.5 + 1e-9)["verdict"] == "PASS"
-    assert fea.convergence_stats(f1, f2, f3, allowable=11.5 - 1e-3)["verdict"] == "FAIL"
-    s = fea.convergence_stats(f1, f2, f3, allowable=11.5)
-    assert s["sf_fine"] == pytest.approx(1.15) and s["sf_banded"] == pytest.approx(1.0)
+    f1, f2, f3 = _series(10.0, 2.0, 2.0)  # p = 2, band = 1.25 |f2-f1|/f1/(1.25)
+    band = fea.convergence_stats(f1, f2, f3, allowable=99)["band"]
+    top = f1 * (1 + band)
+    assert fea.convergence_stats(f1, f2, f3, allowable=top + 1e-9)["verdict"] == "PASS"
+    assert fea.convergence_stats(f1, f2, f3, allowable=top - 1e-3)["verdict"] == "FAIL"
+    s = fea.convergence_stats(f1, f2, f3, allowable=top)
+    assert s["sf_fine"] == pytest.approx(top / f1) and s["sf_banded"] == pytest.approx(1.0)
+
+
+def test_route_detail_flags_ftetwild_fallback_as_not_reproducible():
+    gm = {"route": "opencae-cad"}
+    assert fea.route_detail(gm) == ("gmsh (opencae-cad)", True)
+    assert fea.route_detail({"route": "direct-mesh", "mesh_note": "surface remeshed"}) == ("gmsh (direct)", True)
+    fb = {"route": "direct-mesh", "mesh_note": "Gmsh could not mesh the part (x); meshed with fTetWild"}
+    assert fea.route_detail(fb) == ("fTetWild fallback", False)
+    rec = fea.judge({"allowable_mpa": 10.0, "cases": []}, {"cases": [dict(
+        fb, case="landing", max_von_mises_away_mpa=2.0, max_von_mises_mpa=2.0, max_displacement_mm=0.0, nodes=100,
+        mesh_size_max_mm=2.5, equilibrium_ok=True, max_von_mises_away_location=[0, 0, 0])]})
+    assert rec["cases"][0]["route_detail"] == "fTetWild fallback" and rec["cases"][0]["reproducible"] is False
+
+
+def test_convergence_with_fallback_meshes_is_not_converged_and_keeps_every_case(tmp_path, monkeypatch, concept_a):
+    def fake_run(design, part_id, opencae=None, keep_project=False, log=print, drop=None, mesh_scale=1.0, write=True):
+        assert write is False
+        n = int(1000 / mesh_scale ** 3)
+        ok = {"name": "landing", "status": "PASS", "max_von_mises_away_mpa": 5.0 + mesh_scale, "nodes": n,
+              "mesh_size_max_mm": 2.0 / mesh_scale, "route_detail": "fTetWild fallback", "reproducible": False}
+        return {"allowable_mpa": 20.0, "cases": [ok, {"name": "thrust", "status": "SKIP", "message": "none"}]}
+    monkeypatch.setattr(fea, "run", fake_run)
+    monkeypatch.setattr(type(concept_a), "base_dir", tmp_path, raising=False)
+    out = fea.convergence(concept_a, "cge-001")
+    assert [c["name"] for c in out["cases"]] == ["landing", "thrust"]
+    assert out["cases"][0]["verdict"] == "NOT CONVERGED" and "not reproducible" in out["cases"][0]["reason"]
+    assert out["cases"][1]["verdict"] == "SKIP"
+    assert out["status"] == "NOT CONVERGED"
+    assert not (tmp_path / "fea" / "cge-001.json").exists()
 
 
 def test_mesh_scale_one_leaves_plan_unchanged(concept_a):

@@ -20,6 +20,7 @@ moment of the offset) plus, when the joint also carries one, an OpenCAE moment l
 from __future__ import annotations
 
 import json
+import os
 import sys
 import time
 import traceback
@@ -285,8 +286,15 @@ def _tetwild_volume(stl: str, size_max: float, order: int, why: str):
     import meshio
     m = meshio.read(stl)
     # fTetWild's cost rises steeply with refinement; 2.5 mm edges keep a hub-sized part to a few minutes
-    v, t = pytetwild.tetrahedralize(np.asarray(m.points, float), np.asarray(m.cells_dict["triangle"], np.int32),
-                                    edge_length_abs=max(size_max, 2.5), stop_energy=20.0, num_opt_iter=40)
+    import tempfile
+    here = os.getcwd()
+    with tempfile.TemporaryDirectory(prefix="tetwild-") as scratch:
+        os.chdir(scratch)  # pytetwild writes __tracked_surface.stl into the current directory
+        try:
+            v, t = pytetwild.tetrahedralize(np.asarray(m.points, float), np.asarray(m.cells_dict["triangle"], np.int32),
+                                            edge_length_abs=max(size_max, 2.5), stop_energy=20.0, num_opt_iter=40)
+        finally:
+            os.chdir(here)
     v, t = np.asarray(v, float), np.asarray(t, np.int64)
     a, b, c, d = (v[t[:, i]] for i in range(4))
     neg = np.einsum("ij,ij->i", np.cross(b - a, c - a), d - a) < 0

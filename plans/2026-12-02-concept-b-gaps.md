@@ -42,7 +42,7 @@ Wave 1: S21 and S22 in parallel → conductor decision → wave 2: B58 (wing fin
 | R19 | Reviewer | hard | Opus | diff c5af43c..df0637c (B60, B61, B62, standards entry) | `reviews/2026-12-09-gaps-r19.md` | validators and tests pasted; scorecard; verdict on the convergence method and the yoke corner |
 | B63 | Builder | hard | Sonnet (stopped: cause found, fix deferred, D4) | brief `.../briefs/B63.md`: FEA meshing reproducible (R19 high) | opencae_runner.py/fea.py fix + test; FEA reruns if meshes change | repeat runs identical; suite green; FEA all PASS; baseline exit 0 |
 | B64 | Builder | hard | Sonnet | brief `.../briefs/B64.md`: convergence maths per sources, NOT CONVERGED verdict (R19 blocking) | fea.py, cli.py, tests, README; study rerun | suite green; study rerun; README honest; 0 FAIL; baseline exit 0 |
-| B65 | Builder | hard | Sonnet | brief `.../briefs/B65.md` (finalised after B64): yoke pin bore through, then fillet if needed | shapes.yaml; mesh, fea, convergence | 0 FAIL; FEA PASS; convergence result reported |
+| B65 | Builder | hard | Sonnet | brief `.../briefs/B65.md`: yoke pin bore through (subtract first; fillets only by a later decision) | shapes.yaml; mesh, fea, convergence | 0 FAIL; FEA PASS; convergence result reported |
 | AU7 | Auditor | easy | Haiku | this plan, agent log | report to conductor | end of wave 2 |
 
 ## AU7 follow-ups (conductor)
@@ -73,6 +73,8 @@ Wave 1: S21 and S22 in parallel → conductor decision → wave 2: B58 (wing fin
 
 - B63 (sonnet): **stopped**, cause found: concept-a cge-003's STL (byte-identical every run) has sliver triangles, so Gmsh fails and every run falls back to fTetWild, which is nondeterministic (no seed; threads, simplify, optimize and taskset all ruled out). Gmsh-route parts reproduce. No repo changes. It also found a stray `__tracked_surface.stl` (10.8 MB, written by pytetwild into the cwd) in the repo root; conductor deleted it.
 - D4 (conductor): for this plan, detect and record (reproducible: false and the route in each record; NOT CONVERGED for a fallback study; the fallback runs in its work folder), folded into B64 as amendment 1, plus a check that the yoke meshes reproduce at the finest scale. **Follow-up outside this plan:** repair or clean the STL so Gmsh meshes cge-003 (and any other fallback part), then rerun concept-a FEA. That was B63's fix attempt 1 for this problem; a second attempt goes to the advisor first.
+
+- B64 (sonnet): **pass.** Yoke finest mesh reproduces (21006 nodes twice, Gmsh route). Study (effective r 1.22-1.31): yoke_r landing p 15.3 and thrust oscillatory → **NOT CONVERGED** (SF_fine 2.35 / 3.88); yoke_l landing p 1.08, band 51 %, SF 2.46 → 1.63 PASS; thrust p 1.17, band 62 %, SF 3.91 → 2.41 PASS. Mirror yokes' peaks differ by 19 %/28 % at the middle mesh and 5 %/1 % at the finest. README (h) rewritten. Records now carry route_detail and reproducible; fTetWild runs in a temp cwd. FEA reruns: only the 4 fallback cge-003 records moved (now flagged not reproducible; all PASS); yoke SFs unchanged. Tests 299 passed (conductor ran the full suite); baseline exit 0 (conductor verified); validate 0 FAIL.
 
 ## Overrides
 - None.

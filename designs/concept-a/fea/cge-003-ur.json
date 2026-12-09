@@ -27,44 +27,48 @@
     {
       "name": "landing",
       "status": "PASS",
-      "max_von_mises_away_mpa": 1.426,
-      "max_von_mises_mpa": 1.426,
-      "safety_factor_at_ultimate": 8.84,
-      "max_displacement_mm": 0.0074,
-      "nodes": 18106,
-      "mesh_size_max_mm": 4.0,
-      "equilibrium_ok": true,
-      "load_share_on_clamped_faces": 0.001,
-      "location_mm": [
-        -81.36,
-        232.68,
-        162.77
-      ],
-      "project": ".studio/fea/concept-a/cge-003-ur/direct-landing",
-      "report": null,
-      "route": "direct-mesh",
-      "material_from": "OpenCAE material database"
-    },
-    {
-      "name": "thrust",
-      "status": "PASS",
-      "max_von_mises_away_mpa": 1.281,
-      "max_von_mises_mpa": 1.281,
-      "safety_factor_at_ultimate": 9.83,
-      "max_displacement_mm": 0.0067,
-      "nodes": 18106,
+      "max_von_mises_away_mpa": 1.877,
+      "max_von_mises_mpa": 1.877,
+      "safety_factor_at_ultimate": 6.71,
+      "max_displacement_mm": 0.007,
+      "nodes": 17734,
       "mesh_size_max_mm": 4.0,
       "equilibrium_ok": true,
       "load_share_on_clamped_faces": 0.0,
       "location_mm": [
-        -81.43,
-        232.92,
-        162.78
+        -81.95,
+        234.69,
+        161.79
+      ],
+      "project": ".studio/fea/concept-a/cge-003-ur/direct-landing",
+      "report": null,
+      "route": "direct-mesh",
+      "material_from": "OpenCAE material database",
+      "route_detail": "fTetWild fallback",
+      "reproducible": false
+    },
+    {
+      "name": "thrust",
+      "status": "PASS",
+      "max_von_mises_away_mpa": 1.866,
+      "max_von_mises_mpa": 1.866,
+      "safety_factor_at_ultimate": 6.75,
+      "max_displacement_mm": 0.0064,
+      "nodes": 17734,
+      "mesh_size_max_mm": 4.0,
+      "equilibrium_ok": true,
+      "load_share_on_clamped_faces": 0.0,
+      "location_mm": [
+        -81.95,
+        234.69,
+        161.79
       ],
       "project": ".studio/fea/concept-a/cge-003-ur/direct-thrust",
       "report": null,
       "route": "direct-mesh",
-      "material_from": "OpenCAE material database"
+      "material_from": "OpenCAE material database",
+      "route_detail": "fTetWild fallback",
+      "reproducible": false
     }
   ],
   "notes": [
@@ -124,7 +128,7 @@
   "status": "PASS",
   "worst_case": "landing",
   "design": "concept-a",
-  "hash": "c001bcbc521ad186",
-  "generated": "2026-12-09T19:17:48+00:00",
+  "hash": "b12453a3c14066a3",
+  "generated": "2026-12-09T20:07:28+00:00",
   "opencae_version": "0.2.0"
 }

@@ -48,7 +48,8 @@
       "project": ".studio/fea/concept-b/pivot_block_r/concept-b-pivot_block_r-landing.ocae",
       "report": ".studio/fea/concept-b/pivot_block_r/concept-b-pivot_block_r-landing_report.html",
       "route": "opencae-cad",
-      "material_from": "OpenCAE material database"
+      "material_from": "OpenCAE material database",
+      "route_detail": "gmsh (opencae-cad)"
     },
     {
       "name": "thrust",
@@ -69,7 +70,8 @@
       "project": ".studio/fea/concept-b/pivot_block_r/concept-b-pivot_block_r-thrust.ocae",
       "report": ".studio/fea/concept-b/pivot_block_r/concept-b-pivot_block_r-thrust_report.html",
       "route": "opencae-cad",
-      "material_from": "OpenCAE material database"
+      "material_from": "OpenCAE material database",
+      "route_detail": "gmsh (opencae-cad)"
     }
   ],
   "notes": [],
@@ -163,7 +165,7 @@
   "status": "PASS",
   "worst_case": "thrust",
   "design": "concept-b",
-  "hash": "c19306bca3f88005",
-  "generated": "2026-12-09T19:00:34+00:00",
+  "hash": "aca35f2aa8761563",
+  "generated": "2026-12-09T20:11:40+00:00",
   "opencae_version": "0.2.0"
 }

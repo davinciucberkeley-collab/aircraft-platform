@@ -43,7 +43,8 @@
       "project": ".studio/fea/concept-a/fin-003-r/direct-landing",
       "report": null,
       "route": "direct-mesh",
-      "material_from": "OpenCAE material database"
+      "material_from": "OpenCAE material database",
+      "route_detail": "gmsh (direct)"
     },
     {
       "name": "thrust",
@@ -64,7 +65,8 @@
       "project": ".studio/fea/concept-a/fin-003-r/direct-thrust",
       "report": null,
       "route": "direct-mesh",
-      "material_from": "OpenCAE material database"
+      "material_from": "OpenCAE material database",
+      "route_detail": "gmsh (direct)"
     }
   ],
   "notes": [],
@@ -122,7 +124,7 @@
   "status": "PASS",
   "worst_case": "landing",
   "design": "concept-a",
-  "hash": "cf60335ffdaccff9",
-  "generated": "2026-12-09T19:19:45+00:00",
+  "hash": "b0765f84e27c1bc5",
+  "generated": "2026-12-09T20:09:26+00:00",
   "opencae_version": "0.2.0"
 }
